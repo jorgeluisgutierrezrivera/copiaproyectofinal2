@@ -9,7 +9,7 @@
 ## Nivel A — Estado general
 
 - [x] Módulo 00 — Infraestructura  ✅
-- [ ] Módulo 01 — Config
+- [ ] Módulo 01 — Config  🟠 (spec en revisión — GATE 1)
 - [ ] Módulo 02 — Auth
 - [ ] Módulo 03 — Clientes
 - [ ] Módulo 04 — Vehículos
