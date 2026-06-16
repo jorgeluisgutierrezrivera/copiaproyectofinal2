@@ -9,7 +9,7 @@
 ## Nivel A — Estado general
 
 - [x] Módulo 00 — Infraestructura  ✅
-- [ ] Módulo 01 — Config  🔍 (en revisión — GATE 2)
+- [x] Módulo 01 — Config  ✅
 - [ ] Módulo 02 — Auth
 - [ ] Módulo 03 — Clientes
 - [ ] Módulo 04 — Vehículos
@@ -51,6 +51,29 @@
   auth con **keycloak-js** directo (keycloak-angular no necesario en Angular 21).
 - **Pendiente / Siguiente:** instalar **JDK 21** antes del Módulo 01 (entorno tiene JDK 17). Prueba
   manual de login en navegador queda a cargo del humano. → Módulo 01 (Config, `ms-config`).
+  → RESUELTO: JDK 21 (Temurin 21.0.11) instalado + JAVA_HOME; login en navegador verificado por el humano.
+
+### Módulo 01 — Config ✅ (cerrado, commit 938e3ae)
+- **Qué:** parámetros de negocio clave-valor (moneda, mora, prefijos, datos de empresa) consultables
+  por cualquier servicio autenticado y editables por admin desde la UI. Primer microservicio Quarkus.
+- **Cómo:** `ms-config` (entidad `Configuracion`, `ConfiguracionRepository`, `ConfigService`,
+  `ConfigResource` `/api/v1/config`, DTOs, `ConfigMapper`, `BusinessException`+`GlobalExceptionMapper`+
+  `ValidationExceptionMapper`, `PageResponse`), Flyway `V1__init_config.sql` (tabla + 9 seeds). Feature
+  Angular `features/configuracion`: `ConfigService`, slice **NgRx** (`createFeature`+effects), tabla
+  Material + diálogo de edición (form reactivo, gateado por rol), ruta lazy + `authGuard`, enlace en shell.
+- **Reglas:** clave única e inmutable (PUT no cambia clave); patrón `^[a-z0-9_]+$`; escritura solo
+  `admin`/`super_admin` (403 al resto); lectura para cualquier token válido; `updated_at`/`updated_by` en cada escritura.
+- **Impacto en esquema/contrato:** crea la tabla `configuracion` en `db_config` (Flyway). Define el
+  contrato `/api/v1/config` y el patrón base (Flyway+validate, OIDC, paginación, errores, Dockerfile, Traefik) para los módulos siguientes.
+- **Verificado:** **12/12 backend** (`@QuarkusTest`+`@TestSecurity`) + **9/9 front** (vitest) = suite ≈21;
+  `ng build`/lint OK. **E2E** vía Traefik con JWT real de `admin.demo`: editar `dias_gracia_mora` 3→5
+  persiste en `db_config`; 401 sin token; 403 no-admin. Login en navegador verificado por el humano.
+- **Decisiones (GATE 1):** NgRx; UI solo edita (no crea); 403 por `@TestSecurity`. `updated_by` sin FK
+  (se reconcilia con `usuarios.id` en M02). Sin DELETE. Sin eventos/REST clients.
+- **Correcciones de infra (M00) incluidas:** Postgres host **5433** (choque con PG local 18.4); Traefik
+  por **file provider** (provider Docker no conecta en Windows/Engine 29); **issuer Keycloak** fijo
+  `localhost:8080` (split-horizon); tests backend contra `db_config_test` (Dev Services no conecta).
+- **Pendiente / Siguiente:** caché de parámetros (`@CacheResult`) → posible post-MVP. → Módulo 02 (Auth, `ms-auth`).
 
 ---
 
