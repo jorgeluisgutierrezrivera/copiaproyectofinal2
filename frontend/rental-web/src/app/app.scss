@@ -9,6 +9,17 @@
   font-weight: 500;
 }
 
+.app-nav {
+  margin-left: 24px;
+  display: flex;
+  gap: 4px;
+}
+
+.app-nav .active-link {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 .spacer {
   flex: 1 1 auto;
 }

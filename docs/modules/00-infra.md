@@ -5,9 +5,12 @@
 > Frontend: scaffold `rental-web` + `core/auth`
 >
 > **Correcciones aprobadas en GATE 1 (anulan a los specs globales donde difieran):**
-> - PostgreSQL se publica en el puerto **5432** del host (no 5433) y la contraseña de `postgres`
->   es **`1234`** (no `postgres`). Esto aplica en cascada a TODOS los módulos siguientes
->   (`application.properties`, JDBC URLs, `.env`).
+> - Contraseña de `postgres` = **`1234`** (no `postgres`). Aplica en cascada a todos los módulos.
+> - PostgreSQL del contenedor se publica en el puerto host **5433** (el `5432` del host lo ocupa un
+>   **PostgreSQL local 18.4** preexistente). Interno sigue 5432. _Nota: en GATE 1 se pidió 5432, pero
+>   al chocar con el PG local se corrigió a **5433** (= valor original del spec) — ver `lessons.md`
+>   y el `fix(modulo-00-infra)` del Módulo 01._ Dev/test desde el host usan `localhost:5433`;
+>   los contenedores usan `postgres:5432` por la red interna.
 > - DDL por servicio con **Flyway** + `hibernate-orm.database.generation=validate`.
 > - Enrutamiento del frontend a las APIs **vía Traefik** (`/api/v1/*`).
 > - **Buckets MinIO** creados en infra: `contratos`, `recibos`, `imagenes`, `documentos`.
@@ -90,7 +93,7 @@ módulos consumirán:
 
 | Servicio | URL local | Credenciales | Healthcheck |
 |---|---|---|---|
-| PostgreSQL | `localhost:5432` | postgres / 1234 | `pg_isready -U postgres` (interno 5432) |
+| PostgreSQL | `localhost:5433` | postgres / 1234 | `pg_isready -U postgres` (interno 5432) |
 | pgAdmin | http://localhost:5050 | admin@rental.com / admin | HTTP 200 |
 | Keycloak | http://localhost:8080 | admin / admin | realm `alquileres` accesible |
 | RabbitMQ AMQP | `localhost:5672` | guest / guest | — |
@@ -205,7 +208,7 @@ módulos consumirán:
   — `App` (2) y `KeycloakService` (3).
 - **Auth E2E (protocolo):** token `password` grant para `admin.demo` vía client `rental-web`; el JWT
   contiene `realm_access.roles = [super_admin]`. Pendiente: prueba manual en navegador (login → /inicio).
-- **Divergencias vs spec global:** PostgreSQL en 5432 / password `1234` (GATE 1); runner de tests del
+- **Divergencias vs spec global:** PostgreSQL en host 5433 / password `1234`; runner de tests del
   front es **vitest** (default de Angular 21), no Karma/Jasmine; auth con **keycloak-js** directo
   (keycloak-angular no necesario) por compatibilidad con Angular 21.
 
@@ -228,7 +231,7 @@ módulos consumirán:
 **Decisiones resueltas en GATE 1 (2026-06-16):**
 1. **DDL de tablas:** ✅ **Flyway por microservicio** con `generation=validate`. El DDL de cada
    servicio se deriva de `docs/schema_full.sql`. Infra solo crea las bases vacías.
-2. **PostgreSQL:** ✅ host **5432**, contraseña **`1234`** (override de los specs globales).
+2. **PostgreSQL:** ✅ host **5433** (corregido desde 5432 por choque con el PG local), contraseña **`1234`**.
 3. **Enrutamiento:** ✅ **Traefik** expone `/api/v1/*` por microservicio; el frontend usa un solo
    origen (`http://localhost`). Cada módulo añade su router Traefik al entrar.
 4. **MinIO:** ✅ infra crea los buckets base `contratos`, `recibos`, `imagenes`, `documentos`.
