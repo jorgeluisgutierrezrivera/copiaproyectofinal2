@@ -62,6 +62,10 @@ services:
       KC_DB_PASSWORD: ${POSTGRES_PASSWORD:-1234}
       KC_HEALTH_ENABLED: "true"
       KC_HOSTNAME_STRICT: "false"
+      # Issuer consistente (los tokens del browser y de los servicios llevan el mismo 'iss');
+      # el backchannel (discovery/JWKS desde los contenedores) sigue resolviéndose por keycloak:8080.
+      KC_HOSTNAME_URL: http://localhost:8080
+      KC_HOSTNAME_STRICT_BACKCHANNEL: "false"
     volumes:
       - ./infrastructure/keycloak/realm-export.json:/opt/keycloak/data/import/realm-export.json:ro
     depends_on:
@@ -167,13 +171,10 @@ services:
         condition: service_healthy
       keycloak:
         condition: service_started
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.ms-config.rule=PathPrefix(`/api/v1/config`)"
-      - "traefik.http.routers.ms-config.entrypoints=web"
-      - "traefik.http.services.ms-config.loadbalancer.server.port=8090"
     networks:
       - rental-net
+    # El enrutamiento /api/v1/config lo define Traefik en infrastructure/traefik/dynamic.yml
+    # (file provider) apuntando a http://ms-config:8090.
 
 volumes:
   pg_data:

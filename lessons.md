@@ -19,6 +19,23 @@
   (`@angular-eslint/schematics@21`). Regla: para cualquier `ng add`/dependencia del ecosistema
   Angular, fijar la versión a la MISMA major que `@angular/cli`; no usar `@latest` a ciegas.
 
+- 2026-06-16 (Mód. 01 / gateway) — Traefik devolvía 404 en `/api/v1/config` pese a las labels del
+  contenedor. Causa raíz: el **provider Docker de Traefik no conecta** con el socket de Docker Desktop
+  en Windows ("Failed to retrieve information of the docker client and server host: Error response
+  from daemon") — incompatibilidad con Docker Engine 29. Solución: enrutar por el **file provider**
+  (`dynamic.yml`) declarando router+service que apuntan al nombre de servicio interno
+  (`http://ms-config:8090`); se quitó el provider Docker. Regla: en Windows/Docker Desktop no depender
+  del provider Docker de Traefik; declarar las rutas de microservicio en `dynamic.yml` (file provider).
+
+- 2026-06-16 (Mód. 01 / auth) — Con el token real, `ms-config` respondía 401 a través de Traefik.
+  Causa raíz: **issuer split-horizon** — el browser obtiene el token vía `localhost:8080` (iss=
+  localhost) pero el backend validaba contra `keycloak:8080` (red interna); los `iss` no coincidían.
+  Solución: fijar el frontend URL de Keycloak (`KC_HOSTNAME_URL=http://localhost:8080`,
+  `KC_HOSTNAME_STRICT_BACKCHANNEL=false`) → issuer único `localhost:8080` para todos los tokens, y el
+  backchannel (discovery/JWKS) se sigue resolviendo por `keycloak:8080`. Regla: en Keycloak con acceso
+  dual (browser por host, backends por red interna) fijar el frontend URL para un issuer consistente y
+  dejar el backchannel dinámico; nunca asumir que `iss` == la URL interna del backend.
+
 - 2026-06-16 (Mód. 01 / backend) — `mvn` falló al resolver `io.quarkus:quarkus-rest-jackson` ("version
   missing"). Causa raíz: el `quarkus-bom` 3.8.5 (LTS) NO contiene los artefactos `quarkus-rest-*`; el
   renombrado de RESTEasy Reactive a "Quarkus REST" llegó en 3.9. En 3.8.5 la extensión es

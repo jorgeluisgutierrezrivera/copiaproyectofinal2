@@ -32,5 +32,18 @@ http:
         average: 100
         burst: 50
 
-  routers: {}     # se completará por módulo (ms-config, ms-auth, ...)
-  services: {}
+  # Un router + service por microservicio (se añade a medida que cada módulo entra).
+  routers:
+    ms-config:
+      rule: "PathPrefix(`/api/v1/config`)"
+      entryPoints:
+        - web
+      service: ms-config
+      middlewares:
+        - cors-frontend
+
+  services:
+    ms-config:
+      loadBalancer:
+        servers:
+          - url: "http://ms-config:8090"
