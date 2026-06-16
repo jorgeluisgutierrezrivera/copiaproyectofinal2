@@ -191,12 +191,12 @@ No aplica en este módulo (posible `usuario.creado`/`sesion.iniciada` hacia audi
 - **Reconciliación `updated_by` (M01):** quedó con el `sub`. Propuesta: a partir de ahora los módulos
   resolverán `usuarios.id` vía REST client a `ms-auth`; el dato de M01 se deja como está (interim).
 
-**Preguntas para el humano:**
-1. **JIT vs pre-registro:** ¿auto-aprovisionar al primer login (recomendado, menos fricción) o exigir
-   que un admin cree el usuario antes?
-2. **Alcance frontend:** ¿incluyo la pantalla admin **Usuarios** (lista + editar rol) en este módulo,
-   o lo dejo solo en `core/auth` (perfil + permisos) y la administración de usuarios para después?
-3. **Matriz `roles_permisos`:** propongo: `super_admin`/`admin` = todos los permisos; `agente_vehiculos`
+**Decisiones resueltas en GATE 1 (2026-06-16):**
+1. ✅ **JIT provisioning** en `/me` (auto-crea el usuario local al primer login).
+2. ✅ Alcance frontend: **`core/auth` (perfil + permisos + directiva) + pantalla admin `Usuarios`**.
+3. ✅ **Matriz `roles_permisos` aprobada** tal cual: `super_admin`/`admin` = todos; `agente_vehiculos`
    = vehiculos:* + alquileres_v:* + clientes:ver/crear/editar; `agente_inmuebles` = inmuebles:* +
    arrend:* + clientes:ver/crear/editar; `agente_cobranzas` = pagos:* + clientes:ver + arrend:ver +
-   alquileres_v:ver; `supervisor` = *:ver + reportes:ver. ¿La apruebas o la ajustas?
+   alquileres_v:ver; `supervisor` = todos los `ver` + reportes:ver.
+
+**Preguntas abiertas pendientes:** ninguna.
