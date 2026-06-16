@@ -157,25 +157,37 @@ No aplica. `ms-config` no emite ni consume eventos.
 ## 9. Definition of Done del módulo
 
 ### Backend
-- [ ] Estructura `com.rental.config` (config/domain/repository/service/resource/dto/mapper/exception).
-- [ ] Entidad `Configuracion` (PanacheEntityBase, UUID, `@PreUpdate`) + Flyway `V1__init_config.sql` con seeds.
-- [ ] `ConfiguracionRepository` (`PanacheRepositoryBase<Configuracion, UUID>`, `findByClave`).
-- [ ] `ConfigService` (`@ApplicationScoped @Transactional`) con reglas §5 + getters tipados.
-- [ ] `ConfigResource` (`@Authenticated`, `@RolesAllowed`, OpenAPI, paginación estándar).
-- [ ] DTOs request (Bean Validation) + response; `ConfigMapper`; `GlobalExceptionMapper` + `BusinessException` + `PageResponse`.
-- [ ] `application.properties` (puerto 8090, datasource `db_config`, OIDC client `ms-config`, Flyway, CORS, OpenAPI, health).
-- [ ] `Dockerfile` + servicio `ms-config` en `docker-compose.yml` + router Traefik `/api/v1/config`.
-- [ ] `mvn test` verde (Dev Services); levanta en Docker; Swagger UI y `/health` UP.
+- [x] Estructura `com.rental.config` (config/domain/repository/service/resource/dto/mapper/exception).
+- [x] Entidad `Configuracion` (PanacheEntityBase, UUID, `@PreUpdate`) + Flyway `V1__init_config.sql` con seeds.
+- [x] `ConfiguracionRepository` (`PanacheRepositoryBase<Configuracion, UUID>`, `findByClave`).
+- [x] `ConfigService` (`@ApplicationScoped`, `@Transactional` en escrituras) con reglas §5 + getters tipados.
+- [x] `ConfigResource` (`@Authenticated`, `@RolesAllowed`, OpenAPI, paginación estándar).
+- [x] DTOs request (Bean Validation) + response; `ConfigMapper`; `GlobalExceptionMapper` + `BusinessException` + `PageResponse` + `ValidationExceptionMapper`.
+- [x] `application.properties` (puerto 8090, datasource `db_config`, OIDC client `ms-config`, Flyway, CORS, OpenAPI, health).
+- [x] `Dockerfile` + servicio `ms-config` en `docker-compose.yml` + router Traefik `/api/v1/config` (file provider).
+- [x] `mvn test` verde (12/12); levanta en Docker; perfil prod; `/health` y Swagger UI disponibles.
 
 ### Frontend
-- [ ] `features/configuracion` (componentes standalone, ruta lazy + authGuard, enlace en shell).
-- [ ] `ConfigService` HTTP; slice NgRx (actions/reducer/effects/selectors).
-- [ ] Form reactivo validado; edición gateada por rol; manejo de error (snackbar).
-- [ ] `ng build` + `ng lint` limpios; tests vitest del módulo en verde.
+- [x] `features/configuracion` (componentes standalone, ruta lazy + authGuard, enlace en shell).
+- [x] `ConfigService` HTTP; slice NgRx (actions/`createFeature`/effects/selectors).
+- [x] Form reactivo validado; edición gateada por rol; manejo de error (snackbar).
+- [x] `ng build` (dev+prod) + `ng lint` limpios; tests vitest del módulo en verde (9/9).
 
 ### Integración
-- [ ] Smoke E2E documentado (admin edita `dias_gracia_mora` 3→5; persiste; 403 para no-admin).
-- [ ] Spec refleja lo construido; `tasks.md` (A+B), `PROGRESS.md`, issue #2 y `lessons.md` actualizados.
+- [x] Smoke E2E ejecutado: token real → `GET/PUT /api/v1/config` vía Traefik; `dias_gracia_mora` 3→5
+      persiste en `db_config`; 401 sin token. 403 de no-admin cubierto por `@TestSecurity` backend.
+- [x] Spec refleja lo construido; `tasks.md` (A+B), `PROGRESS.md`, issue #2 y `lessons.md` actualizados.
+
+### Verificación realizada (2026-06-16)
+- **Backend 12/12** (`mvn test`): `ConfigResourceTest` (9: listar, obtener, 404, 401, crear 201/400/409,
+  actualizar 200, 403) + `ConfigServiceTest` (3: getInt, 404, 409).
+- **Frontend 9/9** (vitest): `ConfigService` (2) + `Configuracion` componente (2) + base (App 2, Keycloak 3).
+- **Suite acumulada ≈ 21** (12 backend + 9 front) + 5 smoke checks de plataforma (M00).
+- **E2E** vía Traefik con JWT de `admin.demo`: listado (9), edición 3→5 persistida en DB, 401 sin token.
+- **Divergencias técnicas:** tests backend contra el Postgres de infra (BD `db_config_test`,
+  `flyway.clean-at-start`) en vez de Dev Services (Testcontainers no conecta con el named pipe de
+  Docker Desktop); enrutamiento Traefik por **file provider** (no labels Docker); artefacto REST
+  `quarkus-resteasy-reactive-jackson` (Quarkus 3.8.5); issuer Keycloak fijado a `localhost:8080`.
 
 ## 10. Decisiones y preguntas abiertas
 
