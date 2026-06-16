@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/auth/auth.guard';
+import { rolGuard } from './core/auth/role.guard';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'inicio' },
@@ -13,6 +14,12 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadChildren: () =>
       import('./features/configuracion/configuracion.routes').then((m) => m.CONFIGURACION_ROUTES),
+  },
+  {
+    path: 'usuarios',
+    canActivate: [authGuard, rolGuard('admin', 'super_admin')],
+    loadChildren: () =>
+      import('./features/usuarios/usuarios.routes').then((m) => m.USUARIOS_ROUTES),
   },
   // Los demás features de negocio (clientes, vehiculos, ...) se añaden con lazy loading
   // a medida que cada módulo entra.
