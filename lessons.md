@@ -19,6 +19,14 @@
   (`@angular-eslint/schematics@21`). Regla: para cualquier `ng add`/dependencia del ecosistema
   Angular, fijar la versión a la MISMA major que `@angular/cli`; no usar `@latest` a ciegas.
 
+- 2026-06-16 (Mód. 01 / credenciales) — A mitad del módulo, `git push` falló con `HTTP Basic: Access
+  denied` y `glab auth status` devolvió `401 Unauthorized`. Causa raíz: el **token (PAT/sesión) de
+  GitLab expiró** durante la sesión; tanto `glab` (API) como el `git push` HTTPS dependen de él. El
+  commit local quedó intacto (no se pierde trabajo). Solución: el humano re-autentica con un PAT nuevo
+  (scope `api`, rol Developer+): `glab auth login` (o `GITLAB_TOKEN`), y reintentar el push. Regla:
+  ante `401`/`Access denied` en push o glab, NO reintentar en bucle; detenerse, pedir re-autenticación
+  al humano y reanudar; el trabajo local (commits) se conserva y se sincroniza al restaurar el token.
+
 - 2026-06-16 (Mód. 00 / glab) — Los comandos `glab` en PowerShell se bloqueaban con
   `Remove-Item on system path '...' is blocked` aunque no había ningún borrado: un hook de seguridad
   marca tokens del comando que parecen rutas protegidas (`/`, `/health`, `"C:\Program`).
