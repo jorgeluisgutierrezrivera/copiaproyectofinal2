@@ -12,7 +12,7 @@ Esperando: GATE 2: CONCLUIDO (MR del módulo 02)
 |----|--------|--------|------|-------|------|----|-----|-------------|
 | 00 | infra | ✅ | docs/modules/00-infra.md | #1 | feat/modulo-00-infra | !1 | v0.00-modulo-infra | 5/5 plat · 5/5 front |
 | 01 | config | ✅ | docs/modules/01-config.md | #2 | feat/modulo-01-config | !2 | v0.01-modulo-config | 12 back · 9 front |
-| 02 | auth | 🔍 | docs/modules/02-auth.md | #3 | feat/modulo-02-auth | (por crear) | — | 10 back · 16 front |
+| 02 | auth | 🔍 | docs/modules/02-auth.md | #3 | feat/modulo-02-auth | !3 | — | 10 back · 16 front |
 | 03 | clientes | ⚪ | docs/modules/03-clientes.md | #4 | — | — | — | — |
 | 04 | vehiculos | ⚪ | docs/modules/04-vehiculos.md | #5 | — | — | — | — |
 | 05 | alquileres-v | ⚪ | docs/modules/05-alquileres-v.md | #6 | — | — | — | — |
