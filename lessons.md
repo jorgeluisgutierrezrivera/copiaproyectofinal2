@@ -19,6 +19,47 @@
   (`@angular-eslint/schematics@21`). Regla: para cualquier `ng add`/dependencia del ecosistema
   Angular, fijar la versión a la MISMA major que `@angular/cli`; no usar `@latest` a ciegas.
 
+- 2026-06-16 (Mód. 01 / gateway) — Traefik devolvía 404 en `/api/v1/config` pese a las labels del
+  contenedor. Causa raíz: el **provider Docker de Traefik no conecta** con el socket de Docker Desktop
+  en Windows ("Failed to retrieve information of the docker client and server host: Error response
+  from daemon") — incompatibilidad con Docker Engine 29. Solución: enrutar por el **file provider**
+  (`dynamic.yml`) declarando router+service que apuntan al nombre de servicio interno
+  (`http://ms-config:8090`); se quitó el provider Docker. Regla: en Windows/Docker Desktop no depender
+  del provider Docker de Traefik; declarar las rutas de microservicio en `dynamic.yml` (file provider).
+
+- 2026-06-16 (Mód. 01 / auth) — Con el token real, `ms-config` respondía 401 a través de Traefik.
+  Causa raíz: **issuer split-horizon** — el browser obtiene el token vía `localhost:8080` (iss=
+  localhost) pero el backend validaba contra `keycloak:8080` (red interna); los `iss` no coincidían.
+  Solución: fijar el frontend URL de Keycloak (`KC_HOSTNAME_URL=http://localhost:8080`,
+  `KC_HOSTNAME_STRICT_BACKCHANNEL=false`) → issuer único `localhost:8080` para todos los tokens, y el
+  backchannel (discovery/JWKS) se sigue resolviendo por `keycloak:8080`. Regla: en Keycloak con acceso
+  dual (browser por host, backends por red interna) fijar el frontend URL para un issuer consistente y
+  dejar el backchannel dinámico; nunca asumir que `iss` == la URL interna del backend.
+
+- 2026-06-16 (Mód. 01 / backend) — `mvn` falló al resolver `io.quarkus:quarkus-rest-jackson` ("version
+  missing"). Causa raíz: el `quarkus-bom` 3.8.5 (LTS) NO contiene los artefactos `quarkus-rest-*`; el
+  renombrado de RESTEasy Reactive a "Quarkus REST" llegó en 3.9. En 3.8.5 la extensión es
+  `quarkus-resteasy-reactive-jackson`. Solución: usar ese artefacto. Regla: con Quarkus 3.8.5 usar los
+  nombres `quarkus-resteasy-reactive*` (no `quarkus-rest-*`); verificar los artefactos contra la
+  versión EXACTA del BOM, no contra ejemplos de otra versión (el project-spec citaba nombres de 3.9+).
+
+- 2026-06-16 (Mód. 01 / pruebas) — Los `@QuarkusTest` con Dev Services fallaban: Testcontainers no
+  encontraba el entorno Docker ("Previous attempts to find a Docker environment failed"), aun con
+  `DOCKER_HOST`. Causa raíz: el contexto activo de Docker Desktop es `desktop-linux`
+  (`npipe:////./pipe/dockerDesktopLinuxEngine`), pero Testcontainers/Dev Services busca el pipe
+  `docker_engine` por defecto en Windows. Solución: en el perfil `%test` apuntar a una BD dedicada del
+  Postgres de infra (`db_config_test`) con `flyway.clean-at-start` (estado determinista), en vez de Dev
+  Services. Regla: en Windows con Docker Desktop, si Dev Services/Testcontainers no conecta, usar el
+  Postgres ya levantado con una BD de test + `clean-at-start`; no depender de Dev Services.
+
+- 2026-06-16 (Mód. 01 / infra) — Los tests/host conectaban a `localhost:5432` pero no veían las BDs.
+  Causa raíz: la máquina tiene un **PostgreSQL local 18.4** en 127.0.0.1:5432 y el contenedor publicaba
+  también 5432; en Windows `localhost` resuelve al PG local (no al contenedor), dos BDs distintas.
+  Solución: publicar el Postgres del contenedor en el host **5433** (interno sigue 5432); host
+  (dev/test) usa 5433, contenedores usan `postgres:5432`. Regla: antes de fijar el puerto host de una
+  BD en contenedor, verificar que no haya un servicio local ocupándolo; si lo hay, publicar en otro
+  puerto y NO asumir que `localhost:5432` es el contenedor.
+
 - 2026-06-16 (Mód. 01 / credenciales) — A mitad del módulo, `git push` falló con `HTTP Basic: Access
   denied` y `glab auth status` devolvió `401 Unauthorized`. Causa raíz: el **token (PAT/sesión) de
   GitLab expiró** durante la sesión; tanto `glab` (API) como el `git push` HTTPS dependen de él. El

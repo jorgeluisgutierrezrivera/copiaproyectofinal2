@@ -12,8 +12,9 @@ services:
     image: postgres:15-alpine
     container_name: rental-postgres
     restart: unless-stopped
+    # Host 5433 (el 5432 del host lo ocupa un PostgreSQL local). Interno sigue 5432.
     ports:
-      - "${POSTGRES_HOST_PORT:-5432}:5432"
+      - "${POSTGRES_HOST_PORT:-5433}:5432"
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-1234}
@@ -61,6 +62,10 @@ services:
       KC_DB_PASSWORD: ${POSTGRES_PASSWORD:-1234}
       KC_HEALTH_ENABLED: "true"
       KC_HOSTNAME_STRICT: "false"
+      # Issuer consistente (los tokens del browser y de los servicios llevan el mismo 'iss');
+      # el backchannel (discovery/JWKS desde los contenedores) sigue resolviéndose por keycloak:8080.
+      KC_HOSTNAME_URL: http://localhost:8080
+      KC_HOSTNAME_STRICT_BACKCHANNEL: "false"
     volumes:
       - ./infrastructure/keycloak/realm-export.json:/opt/keycloak/data/import/realm-export.json:ro
     depends_on:
@@ -144,6 +149,32 @@ services:
       - ./infrastructure/traefik/dynamic.yml:/etc/traefik/dynamic.yml:ro
     networks:
       - rental-net
+
+  # ── Microservicio: Config (Módulo 01) ────────────────────────
+  ms-config:
+    build: ./backend/ms-config
+    container_name: rental-ms-config
+    restart: unless-stopped
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: db_config
+      DB_USER: postgres
+      DB_PASSWORD: 1234
+      KEYCLOAK_URL: http://keycloak:8080
+      KEYCLOAK_REALM: alquileres
+      KEYCLOAK_CLIENT_ID: ms-config
+      KEYCLOAK_CLIENT_SECRET: secret
+      CORS_ORIGINS: http://localhost:4200
+    depends_on:
+      postgres:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+    networks:
+      - rental-net
+    # El enrutamiento /api/v1/config lo define Traefik en infrastructure/traefik/dynamic.yml
+    # (file provider) apuntando a http://ms-config:8090.
 
 volumes:
   pg_data:

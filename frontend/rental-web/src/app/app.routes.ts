@@ -8,7 +8,13 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () => import('./features/inicio/inicio').then((m) => m.Inicio),
   },
-  // Los features de negocio (clientes, vehiculos, ...) se añaden con lazy loading
+  {
+    path: 'configuracion',
+    canActivate: [authGuard],
+    loadChildren: () =>
+      import('./features/configuracion/configuracion.routes').then((m) => m.CONFIGURACION_ROUTES),
+  },
+  // Los demás features de negocio (clientes, vehiculos, ...) se añaden con lazy loading
   // a medida que cada módulo entra.
   { path: '**', redirectTo: 'inicio' },
 ];

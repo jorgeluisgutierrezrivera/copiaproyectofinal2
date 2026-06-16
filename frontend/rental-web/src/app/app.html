@@ -1,6 +1,10 @@
 <mat-toolbar color="primary" class="app-toolbar">
   <mat-icon>directions_car</mat-icon>
   <span class="app-title">{{ title }}</span>
+  <nav class="app-nav">
+    <a mat-button routerLink="/inicio" routerLinkActive="active-link">Inicio</a>
+    <a mat-button routerLink="/configuracion" routerLinkActive="active-link">Configuración</a>
+  </nav>
   <span class="spacer"></span>
   @if (username) {
     <span class="app-user">{{ username }}</span>
