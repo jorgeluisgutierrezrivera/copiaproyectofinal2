@@ -1,0 +1,19 @@
+<mat-card class="welcome">
+  <mat-card-header>
+    <mat-icon mat-card-avatar>verified_user</mat-icon>
+    <mat-card-title>Bienvenido, {{ fullName }}</mat-card-title>
+    <mat-card-subtitle>{{ username }}</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    <p>Sesión autenticada con Keycloak. Roles del realm asignados:</p>
+    @if (roles.length) {
+      <mat-chip-set aria-label="Roles del usuario">
+        @for (role of roles; track role) {
+          <mat-chip>{{ role }}</mat-chip>
+        }
+      </mat-chip-set>
+    } @else {
+      <p class="sin-roles">El usuario no tiene roles de realm asignados.</p>
+    }
+  </mat-card-content>
+</mat-card>
