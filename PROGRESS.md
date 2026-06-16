@@ -11,7 +11,7 @@ Esperando: GATE 2: CONCLUIDO (MR del módulo 01)
 | Nº | Módulo | Estado | Spec | Issue | Rama | MR | Tag | Tests acum. |
 |----|--------|--------|------|-------|------|----|-----|-------------|
 | 00 | infra | ✅ | docs/modules/00-infra.md | #1 | feat/modulo-00-infra | !1 | v0.00-modulo-infra | 5/5 plat · 5/5 front |
-| 01 | config | 🔍 | docs/modules/01-config.md | #2 | feat/modulo-01-config | (por crear) | — | 12 back · 9 front |
+| 01 | config | 🔍 | docs/modules/01-config.md | #2 | feat/modulo-01-config | !2 | — | 12 back · 9 front |
 | 02 | auth | ⚪ | docs/modules/02-auth.md | #3 | — | — | — | — |
 | 03 | clientes | ⚪ | docs/modules/03-clientes.md | #4 | — | — | — | — |
 | 04 | vehiculos | ⚪ | docs/modules/04-vehiculos.md | #5 | — | — | — | — |
