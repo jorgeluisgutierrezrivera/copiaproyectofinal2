@@ -1,7 +1,7 @@
 # PROGRESS — Estado del proyecto
 
-Última actualización: 2026-06-16 · Módulo activo: 02-auth
-Esperando: GATE 2: CONCLUIDO (MR del módulo 02)
+Última actualización: 2026-06-16 · Módulo activo: 03-clientes (pendiente)
+Esperando: —
 
 ## Leyenda
 ⚪ Pendiente · 📝 Spec redacción · 🟠 Spec revisión (GATE 1) · 🟡 Iniciado ·
@@ -12,7 +12,7 @@ Esperando: GATE 2: CONCLUIDO (MR del módulo 02)
 |----|--------|--------|------|-------|------|----|-----|-------------|
 | 00 | infra | ✅ | docs/modules/00-infra.md | #1 | feat/modulo-00-infra | !1 | v0.00-modulo-infra | 5/5 plat · 5/5 front |
 | 01 | config | ✅ | docs/modules/01-config.md | #2 | feat/modulo-01-config | !2 | v0.01-modulo-config | 12 back · 9 front |
-| 02 | auth | 🔍 | docs/modules/02-auth.md | #3 | feat/modulo-02-auth | !3 | — | 10 back · 16 front |
+| 02 | auth | ✅ | docs/modules/02-auth.md | #3 | feat/modulo-02-auth | !3 | v0.02-modulo-auth | 10 back · 16 front |
 | 03 | clientes | ⚪ | docs/modules/03-clientes.md | #4 | — | — | — | — |
 | 04 | vehiculos | ⚪ | docs/modules/04-vehiculos.md | #5 | — | — | — | — |
 | 05 | alquileres-v | ⚪ | docs/modules/05-alquileres-v.md | #6 | — | — | — | — |
@@ -24,6 +24,7 @@ Esperando: GATE 2: CONCLUIDO (MR del módulo 02)
 | 11 | dashboard | ⚪ | docs/modules/11-dashboard.md | #12 | — | — | — | — |
 
 ## Bitácora (cronológico inverso)
+- 2026-06-16 — Módulo 02 → ✅ CONCLUIDO. MR !3 mergeado a `main` (commit `40948dc`), tag `v0.02-modulo-auth`, issue #3 cerrado. Siguiente: Módulo 03 (Clientes).
 - 2026-06-16 — Módulo 02 → 🔍 EN REVISIÓN. Backend 10/10, front 16/16, E2E PASS (JIT, perfil, sesión). **Esperando GATE 2.**
 - 2026-06-16 — Módulo 02 → 🟠 SPEC EN REVISIÓN (GATE 1 aprobado: JIT, core/auth + Usuarios, matriz de permisos).
 - 2026-06-16 — Módulo 01 → ✅ CONCLUIDO. MR !2 mergeado a `main` (commit `938e3ae`), tag `v0.01-modulo-config`, issue #2 cerrado. Login en navegador verificado. Siguiente: Módulo 02 (Auth).

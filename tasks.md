@@ -10,7 +10,7 @@
 
 - [x] Módulo 00 — Infraestructura  ✅
 - [x] Módulo 01 — Config  ✅
-- [ ] Módulo 02 — Auth  🔍 (en revisión — GATE 2)
+- [x] Módulo 02 — Auth  ✅
 - [ ] Módulo 03 — Clientes
 - [ ] Módulo 04 — Vehículos
 - [ ] Módulo 05 — Alquileres
@@ -74,6 +74,28 @@
   por **file provider** (provider Docker no conecta en Windows/Engine 29); **issuer Keycloak** fijo
   `localhost:8080` (split-horizon); tests backend contra `db_config_test` (Dev Services no conecta).
 - **Pendiente / Siguiente:** caché de parámetros (`@CacheResult`) → posible post-MVP. → Módulo 02 (Auth, `ms-auth`).
+
+### Módulo 02 — Auth ✅ (cerrado, commit 40948dc)
+- **Qué:** identidad local del sistema sincronizada con Keycloak. `/me` resuelve o **aprovisiona (JIT)**
+  el usuario por `keycloak_sub`, mapea su rol, deriva permisos granulares y registra la sesión. CRUD de
+  usuarios y consulta de roles para administración.
+- **Cómo:** `ms-auth` (8081, db_auth): entidades `Rol`/`Permiso`/`Usuario`/`SesionUsuario` +
+  `@ManyToMany roles_permisos`; `UsuarioService` (JIT, precedencia de rol, permisos, sesión 30 min) y
+  `RolService`; `UsuarioResource`/`RolResource` (`/api/v1/auth/...`); Flyway `V1__init_auth.sql`
+  (tablas + seeds roles(6)/permisos(25) + matriz). Frontend: slice NgRx `auth` desde `/me`, directiva
+  `*appHasPermiso`, `rolGuard`, perfil en el shell, pantalla `features/usuarios` (lista + editar).
+- **Reglas:** identidad por `keycloak_sub`; JIT con rol por precedencia (super_admin>…>supervisor, default
+  supervisor); permisos `["modulo:accion"]` desde `roles_permisos`; sesión una por ventana de 30 min;
+  `keycloak_sub`/email únicos (409); crear solo super_admin; admin no asigna super_admin.
+- **Impacto en esquema/contrato:** crea `roles`/`permisos`/`roles_permisos`/`usuarios`/`sesiones_usuario`
+  en `db_auth`. Define `/api/v1/auth/*`. Habilita a los módulos siguientes a resolver `usuarios.id` vía REST.
+- **Verificado:** **10/10 backend** + **16/16 front** (suite ≈38) + lint OK. **E2E** vía Traefik con JWT
+  de `admin.demo`: `/me` aprovisiona (super_admin, 25 permisos), `db_auth` usuarios=1 y sesiones=1, 401 sin token.
+- **Decisiones (GATE 1):** JIT; core/auth + pantalla Usuarios; matriz de permisos aprobada.
+- **Divergencias:** `ip_address` TEXT (no INET); claims desde `SecurityIdentity` (no `@Inject JsonWebToken`);
+  reiniciar Traefik tras editar `dynamic.yml` (Windows).
+- **Pendiente / Siguiente:** reconciliar `updated_by` de M01 (guardó el `sub`) cuando otros módulos
+  resuelvan `usuarios.id` vía ms-auth. → Módulo 03 (Clientes, `ms-clientes`).
 
 ---
 
