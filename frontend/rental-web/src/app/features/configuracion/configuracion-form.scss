@@ -1,0 +1,17 @@
+// Columna única estable (no depende del ancho; evita el reacomodo con overlays).
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 360px;
+  margin-top: 8px;
+}
+
+.form-grid mat-form-field {
+  width: 100%;
+}
+
+.clave-label {
+  margin: 0 0 8px;
+  opacity: 0.8;
+}

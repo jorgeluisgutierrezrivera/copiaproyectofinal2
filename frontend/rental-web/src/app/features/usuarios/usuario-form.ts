@@ -25,6 +25,7 @@ export interface UsuarioFormData {
     MatButtonModule,
   ],
   templateUrl: './usuario-form.html',
+  styleUrl: './usuario-form.scss',
 })
 export class UsuarioForm {
   private readonly fb = inject(FormBuilder);

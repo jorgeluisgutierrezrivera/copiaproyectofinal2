@@ -19,6 +19,14 @@
   (`@angular-eslint/schematics@21`). Regla: para cualquier `ng add`/dependencia del ecosistema
   Angular, fijar la versión a la MISMA major que `@angular/cli`; no usar `@latest` a ciegas.
 
+- 2026-06-16 (Mód. 02 / UI) — En el diálogo de editar usuario, los campos saltaban entre 2×2 y vertical
+  en cada click. Causa raíz: `<mat-form-field>` es `display: inline-block` y el form no tenía layout
+  propio, así que los campos fluían según el ancho disponible; al abrir el overlay del `mat-select`, el
+  CDK aplica `cdk-global-scrollblock` (cambia el ancho del documento un instante) y los campos se
+  reacomodaban. Solución: dar al formulario un **CSS grid explícito** (columnas fijas, ancho fijo dentro
+  del diálogo), no dependiente del ancho. Regla: los formularios en diálogos Material usan grid/flex
+  explícito con anchos definidos; nunca depender del flujo `inline-block` de los `mat-form-field`.
+
 - 2026-06-16 (Mód. 02 / gateway) — Tras añadir el router `ms-auth` a `dynamic.yml`, Traefik seguía
   devolviendo 404 en `/api/v1/auth`. Causa raíz: el `watch: true` del file provider no detecta cambios
   en archivos **bind-mount** de Docker Desktop en Windows (inotify no propaga). Solución: reiniciar

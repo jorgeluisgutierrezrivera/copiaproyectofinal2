@@ -1,0 +1,26 @@
+// Grid explícito de 2 columnas: estable, no depende del ancho disponible
+// (evita el reacomodo al abrir el overlay del mat-select).
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+  width: 440px;
+  max-width: 100%;
+  margin-top: 8px;
+}
+
+.form-grid mat-form-field {
+  width: 100%;
+}
+
+// La etiqueta de email y el toggle ocupan la fila completa.
+.email-label {
+  grid-column: 1 / -1;
+  margin: 0;
+  opacity: 0.8;
+}
+
+.form-grid mat-slide-toggle {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+}
