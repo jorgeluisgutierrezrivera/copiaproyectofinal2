@@ -1,7 +1,7 @@
 # PROGRESS — Estado del proyecto
 
 Última actualización: 2026-06-16 · Módulo activo: 00-infra
-Esperando: GATE 1: aprobación de spec (docs/modules/00-infra.md)
+Esperando: GATE 2: CONCLUIDO (MR del módulo 00)
 
 ## Leyenda
 ⚪ Pendiente · 📝 Spec redacción · 🟠 Spec revisión (GATE 1) · 🟡 Iniciado ·
@@ -10,7 +10,7 @@ Esperando: GATE 1: aprobación de spec (docs/modules/00-infra.md)
 ## Tablero
 | Nº | Módulo | Estado | Spec | Issue | Rama | MR | Tag | Tests acum. |
 |----|--------|--------|------|-------|------|----|-----|-------------|
-| 00 | infra | 🟠 | docs/modules/00-infra.md | #1 | — | — | — | — |
+| 00 | infra | 🔍 | docs/modules/00-infra.md | #1 | feat/modulo-00-infra | !1 | — | 5/5 plat · 5/5 front |
 | 01 | config | ⚪ | docs/modules/01-config.md | #2 | — | — | — | — |
 | 02 | auth | ⚪ | docs/modules/02-auth.md | #3 | — | — | — | — |
 | 03 | clientes | ⚪ | docs/modules/03-clientes.md | #4 | — | — | — | — |
@@ -24,5 +24,7 @@ Esperando: GATE 1: aprobación de spec (docs/modules/00-infra.md)
 | 11 | dashboard | ⚪ | docs/modules/11-dashboard.md | #12 | — | — | — | — |
 
 ## Bitácora (cronológico inverso)
-- 2026-06-16 — Módulo 00 → 🟠 SPEC EN REVISIÓN. Escrita `docs/modules/00-infra.md`. **Esperando GATE 1.**
+- 2026-06-16 — Módulo 00 → 🔍 EN REVISIÓN. Scaffold infra + frontend `rental-web` con `core/auth`. Verificado: 5/5 plataforma, 5/5 front, lint OK, auth E2E PASS. **Esperando GATE 2 (CONCLUIDO).**
+- 2026-06-16 — Módulo 00 → 🟡/🚧. GATE 1 aprobado (port 5432/pwd 1234, Flyway+validate, Traefik, buckets MinIO). Rama `feat/modulo-00-infra`.
+- 2026-06-16 — Módulo 00 → 🟠 SPEC EN REVISIÓN. Escrita `docs/modules/00-infra.md`. **GATE 1.**
 - 2026-06-16 — Arranque: repo inicializado y pusheado a `main` (commit `137751f`), `docs/` + archivos vivos, 19 labels y 12 issues (#1–#12) en GitLab.
