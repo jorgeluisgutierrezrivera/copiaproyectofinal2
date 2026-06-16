@@ -191,11 +191,12 @@ No aplica. `ms-config` no emite ni consume eventos.
   `realm-export.json` para probar el 403 en UI. Aplicarlo requiere recrear Keycloak en dev
   (`docker compose down -v && docker compose up -d`, que reimporta el realm). Marcado como dato `[DEMO]`.
 
-**Preguntas para el humano (no bloqueantes; confirmar antes de codear):**
-1. **NgRx para un CRUD tan chico:** ¿lo implemento con **NgRx** (consistencia con el stack y base para
-   los módulos grandes — mi recomendación) o con un servicio con *signals* (más simple)?
-2. **Crear parámetros desde la UI:** ¿habilito **POST** (crear nuevas claves) en la UI, o la UI solo
-   **edita** las claves existentes y la creación queda por API/migración? (Recomiendo: editar en UI,
-   crear deshabilitado por defecto, ya que las claves son del sistema.)
-3. **Usuario demo `agente.demo`:** ¿de acuerdo con añadirlo al realm (implica un `down -v` en dev para
-   reimportar), o prefieres que el 403 se valide solo a nivel backend con `@TestSecurity`?
+**Decisiones resueltas en GATE 1 (2026-06-16):**
+1. **Estado del front:** ✅ **NgRx** (slice `configuracion`), por consistencia con el stack y como base
+   para los módulos grandes.
+2. **UI:** ✅ **solo editar** las claves existentes (valor/descripcion). El endpoint `POST` existe y se
+   prueba, pero la creación de claves nuevas no se expone en la UI (son del sistema).
+3. **Prueba 403:** ✅ a nivel **backend con `@TestSecurity`** (rol no-admin → 403); en la UI el botón
+   *Editar* se oculta por rol. **No** se añade `agente.demo` al realm (sin `down -v`).
+
+**Preguntas abiertas pendientes:** ninguna.
