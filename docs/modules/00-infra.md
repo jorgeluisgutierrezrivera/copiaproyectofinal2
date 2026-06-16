@@ -1,8 +1,16 @@
 # Módulo 00 — Infraestructura
 
-> Spec de desarrollo. Se aprueba en **GATE 1** antes de codear.
-> Estado actual: 🟠 SPEC EN REVISIÓN · Backend: plataforma (sin microservicio de negocio) ·
+> Spec de desarrollo. **Aprobada en GATE 1 el 2026-06-16** (con correcciones).
+> Estado actual: 🟡 INICIADO · Backend: plataforma (sin microservicio de negocio) ·
 > Frontend: scaffold `rental-web` + `core/auth`
+>
+> **Correcciones aprobadas en GATE 1 (anulan a los specs globales donde difieran):**
+> - PostgreSQL se publica en el puerto **5432** del host (no 5433) y la contraseña de `postgres`
+>   es **`1234`** (no `postgres`). Esto aplica en cascada a TODOS los módulos siguientes
+>   (`application.properties`, JDBC URLs, `.env`).
+> - DDL por servicio con **Flyway** + `hibernate-orm.database.generation=validate`.
+> - Enrutamiento del frontend a las APIs **vía Traefik** (`/api/v1/*`).
+> - **Buckets MinIO** creados en infra: `contratos`, `recibos`, `imagenes`, `documentos`.
 >
 > Este módulo es **transversal**: no entrega un microservicio de dominio, sino la **plataforma
 > base** sobre la que se montarán los 10 microservicios y el frontend. No crea tablas de negocio
@@ -24,8 +32,11 @@ que el Módulo 01 en adelante solo añada su microservicio + su feature.
 - `.env.example` con todas las variables de entorno usadas por la plataforma.
 - `infrastructure/postgres/init-databases.sql` → crea las **11 bases de datos vacías**.
 - `infrastructure/keycloak/realm-export.json` → realm `alquileres` con clients y roles preconfigurados.
-- `infrastructure/traefik/traefik.yml` + `dynamic.yml` → gateway con dashboard y routing base.
+- `infrastructure/traefik/traefik.yml` + `dynamic.yml` → gateway con dashboard y routing base
+  (los routers `/api/v1/*` por microservicio se añaden a medida que cada módulo entra).
 - `infrastructure/rabbitmq/rabbitmq.conf` → broker con plugin management.
+- `infrastructure/minio/` (init) → crea los buckets base `contratos`, `recibos`, `imagenes`,
+  `documentos` al arrancar (contenedor `mc` de un solo uso).
 - Scaffold **Angular 21** en `frontend/rental-web` (standalone, NgRx, Angular Material) con:
   `core/auth` (keycloak.service, auth.guard, auth.interceptor), `app.config.ts`, `app.routes.ts`,
   `environments/`, layout shell mínimo (login/logout + ruta protegida de prueba).
@@ -79,7 +90,7 @@ módulos consumirán:
 
 | Servicio | URL local | Credenciales | Healthcheck |
 |---|---|---|---|
-| PostgreSQL | `localhost:5433` | postgres / postgres | `pg_isready -U postgres` (interno 5432) |
+| PostgreSQL | `localhost:5432` | postgres / 1234 | `pg_isready -U postgres` (interno 5432) |
 | pgAdmin | http://localhost:5050 | admin@rental.com / admin | HTTP 200 |
 | Keycloak | http://localhost:8080 | admin / admin | realm `alquileres` accesible |
 | RabbitMQ AMQP | `localhost:5672` | guest / guest | — |
@@ -90,7 +101,8 @@ módulos consumirán:
 | Traefik dashboard | http://localhost:8888 | — | HTTP 200 |
 | Frontend (dev) | http://localhost:4200 | login Keycloak | `ng serve` |
 
-> Puertos exactos del `project-spec.md` (sección 13). PostgreSQL publica **5433** (interno 5432).
+> Puertos del `project-spec.md` §13, **salvo PostgreSQL**: por corrección de GATE 1 se publica en
+> **5432** (interno 5432) con contraseña **`1234`**. Los demás puertos se mantienen.
 
 ## 5. Reglas / invariantes de la plataforma
 
@@ -174,17 +186,28 @@ módulos consumirán:
 
 ## 9. Definition of Done del módulo
 
-- [ ] Estructura de monorepo creada (`backend/`, `frontend/`, `infrastructure/`).
-- [ ] `docker-compose.yml` con postgres, pgadmin, keycloak, rabbitmq, minio, traefik + red + volúmenes + healthchecks.
-- [ ] `.env.example` completo; `.env` ignorado.
-- [ ] `infrastructure/postgres/init-databases.sql` crea las 11 DBs.
-- [ ] `infrastructure/keycloak/realm-export.json` (realm, roles, clients, usuario demo).
-- [ ] `infrastructure/traefik/{traefik.yml,dynamic.yml}` y `infrastructure/rabbitmq/rabbitmq.conf`.
-- [ ] `frontend/rental-web` scaffold + `core/auth` (service, guard, interceptors) + shell + environments.
-- [ ] `docker compose up -d` deja los 6 servicios `healthy`/arriba; los 5 smoke checks pasan.
-- [ ] `ng build` + `ng lint` limpios; test(s) front en verde.
-- [ ] Smoke E2E de login documentado (caso feliz + sin sesión + logout).
-- [ ] `tasks.md` (A y B), `PROGRESS.md`, issue #1 y `lessons.md` actualizados; tag `v0.00-modulo-infra`.
+- [x] Estructura de monorepo creada (`backend/`, `frontend/`, `infrastructure/`).
+- [x] `docker-compose.yml` con postgres, pgadmin, keycloak, rabbitmq, minio, traefik + red + volúmenes + healthchecks.
+- [x] `.env.example` completo; `.env` ignorado.
+- [x] `infrastructure/postgres/init-databases.sql` crea las 11 DBs.
+- [x] `infrastructure/keycloak/realm-export.json` (realm, roles, clients, usuario demo).
+- [x] `infrastructure/traefik/{traefik.yml,dynamic.yml}` y `infrastructure/rabbitmq/rabbitmq.conf`.
+- [x] `frontend/rental-web` scaffold + `core/auth` (service, guard, interceptors) + shell + environments.
+- [x] `docker compose up -d` deja los 6 servicios `healthy`/arriba; los 5 smoke checks pasan.
+- [x] `ng build` (dev + prod) + `ng lint` limpios; tests front en verde (5/5, vitest).
+- [x] Smoke E2E de login verificado a nivel protocolo (token de `admin.demo` con rol `super_admin`).
+- [ ] `tasks.md` (A y B), `PROGRESS.md`, issue #1 y `lessons.md` actualizados; tag `v0.00-modulo-infra` (al cerrar en GATE 2).
+
+### Verificación realizada (2026-06-16)
+- **Plataforma 5/5** (`infrastructure/smoke-checks.ps1`): Postgres con 11 bases `db_*`; Keycloak realm
+  `alquileres` (OIDC well-known 200); RabbitMQ UI 200; MinIO health 200 + 4 buckets; Traefik dashboard 200.
+- **Frontend:** `ng build` dev y prod OK (prod 382 kB inicial); `ng lint` limpio; **5/5 tests** (vitest)
+  — `App` (2) y `KeycloakService` (3).
+- **Auth E2E (protocolo):** token `password` grant para `admin.demo` vía client `rental-web`; el JWT
+  contiene `realm_access.roles = [super_admin]`. Pendiente: prueba manual en navegador (login → /inicio).
+- **Divergencias vs spec global:** PostgreSQL en 5432 / password `1234` (GATE 1); runner de tests del
+  front es **vitest** (default de Angular 21), no Karma/Jasmine; auth con **keycloak-js** directo
+  (keycloak-angular no necesario) por compatibilidad con Angular 21.
 
 ## 10. Decisiones y preguntas abiertas
 
@@ -202,13 +225,14 @@ módulos consumirán:
 - **Angular 21** con componentes standalone (sin NgModules) y NgRx store raíz vacío (los features
   añadirán sus slices).
 
-**Preguntas para el humano (no bloqueantes, pero conviene confirmar antes de codear):**
-1. **DDL de tablas:** ¿confirmas **Flyway por microservicio** con `generation=validate` (mi
-   recomendación, más cercano a producción), o prefieres `generation=update` en dev por rapidez?
-2. **Keycloak en prod-like:** ¿basta `start-dev --import-realm` para todo el proyecto (suficiente
-   para un trabajo académico), o quieres `start` con base `db_keycloak` ya desde infra?
-3. **Traefik vs puertos directos:** ¿enrutamos los microservicios por Traefik (`http://localhost/api/...`)
-   o, para simplificar el desarrollo, el frontend pega directo a cada puerto `808x` y Traefik queda
-   como extra? (Recomiendo Traefik para fidelidad con el spec, exponiendo `/api/v1/*` por servicio.)
-4. **MinIO:** ¿creamos buckets base (`contratos`, `recibos`, `imagenes`, `documentos`) ya en infra,
-   o cada módulo crea el suyo cuando lo necesite?
+**Decisiones resueltas en GATE 1 (2026-06-16):**
+1. **DDL de tablas:** ✅ **Flyway por microservicio** con `generation=validate`. El DDL de cada
+   servicio se deriva de `docs/schema_full.sql`. Infra solo crea las bases vacías.
+2. **PostgreSQL:** ✅ host **5432**, contraseña **`1234`** (override de los specs globales).
+3. **Enrutamiento:** ✅ **Traefik** expone `/api/v1/*` por microservicio; el frontend usa un solo
+   origen (`http://localhost`). Cada módulo añade su router Traefik al entrar.
+4. **MinIO:** ✅ infra crea los buckets base `contratos`, `recibos`, `imagenes`, `documentos`.
+5. **Keycloak:** ✅ `start-dev --import-realm` (suficiente para el alcance académico; el realm
+   `alquileres` se importa desde `realm-export.json`). Keycloak usa la base `db_keycloak`.
+
+**Preguntas abiertas pendientes:** ninguna.

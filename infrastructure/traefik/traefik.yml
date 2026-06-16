@@ -1,0 +1,27 @@
+# ============================================================
+#  Traefik 3 — configuración estática
+#  Gateway de rental-system. Dashboard en :8080 (host 8888).
+#  Los routers /api/v1/* por microservicio se definen vía labels
+#  Docker (en cada servicio) o en dynamic.yml a medida que entran.
+# ============================================================
+
+api:
+  dashboard: true
+  insecure: true            # dev: dashboard sin auth en el puerto 8080
+
+entryPoints:
+  web:
+    address: ":80"
+
+providers:
+  docker:
+    exposedByDefault: false
+    network: rental-net
+  file:
+    filename: /etc/traefik/dynamic.yml
+    watch: true
+
+log:
+  level: INFO
+
+accessLog: {}

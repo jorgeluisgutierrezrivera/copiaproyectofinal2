@@ -1,0 +1,36 @@
+# ============================================================
+#  Traefik 3 — configuración dinámica (file provider)
+#  Routers y middlewares que NO vienen de labels Docker.
+#  Los microservicios añadirán aquí (o por labels) su router
+#  /api/v1/<recurso> a medida que cada módulo entra.
+# ============================================================
+
+http:
+  middlewares:
+    # CORS para el frontend Angular (http://localhost:4200)
+    cors-frontend:
+      headers:
+        accessControlAllowMethods:
+          - GET
+          - POST
+          - PUT
+          - PATCH
+          - DELETE
+          - OPTIONS
+        accessControlAllowHeaders:
+          - "Authorization"
+          - "Content-Type"
+          - "Accept"
+        accessControlAllowOriginList:
+          - "http://localhost:4200"
+        accessControlMaxAge: 100
+        addVaryHeader: true
+
+    # Rate limit defensivo básico
+    rate-limit:
+      rateLimit:
+        average: 100
+        burst: 50
+
+  routers: {}     # se completará por módulo (ms-config, ms-auth, ...)
+  services: {}

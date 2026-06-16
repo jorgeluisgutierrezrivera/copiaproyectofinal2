@@ -1,0 +1,9 @@
+# Normaliza finales de línea: LF en el repo para archivos de texto.
+* text=auto eol=lf
+
+# Binarios (sin conversión)
+*.png binary
+*.jpg binary
+*.ico binary
+*.pdf binary
+*.zip binary
