@@ -20,6 +20,7 @@ import { Configuracion, ConfiguracionUpdate } from '../../core/models/configurac
     MatButtonModule,
   ],
   templateUrl: './configuracion-form.html',
+  styleUrl: './configuracion-form.scss',
 })
 export class ConfiguracionForm {
   private readonly fb = inject(FormBuilder);
