@@ -19,6 +19,12 @@
   (`@angular-eslint/schematics@21`). Regla: para cualquier `ng add`/dependencia del ecosistema
   Angular, fijar la versión a la MISMA major que `@angular/cli`; no usar `@latest` a ciegas.
 
+- 2026-06-16 (Mód. 02 / gateway) — Tras añadir el router `ms-auth` a `dynamic.yml`, Traefik seguía
+  devolviendo 404 en `/api/v1/auth`. Causa raíz: el `watch: true` del file provider no detecta cambios
+  en archivos **bind-mount** de Docker Desktop en Windows (inotify no propaga). Solución: reiniciar
+  Traefik (`docker compose restart traefik`) tras editar `dynamic.yml`. Regla: en Windows, después de
+  editar `infrastructure/traefik/dynamic.yml` reiniciar Traefik; no confiar en el hot-reload del watch.
+
 - 2026-06-16 (Mód. 01 / gateway) — Traefik devolvía 404 en `/api/v1/config` pese a las labels del
   contenedor. Causa raíz: el **provider Docker de Traefik no conecta** con el socket de Docker Desktop
   en Windows ("Failed to retrieve information of the docker client and server host: Error response

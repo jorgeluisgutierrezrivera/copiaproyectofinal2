@@ -161,22 +161,34 @@ No aplica en este módulo (posible `usuario.creado`/`sesion.iniciada` hacia audi
 ## 9. Definition of Done del módulo
 
 ### Backend
-- [ ] Estructura `com.rental.auth`; entidades `Rol`/`Permiso`/`Usuario`/`SesionUsuario` + `@ManyToMany roles_permisos`.
-- [ ] Flyway `V1__init_auth.sql`: tablas + seeds `roles`(6), `permisos`(25), **`roles_permisos`** (matriz §5.4).
-- [ ] Repositorios; `AuthService`/`UsuarioService` con JIT, mapeo de rol, permisos, sesión.
-- [ ] `AuthResource`/`UsuarioResource` (`/api/v1/auth/...`) con `@RolesAllowed`, OpenAPI, paginación.
-- [ ] DTOs validados + responses; mappers; reusar patrón de errores y `PageResponse`.
-- [ ] `application.properties` (8081, `db_auth`, OIDC `ms-auth`, Flyway), `Dockerfile`, compose + Traefik `/api/v1/auth`.
-- [ ] `mvn test` verde; levanta en Docker; `/health` y Swagger UI OK.
+- [x] Estructura `com.rental.auth`; entidades `Rol`/`Permiso`/`Usuario`/`SesionUsuario` + `@ManyToMany roles_permisos`.
+- [x] Flyway `V1__init_auth.sql`: tablas + seeds `roles`(6), `permisos`(25), **`roles_permisos`** (matriz §5.4).
+- [x] Repositorios; `UsuarioService`/`RolService` con JIT, mapeo de rol por precedencia, permisos, sesión.
+- [x] `UsuarioResource`/`RolResource` (`/api/v1/auth/...`) con `@RolesAllowed`, OpenAPI, paginación.
+- [x] DTOs validados + responses; `AuthMapper`; patrón de errores + `PageResponse`.
+- [x] `application.properties` (8081, `db_auth`, OIDC `ms-auth`, Flyway), `Dockerfile`, compose + Traefik `/api/v1/auth`.
+- [x] `mvn test` verde (10/10); levanta en Docker (perfil prod); Flyway migra `db_auth`.
 
 ### Frontend
-- [ ] Slice NgRx `auth` poblado desde `/me`; `hasPermiso` + directiva `*appHasPermiso`.
-- [ ] Perfil en el shell; pantalla `features/usuarios` (lista + editar rol/estado) con guard de rol.
-- [ ] `ng build` + `ng lint` limpios; tests vitest en verde.
+- [x] Slice NgRx `auth` poblado desde `/me` (global, tras init de Keycloak); directiva `*appHasPermiso` + `rolGuard`.
+- [x] Perfil (nombre + rol) en el shell; pantalla `features/usuarios` (lista + editar rol/estado) con guard de rol.
+- [x] `ng build` + `ng lint` limpios; tests vitest en verde (16/16).
 
 ### Integración
-- [ ] Smoke E2E: login → perfil resuelto (JIT) + sesión en `db_auth`; admin edita rol de un usuario.
-- [ ] Spec refleja lo construido; `tasks.md` (A+B), `PROGRESS.md`, issue #3 y `lessons.md` actualizados.
+- [x] Smoke E2E: login `admin.demo` → `/me` JIT (rol super_admin, 25 permisos) + sesión en `db_auth`; lista de usuarios; 401 sin token.
+- [x] Spec refleja lo construido; `tasks.md` (A+B), `PROGRESS.md`, issue #3 y `lessons.md` actualizados.
+
+### Verificación realizada (2026-06-16)
+- **Backend 10/10** (`mvn test`): `UsuarioResourceTest` (8: /me JIT, precedencia de rol, 401, listar 200/403,
+  roles, crear 201/409, crear 403) + `UsuarioServiceTest` (2: mapeo de rol y rol por defecto).
+- **Frontend 16/16** (vitest): `AuthApiService` (3) + directiva `*appHasPermiso` (2) + `Usuarios` (2) +
+  acumulados de M00/M01 (App, Keycloak, ConfigService, Configuracion).
+- **E2E** vía Traefik con JWT de `admin.demo`: `/me` aprovisiona el usuario local (super_admin, 25
+  permisos), registra sesión; `db_auth` con usuarios=1 y sesiones=1; 401 sin token.
+- **Divergencias técnicas:** `ip_address` como TEXT (no INET) por compatibilidad ORM; claims del JWT
+  leídos desde `SecurityIdentity` (no `@Inject JsonWebToken`, que falla con OIDC deshabilitado en test);
+  roles de realm mapeados por Quarkus OIDC (Keycloak) a `SecurityIdentity`. Tras editar `dynamic.yml`
+  hay que reiniciar Traefik en Windows (watch no recarga bind-mounts).
 
 ## 10. Decisiones y preguntas abiertas
 
