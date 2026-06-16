@@ -1,0 +1,47 @@
+# ── Java / Maven / Quarkus ───────────────────────────────────
+target/
+build/
+*.class
+*.jar
+*.war
+.mvn/wrapper/maven-wrapper.jar
+dependency-reduced-pom.xml
+# Quarkus
+.quarkus/
+quarkus.log
+
+# ── Node / Angular ───────────────────────────────────────────
+node_modules/
+dist/
+.angular/
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+coverage/
+.nyc_output/
+
+# ── Entorno / secrets ────────────────────────────────────────
+.env
+*.local
+!.env.example
+
+# ── IDE ──────────────────────────────────────────────────────
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+
+# ── OS ───────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Recuperación de glab ─────────────────────────────────────
+*.recover.json
+
+# ── Binarios / material fuente redundante (los specs viven en docs/) ──
+*.zip
+SPECTS.pdf
