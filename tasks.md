@@ -10,7 +10,7 @@
 
 - [x] Módulo 00 — Infraestructura  ✅
 - [x] Módulo 01 — Config  ✅
-- [ ] Módulo 02 — Auth  🟠 (spec en revisión — GATE 1)
+- [ ] Módulo 02 — Auth  🔍 (en revisión — GATE 2)
 - [ ] Módulo 03 — Clientes
 - [ ] Módulo 04 — Vehículos
 - [ ] Módulo 05 — Alquileres
