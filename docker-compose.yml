@@ -12,8 +12,9 @@ services:
     image: postgres:15-alpine
     container_name: rental-postgres
     restart: unless-stopped
+    # Host 5433 (el 5432 del host lo ocupa un PostgreSQL local). Interno sigue 5432.
     ports:
-      - "${POSTGRES_HOST_PORT:-5432}:5432"
+      - "${POSTGRES_HOST_PORT:-5433}:5432"
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-1234}
@@ -142,6 +143,35 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ./infrastructure/traefik/traefik.yml:/etc/traefik/traefik.yml:ro
       - ./infrastructure/traefik/dynamic.yml:/etc/traefik/dynamic.yml:ro
+    networks:
+      - rental-net
+
+  # ── Microservicio: Config (Módulo 01) ────────────────────────
+  ms-config:
+    build: ./backend/ms-config
+    container_name: rental-ms-config
+    restart: unless-stopped
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: db_config
+      DB_USER: postgres
+      DB_PASSWORD: 1234
+      KEYCLOAK_URL: http://keycloak:8080
+      KEYCLOAK_REALM: alquileres
+      KEYCLOAK_CLIENT_ID: ms-config
+      KEYCLOAK_CLIENT_SECRET: secret
+      CORS_ORIGINS: http://localhost:4200
+    depends_on:
+      postgres:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.ms-config.rule=PathPrefix(`/api/v1/config`)"
+      - "traefik.http.routers.ms-config.entrypoints=web"
+      - "traefik.http.services.ms-config.loadbalancer.server.port=8090"
     networks:
       - rental-net
 
