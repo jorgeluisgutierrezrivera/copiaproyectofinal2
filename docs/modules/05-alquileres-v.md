@@ -1,7 +1,7 @@
 # Módulo 05 — Alquileres de vehículo
 
-> Spec de desarrollo. Se aprueba en **GATE 1** antes de codear.
-> Estado actual: 🟠 SPEC EN REVISIÓN · Backend: `ms-alquileres-v` (puerto 8084, BD `db_alquileres_v`) ·
+> Spec de desarrollo. Aprobada en **GATE 1** (2026-06-17). Construido y verificado; pendiente **GATE 2**.
+> Estado actual: 🔍 EN REVISIÓN (MR) · Backend: `ms-alquileres-v` (puerto 8084, BD `db_alquileres_v`) ·
 > Frontend: `features/alquileres`
 >
 > Primer módulo **transaccional** y de mayor integración: orquesta el ciclo de vida del alquiler
@@ -144,21 +144,29 @@ reserva `[DEMO]` (el vehículo pasa a `en_alquiler`) → entregar → completar 
 ## 9. Definition of Done del módulo
 
 ### Backend
-- [ ] Estructura `com.rental.alquileres`; entidades + enum; Flyway `V1` (3 tablas, constraints, índices).
-- [ ] Repositorios (incl. solape de fechas); `AlquilerService` con reglas §5; REST clients (auth/clientes/vehiculos/config).
-- [ ] Resource `/api/v1/alquileres-vehiculo...` con `@RolesAllowed`, OpenAPI, paginación + filtros.
-- [ ] DTOs validados + responses; mappers; errores + `PageResponse`.
-- [ ] `application.properties` (8084, `db_alquileres_v`, OIDC, REST clients), `Dockerfile`, compose + Traefik.
-- [ ] `mvn test` verde; levanta en Docker.
+- [x] Estructura `com.rental.alquileres`; entidades + enum; Flyway `V1` (3 tablas, constraints, índices).
+- [x] Repositorios (incl. solape de fechas); `AlquilerService` con reglas §5; REST clients (auth/clientes/vehiculos/config).
+- [x] Resource `/api/v1/alquileres-vehiculo...` con `@RolesAllowed`, OpenAPI, paginación + filtros.
+- [x] DTOs validados + responses; mappers; errores + `PageResponse`.
+- [x] `application.properties` (8084, `db_alquileres_v`, OIDC, REST clients), `Dockerfile`, compose + Traefik.
+- [x] `mvn test` verde (11/11); levanta en Docker (prod, Flyway V1 OK).
 
 ### Frontend
-- [ ] `features/alquileres` (lista + reserva + detalle con acciones, cargos, contrato), rutas lazy + guard, enlace en shell.
-- [ ] Servicios HTTP + slice NgRx; permisos con `*appHasPermiso`.
-- [ ] `ng build` + `ng lint` limpios; tests vitest en verde.
+- [x] `features/alquileres` (lista + reserva + detalle con acciones, cargos, contrato), rutas lazy + guard, enlace en shell.
+- [x] Servicios HTTP + slice NgRx; permisos con `*appHasPermiso` (`alquileres_v:*`).
+- [x] `ng build` + `ng lint` limpios; tests vitest en verde (33/33 suite completa).
 
 ### Integración
-- [ ] Smoke E2E (reservar → entregar → completar) con sincronización del estado del vehículo y validaciones.
-- [ ] Spec refleja lo construido; `tasks.md` (A+B), `PROGRESS.md`, issue #6 y `lessons.md` actualizados.
+- [x] Smoke E2E (reservar → entregar → completar) con sincronización del estado del vehículo y validaciones.
+- [x] Spec refleja lo construido; `tasks.md` (A+B), `PROGRESS.md`, issue #6 y `lessons.md` actualizados.
+
+### Verificación (2026-06-17)
+- **Backend** `ms-alquileres-v`: `mvn test` → **11/11**. **ms-vehiculos** (con `PATCH /kilometraje`): **11/11**.
+- **Frontend**: `ng lint` limpio · vitest **33/33** (incl. servicio 5 + lista 2 del módulo).
+- **E2E** `infrastructure/smoke-alquileres-v.ps1` (Traefik :80, token real): **9/9** — reservar (total estimado 175),
+  vehículo→`en_alquiler`, entregar→`activo`, completar→`completado` (total final 1250 con cargos automáticos
+  *Km excedente* + *Combustible faltante*), vehículo→`disponible` con km sincronizado (8000), contrato `ALQ-00001`
+  y duplicado→409.
 
 ## 10. Decisiones y preguntas abiertas
 
@@ -168,12 +176,13 @@ reserva `[DEMO]` (el vehículo pasa a `en_alquiler`) → entregar → completar 
 - **Sincronización de estado del vehículo** vía `PATCH /vehiculos/{id}/estado` (creado en M04).
 - **REST clients con token propagado** (patrón M03/M04).
 
-**Preguntas para el humano:**
-1. **Cargos automáticos en la devolución:** ¿implemento el **cálculo automático de km excedente y
-   combustible** (recomendado — es la regla §14 del proyecto, consultando la tarifa de la categoría), o
-   en MVP dejo solo **cargos manuales** + `total_final = total_estimado + cargos manuales`?
-2. **Contratos:** ¿genero el `nro_contrato` (prefijo desde `ms-config`) en este módulo (recomendado,
-   completa el flujo y demuestra el consumo de ms-config) o lo dejo **post-MVP**?
-3. **Kilometraje del vehículo al completar:** la regla §14 dice actualizar `vehiculos.kilometraje_actual`.
-   ¿Agrego un endpoint `PATCH /vehiculos/{id}/kilometraje` en **ms-vehiculos** para sincronizarlo
-   (recomendado), o por ahora el `km_retorno` queda solo en el alquiler?
+**Decisiones resueltas en GATE 1 (2026-06-17):**
+1. ✅ **Cargos automáticos** en la devolución: km excedente (`(kmRecorrido - km_libre_dia*días) *
+   costo_km_extra`) y combustible faltante (diferencia * tarifa fija), además de cargos manuales.
+   `total_final = total_estimado + Σ cargos`.
+2. ✅ **Contratos** con `nro_contrato = <prefijo_contrato_v de ms-config>-<secuencial>`; PDF post-MVP.
+3. ✅ **`PATCH /vehiculos/{id}/kilometraje`** nuevo en ms-vehiculos; al completar se sincroniza
+   `kilometraje_actual = km_retorno` (pequeño añadido al M04, en esta rama).
+Además: snapshot de tarifa desde categoría; sync de estado vía `PATCH /estado`; REST clients con token propagado.
+
+**Preguntas abiertas pendientes:** ninguna.

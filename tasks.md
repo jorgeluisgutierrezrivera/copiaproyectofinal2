@@ -13,7 +13,7 @@
 - [x] Módulo 02 — Auth  ✅
 - [x] Módulo 03 — Clientes  ✅
 - [x] Módulo 04 — Vehículos  ✅
-- [ ] Módulo 05 — Alquileres  🟠 (spec en revisión — GATE 1)
+- [ ] Módulo 05 — Alquileres  🔍 (construido y verificado — en revisión, GATE 2)
 - [ ] Módulo 06 — Inmuebles
 - [ ] Módulo 07 — Arrendamientos
 - [ ] Módulo 08 — Pagos
@@ -136,6 +136,28 @@
   a clientes); UI para agregar imágenes y campo de imagen principal con preview en el form.
 - **Decisiones (GATE 1):** imágenes metadato URL; mantenimientos con cambio de estado; `PATCH /estado`; enums VARCHAR.
 - **Pendiente / Siguiente:** upload real de imágenes a MinIO (post-MVP). → Módulo 05 (Alquileres, `ms-alquileres-v`).
+
+### Módulo 05 — Alquileres de vehículo 🔍 (construido y verificado — GATE 2 pendiente)
+- **Qué:** ciclo de vida del alquiler de vehículos — reserva → entrega → devolución (completar)/cancelación,
+  con cargos adicionales (automáticos + manuales) y contrato. Primer módulo transaccional y de mayor integración.
+- **Cómo:** `ms-alquileres-v` (8084, db_alquileres_v): entidades `AlquilerVehiculo`/`ContratoVehiculo`/
+  `CargoAdicionalVehiculo` + enum `EstadoAlquilerV` (VARCHAR); Flyway `V1` (3 tablas, ck_fechas/ck_km, índices);
+  `AlquilerService` (reglas §5); `AlquilerResource` `/api/v1/alquileres-vehiculo...`. REST clients con token
+  propagado a `ms-clientes`/`ms-vehiculos`/`ms-auth`/`ms-config`. Frontend `features/alquileres`: lista (filtro
+  estado) + `ReservaForm` + `AlquilerDetalle` (entregar/completar/cancelar, cargos, contrato) + diálogos.
+- **Reglas:** cliente no en lista negra y vehículo `disponible` (409); sin solape de fechas (409); snapshot de
+  tarifa de la categoría; `total_estimado = precio_dia*días`; al completar, cargos automáticos (km excedente +
+  combustible faltante) y `total_final = total_estimado + Σ cargos`; transiciones de estado validadas; contrato
+  `<prefijo_contrato_v>-<secuencial>` (único, duplicado 409).
+- **Impacto en esquema/contrato:** crea 3 tablas en `db_alquileres_v`. Consume `PATCH /vehiculos/{id}/estado`
+  (M04) y **añade `PATCH /vehiculos/{id}/kilometraje`** a ms-vehiculos (en esta rama). Sincroniza el vehículo:
+  reserva→`en_alquiler`, completar/cancelar→`disponible`; al completar fija `kilometraje_actual = km_retorno`.
+- **Verificado (2026-06-17):** **11/11 backend** (+ ms-vehiculos 11/11) + **33/33 front** + lint OK. **E2E 9/9**
+  (`infrastructure/smoke-alquileres-v.ps1`): reservar (est. 175) → `en_alquiler` → entregar `activo` → completar
+  `completado` (final 1250 con cargos *Km excedente*+*Combustible faltante*) → vehículo `disponible` km=8000;
+  contrato `ALQ-00001` + duplicado 409.
+- **Decisiones (GATE 1):** cargos automáticos; contratos con prefijo de ms-config; `PATCH /kilometraje` en M04.
+- **Pendiente / Siguiente:** PDF de contrato a MinIO (post-MVP). Cierre tras GATE 2 (actualizar hash de commit).
 
 ---
 
