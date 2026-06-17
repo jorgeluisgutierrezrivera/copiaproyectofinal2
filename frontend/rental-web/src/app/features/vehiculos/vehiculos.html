@@ -1,0 +1,77 @@
+<div class="page">
+  <div class="header">
+    <h1>Vehículos</h1>
+    <button mat-flat-button color="primary" *appHasPermiso="'vehiculos:crear'" (click)="nuevo()">
+      <mat-icon>add</mat-icon> Nuevo
+    </button>
+  </div>
+
+  <div class="filtros">
+    <mat-form-field appearance="outline">
+      <mat-label>Buscar</mat-label>
+      <input matInput [(ngModel)]="q" (keyup.enter)="buscar()" placeholder="marca, modelo o placa" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Estado</mat-label>
+      <mat-select [(ngModel)]="estado" (selectionChange)="buscar()">
+        <mat-option value="">Todos</mat-option>
+        <mat-option value="disponible">Disponible</mat-option>
+        <mat-option value="en_alquiler">En alquiler</mat-option>
+        <mat-option value="en_mantenimiento">En mantenimiento</mat-option>
+        <mat-option value="baja">Baja</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Categoría</mat-label>
+      <mat-select [(ngModel)]="categoriaId" (selectionChange)="buscar()">
+        <mat-option value="">Todas</mat-option>
+        @for (c of categorias(); track c.id) {
+          <mat-option [value]="c.id">{{ c.nombre }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <a mat-stroked-button routerLink="/vehiculos/categorias"><mat-icon>category</mat-icon> Categorías</a>
+  </div>
+
+  @if (loading()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+
+  <table mat-table [dataSource]="items()" class="mat-elevation-z1 tabla">
+    <ng-container matColumnDef="placa">
+      <th mat-header-cell *matHeaderCellDef>Placa</th>
+      <td mat-cell *matCellDef="let v">{{ v.placa }}</td>
+    </ng-container>
+    <ng-container matColumnDef="vehiculo">
+      <th mat-header-cell *matHeaderCellDef>Vehículo</th>
+      <td mat-cell *matCellDef="let v">{{ v.marca }} {{ v.modelo }} ({{ v.anio }})</td>
+    </ng-container>
+    <ng-container matColumnDef="categoria">
+      <th mat-header-cell *matHeaderCellDef>Categoría</th>
+      <td mat-cell *matCellDef="let v">{{ nombreCategoria(v.categoriaId) }}</td>
+    </ng-container>
+    <ng-container matColumnDef="estado">
+      <th mat-header-cell *matHeaderCellDef>Estado</th>
+      <td mat-cell *matCellDef="let v">{{ v.estado }}</td>
+    </ng-container>
+    <ng-container matColumnDef="acciones">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let v">
+        <a mat-icon-button [routerLink]="[v.id]" title="Ver detalle"><mat-icon>visibility</mat-icon></a>
+        <button mat-icon-button *appHasPermiso="'vehiculos:editar'" (click)="editar(v)" title="Editar">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button *appHasPermiso="'vehiculos:eliminar'" (click)="darDeBaja(v)" title="Dar de baja">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+    <tr mat-row *matRowDef="let row; columns: columnas"></tr>
+  </table>
+
+  @if (!loading() && items().length === 0) {
+    <p class="vacio">No hay vehículos.</p>
+  }
+</div>

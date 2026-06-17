@@ -1,0 +1,61 @@
+<div class="page">
+  <a mat-button routerLink="/vehiculos"><mat-icon>arrow_back</mat-icon> Volver</a>
+
+  @if (vehiculo(); as v) {
+    <mat-card class="bloque">
+      <mat-card-header>
+        <mat-card-title>{{ v.marca }} {{ v.modelo }} ({{ v.anio }})</mat-card-title>
+        <mat-card-subtitle>Placa {{ v.placa }} · {{ v.estado }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p><strong>Color:</strong> {{ v.color || '—' }} · <strong>Combustible:</strong> {{ v.tipoCombustible || '—' }}</p>
+        <p><strong>Chasis:</strong> {{ v.nroChasis || '—' }} · <strong>Km:</strong> {{ v.kilometrajeActual }}</p>
+        <p><strong>Ubicación:</strong> {{ v.ubicacionActual || '—' }}</p>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="bloque">
+      <mat-card-header><mat-card-title>Imágenes</mat-card-title></mat-card-header>
+      <mat-card-content>
+        @if (imagenes().length) {
+          <mat-list>
+            @for (i of imagenes(); track i.id) {
+              <mat-list-item>{{ i.descripcion || i.url }}</mat-list-item>
+            }
+          </mat-list>
+        } @else {
+          <p class="vacio">Sin imágenes.</p>
+        }
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="bloque">
+      <mat-card-header>
+        <mat-card-title>Mantenimientos</mat-card-title>
+        <span class="spacer"></span>
+        <button mat-stroked-button *appHasPermiso="'vehiculos:editar'" (click)="registrarMantenimiento()">
+          <mat-icon>build</mat-icon> Registrar
+        </button>
+      </mat-card-header>
+      <mat-card-content>
+        @if (mantenimientos().length) {
+          <mat-list>
+            @for (m of mantenimientos(); track m.id) {
+              <mat-list-item>
+                {{ m.tipo }} — {{ m.descripcion }}
+                ({{ m.fechaEntrada }}@if (m.fechaSalida) { → {{ m.fechaSalida }} })
+                @if (!m.fechaSalida) {
+                  <button mat-button color="primary" *appHasPermiso="'vehiculos:editar'" (click)="cerrarMantenimiento(m)">Cerrar</button>
+                }
+              </mat-list-item>
+            }
+          </mat-list>
+        } @else {
+          <p class="vacio">Sin mantenimientos.</p>
+        }
+      </mat-card-content>
+    </mat-card>
+  } @else {
+    <p class="vacio">Cargando…</p>
+  }
+</div>
