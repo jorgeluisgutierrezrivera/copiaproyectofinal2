@@ -1,0 +1,27 @@
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.filtros {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+
+.tabla {
+  width: 100%;
+}
+
+.vacio {
+  margin-top: 16px;
+  opacity: 0.7;
+}

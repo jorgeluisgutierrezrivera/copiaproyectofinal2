@@ -62,6 +62,13 @@ http:
       service: ms-vehiculos
       middlewares:
         - cors-frontend
+    ms-alquileres-v:
+      rule: "PathPrefix(`/api/v1/alquileres-vehiculo`)"
+      entryPoints:
+        - web
+      service: ms-alquileres-v
+      middlewares:
+        - cors-frontend
 
   services:
     ms-config:
@@ -80,3 +87,7 @@ http:
       loadBalancer:
         servers:
           - url: "http://ms-vehiculos:8083"
+    ms-alquileres-v:
+      loadBalancer:
+        servers:
+          - url: "http://ms-alquileres-v:8084"

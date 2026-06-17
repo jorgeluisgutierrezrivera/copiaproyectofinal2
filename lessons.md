@@ -37,6 +37,23 @@
   un REST client reactivo (Quarkus 3.8.5) usar `@RegisterProvider(AccessTokenRequestReactiveFilter.class)`,
   no `@AccessToken`; verificar el contenido del jar de la extensión cuando una anotación no resuelve.
 
+- 2026-06-17 (Mód. 05 / tests) — Aserciones RestAssured de importes fallaban
+  (`Expected: is <250.0F> Actual: <250>`). Causa raíz: Jackson serializa un `BigDecimal` de escala 0
+  (`250`) **sin** decimales, así que RestAssured lo parsea como `Integer`, no `Float`; y
+  `numberReturnType(BIG_DECIMAL)` solo afecta a números **con** punto decimal (`500.00`), no a los
+  enteros. El mismo response mezclaba `250` (entero) y `500.00` (decimal). Solución: normalizar los
+  importes monetarios a escala 2 en el mapper (`setScale(2, HALF_UP)`) y comparar con
+  `comparesEqualTo(new BigDecimal("250.00"))` + `JsonConfig` BIG_DECIMAL por request. Regla: serializar
+  dinero con escala fija (2) en la capa de respuesta; en tests numéricos usar comparación por valor
+  (`comparesEqualTo`), nunca matchers sensibles a la representación (`is(250.0f)`).
+
+- 2026-06-17 (Mód. 05 / API) — Un `POST` sin cuerpo (`/contrato`) devolvía `415 Unsupported Media Type`
+  cuando el cliente no enviaba `Content-Type`. Causa raíz: el `@Consumes(APPLICATION_JSON)` a nivel de
+  clase aplica también a los métodos sin entidad; RESTEasy Reactive exige entonces ese content-type aun
+  sin body. Solución: anotar el método sin cuerpo con `@Consumes(MediaType.WILDCARD)`. Regla: en
+  endpoints `POST`/`PATCH` sin cuerpo, sobreescribir `@Consumes(WILDCARD)` para no exigir `Content-Type`
+  (el frontend que postea `null`/sin header no debe recibir 415).
+
 - 2026-06-16 (Mód. 03 / frontend) — `createFeature` de NgRx no compiló: "optional properties are not
   allowed in the feature state". Causa raíz: el estado tenía propiedades **opcionales** (`estado?`, `q?`).
   Solución: declararlas como requeridas nullable (`estado: string | undefined`). Regla: en el state de un
