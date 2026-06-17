@@ -160,9 +160,10 @@ aparece en lista → detalle → registrar mantenimiento (estado pasa a `en_mant
 - **Endpoint `PATCH /estado`** incluido ahora para que M05 lo consuma.
 - **Enums VARCHAR + `@Enumerated`**; baja lógica.
 
-**Preguntas para el humano:**
-1. **Imágenes:** ¿metadato `url` ahora y MinIO después (recomendado), o upload real a MinIO ya?
-2. **Mantenimientos:** ¿incluyo la gestión completa de mantenimientos con auto-cambio de estado del
-   vehículo en este módulo (recomendado, es parte del dominio), o solo CRUD de vehículos + categorías?
-3. **Endpoint de estado para M05:** ¿agrego `PATCH /vehiculos/{id}/estado` ahora (recomendado, lo
-   necesitará M05) o lo dejo para cuando se construya M05?
+**Decisiones resueltas en GATE 1 (2026-06-16):**
+1. ✅ **Imágenes = metadato `url`** (upload a MinIO post-MVP).
+2. ✅ **Mantenimientos completos** con auto-cambio de estado del vehículo (abrir/cerrar).
+3. ✅ **`PATCH /vehiculos/{id}/estado`** incluido ahora (lo consumirá M05).
+Además: `registrado_por` vía REST a ms-auth; enums VARCHAR; baja lógica.
+
+**Preguntas abiertas pendientes:** ninguna.
