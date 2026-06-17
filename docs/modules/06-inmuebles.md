@@ -1,8 +1,7 @@
 # Módulo 06 — Inmuebles
 
-> Spec de desarrollo. **Aprobada en GATE 1 (2026-06-17):** incluir mantenimientos (como M04, con
-> `registrado_por` vía ms-auth), características de texto libre, filtros estándar; inspecciones diferidas a M07.
-> Estado actual: 🟡 EN DESARROLLO · Backend: `ms-inmuebles` (puerto 8085, BD `db_inmuebles`) ·
+> Spec de desarrollo. Aprobada en **GATE 1 (2026-06-17)**. Construido y verificado; pendiente **GATE 2**.
+> Estado actual: 🔍 EN REVISIÓN (MR) · Backend: `ms-inmuebles` (puerto 8085, BD `db_inmuebles`) ·
 > Frontend: `features/inmuebles`
 >
 > Catálogo inmobiliario: tipos de inmueble, inmuebles (con atributos físicos y precio mensual),
@@ -158,21 +157,29 @@ vía ms-auth. 403 por rol; 401 sin token.
 ## 9. Definition of Done del módulo
 
 ### Backend
-- [ ] Estructura `com.rental.inmuebles`; entidades + enum (`VARCHAR`/`@Enumerated`); Flyway `V1` (5 tablas, índices, 6 tipos seed).
-- [ ] Repositorios; `InmuebleService` + `TipoInmuebleService` con reglas §5; `MsAuthClient` (token propagado).
-- [ ] `InmuebleResource` `/api/v1/inmuebles...` con `@RolesAllowed`, OpenAPI, paginación + filtros.
-- [ ] DTOs validados + responses; `InmuebleMapper`; errores + `PageResponse`.
-- [ ] `application.properties` (8085, `db_inmuebles`, OIDC, REST client ms-auth), `Dockerfile`, compose + Traefik.
-- [ ] `mvn test` verde; levanta en Docker (perfil prod).
+- [x] Estructura `com.rental.inmuebles`; entidades + enum (`VARCHAR`/`@Enumerated`); Flyway `V1` (5 tablas, índices, 6 tipos seed).
+- [x] Repositorios; `InmuebleService` + `TipoInmuebleService` con reglas §5; `MsAuthClient` (token propagado).
+- [x] `InmuebleResource` `/api/v1/inmuebles...` con `@RolesAllowed`, OpenAPI, paginación + filtros.
+- [x] DTOs validados + responses; `InmuebleMapper`; errores + `PageResponse`.
+- [x] `application.properties` (8085, `db_inmuebles`, OIDC, REST client ms-auth), `Dockerfile`, compose + Traefik.
+- [x] `mvn test` verde (12/12); levanta en Docker (perfil prod, Flyway V1 OK).
 
 ### Frontend
-- [ ] `features/inmuebles` (lista + form + detalle con imágenes/características/mantenimientos + tipos), rutas lazy + guard, enlace en shell.
-- [ ] `InmueblesService` + slice NgRx; permisos con `*appHasPermiso`.
-- [ ] `ng build` + `ng lint` limpios; tests vitest en verde.
+- [x] `features/inmuebles` (lista + form + detalle con imágenes/características/mantenimientos + tipos), rutas lazy + guard, enlace en shell.
+- [x] `InmueblesService` + slice NgRx; permisos con `*appHasPermiso` (`inmuebles:*`).
+- [x] `ng build` + `ng lint` limpios; tests vitest en verde (39/39 suite completa).
 
 ### Integración
-- [ ] Smoke E2E (crear inmueble → imagen/característica → cambio de estado), persistido en `db_inmuebles`.
-- [ ] Spec refleja lo construido; `tasks.md` (A+B), `PROGRESS.md`, issue #7 y `lessons.md` actualizados.
+- [x] Smoke E2E (crear inmueble → imagen/característica → mantenimiento abre/cierra → cambio de estado), persistido en `db_inmuebles`.
+- [x] Spec refleja lo construido; `tasks.md` (A+B), `PROGRESS.md`, issue #7 y `lessons.md` actualizados.
+
+### Verificación (2026-06-17)
+- **Backend** `ms-inmuebles`: `mvn test` → **12/12** (tipos seed, crear 201/400/403, tipo duplicado 409,
+  cambiar estado, mantenimiento abre/cierra, baja, imágenes, características CRUD, filtros, 401).
+- **Frontend**: `ng lint` limpio · vitest **39/39** (incl. servicio 4 + lista 2 del módulo).
+- **E2E** `infrastructure/smoke-inmuebles.ps1` (Traefik :80, token real): **10/10** — 6 tipos seed, crear
+  inmueble (precio 3200), imagen, característica *Piscina*, mantenimiento → `en_mantenimiento` y cierre →
+  `disponible` (`registrado_por` vía ms-auth), `PATCH /estado` a `arrendado`, listado filtrado, baja lógica.
 
 ## 10. Decisiones y preguntas abiertas
 

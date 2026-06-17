@@ -1,7 +1,7 @@
 # PROGRESS — Estado del proyecto
 
 Última actualización: 2026-06-17 · Módulo activo: 06-inmuebles
-Esperando: GATE 1: aprobación de spec (docs/modules/06-inmuebles.md)
+Esperando: GATE 2: "CONCLUIDO" para mergear (MR en Draft)
 
 ## Leyenda
 ⚪ Pendiente · 📝 Spec redacción · 🟠 Spec revisión (GATE 1) · 🟡 Iniciado ·
@@ -16,7 +16,7 @@ Esperando: GATE 1: aprobación de spec (docs/modules/06-inmuebles.md)
 | 03 | clientes | ✅ | docs/modules/03-clientes.md | #4 | feat/modulo-03-clientes | !5 | v0.03-modulo-clientes | 11 back · 21 front |
 | 04 | vehiculos | ✅ | docs/modules/04-vehiculos.md | #5 | feat/modulo-04-vehiculos | !6 | v0.04-modulo-vehiculos | 11 back · 26 front |
 | 05 | alquileres-v | ✅ | docs/modules/05-alquileres-v.md | #6 | feat/modulo-05-alquileres-v | !7 | v0.05-modulo-alquileres-v | 11 back · 33 front · E2E 9/9 |
-| 06 | inmuebles | 🟠 | docs/modules/06-inmuebles.md | #7 | — | — | — | — |
+| 06 | inmuebles | 🔍 | docs/modules/06-inmuebles.md | #7 | feat/modulo-06-inmuebles | !8 | — | 12 back · 39 front · E2E 10/10 |
 | 07 | arrendamientos | ⚪ | docs/modules/07-arrendamientos.md | #8 | — | — | — | — |
 | 08 | pagos | ⚪ | docs/modules/08-pagos.md | #9 | — | — | — | — |
 | 09 | notificaciones | ⚪ | docs/modules/09-notificaciones.md | #10 | — | — | — | — |
@@ -24,6 +24,8 @@ Esperando: GATE 1: aprobación de spec (docs/modules/06-inmuebles.md)
 | 11 | dashboard | ⚪ | docs/modules/11-dashboard.md | #12 | — | — | — | — |
 
 ## Bitácora (cronológico inverso)
+- 2026-06-17 — Módulo 06 → 🔍 EN REVISIÓN. Backend 12/12, front 39/39, lint OK, **E2E 10/10** (tipos seed, crear, imagen, característica, mantenimiento abre/cierra estado con registrado_por vía ms-auth, PATCH /estado, baja). MR !8 (Draft). **Esperando GATE 2.**
+- 2026-06-17 — Módulo 06 → 🟡 GATE 1 APROBADO. Incluir mantenimientos (como M04, registrado_por vía ms-auth), características texto libre, filtros estándar; inspecciones diferidas a M07.
 - 2026-06-17 — Módulo 06 → 🟠 SPEC EN REVISIÓN. Escrita `docs/modules/06-inmuebles.md` (ms-inmuebles, 8085; catálogo análogo a vehículos, habilita arrendamientos M07). **Esperando GATE 1.**
 - 2026-06-17 — Módulo 05 → ✅ CONCLUIDO. MR !7 mergeado a `main` (commit `9c7767d`), tag `v0.05-modulo-alquileres-v`, issue #6 cerrado. Siguiente: Módulo 06 (Inmuebles).
 - 2026-06-17 — Módulo 05 → 🔍 EN REVISIÓN. Backend 11/11 (+ ms-vehiculos 11/11 con `PATCH /kilometraje`), front 33/33, lint OK, **E2E 9/9** (reservar→entregar→completar con cargos automáticos, sync estado/km del vehículo, contrato + 409). Suite 33 front. MR !7 (Draft). **Esperando GATE 2.**
