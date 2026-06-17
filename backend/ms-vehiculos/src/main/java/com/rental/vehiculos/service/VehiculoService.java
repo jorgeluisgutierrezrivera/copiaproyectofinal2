@@ -126,6 +126,15 @@ public class VehiculoService {
     }
 
     @Transactional
+    public VehiculoResponse cambiarKilometraje(UUID id, int kilometraje) {
+        Vehiculo v = obtenerEntidad(id);
+        if (kilometraje > v.getKilometrajeActual()) {
+            v.setKilometrajeActual(kilometraje);
+        }
+        return VehiculoMapper.toResponse(v);
+    }
+
+    @Transactional
     public List<ImagenResponse> listarImagenes(UUID vehiculoId) {
         obtenerEntidad(vehiculoId);
         return imagenRepository.listByVehiculo(vehiculoId).stream()

@@ -5,6 +5,7 @@ import com.rental.vehiculos.dto.request.CategoriaRequest;
 import com.rental.vehiculos.dto.request.CierreMantenimientoRequest;
 import com.rental.vehiculos.dto.request.EstadoRequest;
 import com.rental.vehiculos.dto.request.ImagenRequest;
+import com.rental.vehiculos.dto.request.KilometrajeRequest;
 import com.rental.vehiculos.dto.request.MantenimientoRequest;
 import com.rental.vehiculos.dto.request.VehiculoRequest;
 import com.rental.vehiculos.service.CategoriaService;
@@ -119,6 +120,14 @@ public class VehiculoResource {
     @Operation(summary = "Cambiar el estado operativo del vehículo")
     public Response cambiarEstado(@PathParam("id") UUID id, @Valid EstadoRequest req) {
         return Response.ok(vehiculoService.cambiarEstado(id, req.getEstado())).build();
+    }
+
+    @PATCH
+    @Path("/{id}/kilometraje")
+    @RolesAllowed({"admin", "super_admin", "agente_vehiculos"})
+    @Operation(summary = "Actualizar el kilometraje del vehículo (lo usa ms-alquileres-v al completar)")
+    public Response cambiarKilometraje(@PathParam("id") UUID id, @Valid KilometrajeRequest req) {
+        return Response.ok(vehiculoService.cambiarKilometraje(id, req.getKilometraje())).build();
     }
 
     // ── Imágenes ─────────────────────────────────────────────

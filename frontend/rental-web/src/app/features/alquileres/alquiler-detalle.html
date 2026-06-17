@@ -1,0 +1,85 @@
+<div class="page">
+  <a mat-button routerLink="/alquileres"><mat-icon>arrow_back</mat-icon> Volver</a>
+
+  @if (alquiler(); as a) {
+    <mat-card class="bloque">
+      <mat-card-header>
+        <mat-card-title>Alquiler · {{ a.estado }}</mat-card-title>
+        <mat-card-subtitle>{{ a.fechaInicio }} → {{ a.fechaFinPrevista }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p><strong>Precio/día:</strong> {{ a.precioDia | number: '1.2-2' }} · <strong>Depósito:</strong> {{ a.depositoCobrado | number: '1.2-2' }}</p>
+        <p><strong>Total estimado:</strong> {{ a.totalEstimado | number: '1.2-2' }} · <strong>Total final:</strong> {{ (a.totalFinal | number: '1.2-2') || '—' }}</p>
+        <p><strong>Km salida:</strong> {{ a.kmSalida }} · <strong>Km retorno:</strong> {{ a.kmRetorno ?? '—' }}</p>
+        @if (a.fechaFinReal) {
+          <p><strong>Fecha fin real:</strong> {{ a.fechaFinReal }}</p>
+        }
+        @if (a.observaciones) {
+          <p><strong>Observaciones:</strong> {{ a.observaciones }}</p>
+        }
+      </mat-card-content>
+      <mat-card-actions>
+        @if (esReservado()) {
+          <button mat-flat-button color="primary" *appHasPermiso="'alquileres_v:editar'" (click)="entregar()">
+            <mat-icon>local_shipping</mat-icon> Entregar
+          </button>
+        }
+        @if (esActivo()) {
+          <button mat-flat-button color="primary" *appHasPermiso="'alquileres_v:cerrar'" (click)="completar()">
+            <mat-icon>check_circle</mat-icon> Completar
+          </button>
+        }
+        @if (esReservado() || esActivo()) {
+          <button mat-stroked-button color="warn" *appHasPermiso="'alquileres_v:editar'" (click)="cancelar()">
+            <mat-icon>cancel</mat-icon> Cancelar
+          </button>
+        }
+      </mat-card-actions>
+    </mat-card>
+
+    <mat-card class="bloque">
+      <mat-card-header>
+        <mat-card-title>Cargos adicionales</mat-card-title>
+        <span class="spacer"></span>
+        @if (puedeCargo()) {
+          <button mat-stroked-button *appHasPermiso="'alquileres_v:editar'" (click)="agregarCargo()">
+            <mat-icon>add</mat-icon> Agregar
+          </button>
+        }
+      </mat-card-header>
+      <mat-card-content>
+        @if (cargos().length) {
+          <mat-list>
+            @for (c of cargos(); track c.id) {
+              <mat-list-item>{{ c.concepto }} — {{ c.monto | number: '1.2-2' }}@if (c.motivo) { ({{ c.motivo }}) }</mat-list-item>
+            }
+          </mat-list>
+        } @else {
+          <p class="vacio">Sin cargos.</p>
+        }
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="bloque">
+      <mat-card-header>
+        <mat-card-title>Contrato</mat-card-title>
+        <span class="spacer"></span>
+        @if (!contrato()) {
+          <button mat-stroked-button *appHasPermiso="'alquileres_v:editar'" (click)="generarContrato()">
+            <mat-icon>description</mat-icon> Generar
+          </button>
+        }
+      </mat-card-header>
+      <mat-card-content>
+        @if (contrato(); as ct) {
+          <p><strong>Nº:</strong> {{ ct.nroContrato }}</p>
+          <p><strong>Firmado cliente:</strong> {{ ct.firmadoCliente ? 'Sí' : 'No' }} · <strong>Firmado agente:</strong> {{ ct.firmadoAgente ? 'Sí' : 'No' }}</p>
+        } @else {
+          <p class="vacio">Sin contrato generado.</p>
+        }
+      </mat-card-content>
+    </mat-card>
+  } @else {
+    <p class="vacio">Cargando…</p>
+  }
+</div>
