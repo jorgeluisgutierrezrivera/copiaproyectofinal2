@@ -12,7 +12,7 @@
 - [x] Módulo 01 — Config  ✅
 - [x] Módulo 02 — Auth  ✅
 - [x] Módulo 03 — Clientes  ✅
-- [ ] Módulo 04 — Vehículos  🔍 (en revisión — GATE 2)
+- [x] Módulo 04 — Vehículos  ✅
 - [ ] Módulo 05 — Alquileres
 - [ ] Módulo 06 — Inmuebles
 - [ ] Módulo 07 — Arrendamientos
@@ -116,6 +116,26 @@
 - **Divergencias:** `@RegisterProvider(AccessTokenRequestReactiveFilter.class)` para propagar token (no `@AccessToken`);
   estado NgRx sin propiedades opcionales.
 - **Pendiente / Siguiente:** upload real de documentos a MinIO (post-MVP). → Módulo 04 (Vehículos, `ms-vehiculos`).
+
+### Módulo 04 — Vehículos ✅ (cerrado, commit 3d5ad83)
+- **Qué:** gestión de la flota — categorías (tarifas), vehículos, imágenes y mantenimientos, con estado
+  operativo (`disponible`/`en_alquiler`/`en_mantenimiento`/`baja`).
+- **Cómo:** `ms-vehiculos` (8083, db_vehiculos): entidades `CategoriaVehiculo`/`Vehiculo`/`ImagenVehiculo`/
+  `MantenimientoVehiculo` + enums; Flyway `V1` (4 tablas + 6 categorías seed); `CategoriaService` +
+  `VehiculoService` (reglas), `VehiculoResource` `/api/v1/vehiculos...`; `MsAuthClient` → `registrado_por`.
+  Frontend `features/vehiculos`: lista (filtros estado/categoría/búsqueda) + `VehiculoForm` (con imagen
+  principal URL + preview) + `VehiculoDetalle` (imágenes + mantenimientos, abrir/cerrar) + `Categorias`.
+- **Reglas:** placa/chasis únicos (409); baja lógica (no si `en_alquiler`); abrir mantenimiento ⇒
+  `en_mantenimiento`, cerrar ⇒ `disponible`; `PATCH /estado` (para M05); categoría con `precio_dia` positivo.
+- **Impacto en esquema/contrato:** crea `categorias_vehiculo`/`vehiculos`/`imagenes_vehiculo`/
+  `mantenimientos_vehiculo` en `db_vehiculos`. Define `/api/v1/vehiculos`; expone `PATCH /estado` que consumirá M05.
+- **Verificado:** **11/11 backend** + **26/26 front** (suite 70) + lint OK. **E2E** vía Traefik: crear
+  vehículo; mantenimiento abre (`registrado_por` vía ms-auth) → `en_mantenimiento`; cerrar → `disponible`;
+  filtros; 401 sin token; persiste en `db_vehiculos`. Dato `[DEMO]` limpiado.
+- **Correcciones (GATE 2):** edición carga el detalle completo (fix de pérdida de datos; aplicado también
+  a clientes); UI para agregar imágenes y campo de imagen principal con preview en el form.
+- **Decisiones (GATE 1):** imágenes metadato URL; mantenimientos con cambio de estado; `PATCH /estado`; enums VARCHAR.
+- **Pendiente / Siguiente:** upload real de imágenes a MinIO (post-MVP). → Módulo 05 (Alquileres, `ms-alquileres-v`).
 
 ---
 
