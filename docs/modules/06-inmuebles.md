@@ -1,8 +1,8 @@
 # Módulo 06 — Inmuebles
 
-> Spec de desarrollo. Aprobada en **GATE 1 (2026-06-17)**. Construido y verificado; pendiente **GATE 2**.
-> Estado actual: 🔍 EN REVISIÓN (MR) · Backend: `ms-inmuebles` (puerto 8085, BD `db_inmuebles`) ·
-> Frontend: `features/inmuebles`
+> Spec de desarrollo. Aprobada en **GATE 1** y cerrada en **GATE 2** (2026-06-17).
+> Estado actual: ✅ CONCLUIDO (MR !8 → `main` commit `00cd572`, tag `v0.06-modulo-inmuebles`) ·
+> Backend: `ms-inmuebles` (puerto 8085, BD `db_inmuebles`) · Frontend: `features/inmuebles`
 >
 > Catálogo inmobiliario: tipos de inmueble, inmuebles (con atributos físicos y precio mensual),
 > imágenes y características. Es el **análogo inmobiliario del Módulo 04 (Vehículos)** y reutiliza su

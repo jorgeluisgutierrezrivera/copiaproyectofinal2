@@ -14,7 +14,7 @@
 - [x] Módulo 03 — Clientes  ✅
 - [x] Módulo 04 — Vehículos  ✅
 - [x] Módulo 05 — Alquileres  ✅
-- [ ] Módulo 06 — Inmuebles  🔍 (construido y verificado — en revisión, GATE 2)
+- [x] Módulo 06 — Inmuebles  ✅
 - [ ] Módulo 07 — Arrendamientos
 - [ ] Módulo 08 — Pagos
 - [ ] Módulo 09 — Notificaciones
@@ -159,7 +159,7 @@
 - **Decisiones (GATE 1):** cargos automáticos; contratos con prefijo de ms-config; `PATCH /kilometraje` en M04.
 - **Pendiente / Siguiente:** PDF de contrato a MinIO (post-MVP). → Módulo 06 (Inmuebles, `ms-inmuebles`).
 
-### Módulo 06 — Inmuebles 🔍 (construido y verificado — GATE 2 pendiente)
+### Módulo 06 — Inmuebles ✅ (cerrado, MR !8 → commit 00cd572, tag v0.06-modulo-inmuebles)
 - **Qué:** catálogo inmobiliario — tipos, inmuebles (atributos físicos + precio mensual + garantía),
   imágenes, características (amenidades) y mantenimientos. Análogo inmobiliario del M04 (Vehículos); habilita M07.
 - **Cómo:** `ms-inmuebles` (8085, db_inmuebles): entidades `TipoInmueble`/`Inmueble`/`ImagenInmueble`/
@@ -177,7 +177,7 @@
   `arrendado`, listado filtrado, baja lógica del `[DEMO]`.
 - **Decisiones (GATE 1):** mantenimientos incluidos (como M04, registrado_por vía ms-auth); características
   texto libre; filtros estándar; inspecciones diferidas a M07; tipos sin precio (precio por inmueble).
-- **Pendiente / Siguiente:** upload de imágenes/facturas a MinIO + inspecciones (post-MVP/M07). Cierre tras GATE 2.
+- **Pendiente / Siguiente:** upload de imágenes/facturas a MinIO + inspecciones (post-MVP/M07). → Módulo 07 (Arrendamientos, `ms-arrendamientos`).
 
 ---
 
