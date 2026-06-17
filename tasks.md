@@ -13,7 +13,7 @@
 - [x] Módulo 02 — Auth  ✅
 - [x] Módulo 03 — Clientes  ✅
 - [x] Módulo 04 — Vehículos  ✅
-- [ ] Módulo 05 — Alquileres
+- [ ] Módulo 05 — Alquileres  🟠 (spec en revisión — GATE 1)
 - [ ] Módulo 06 — Inmuebles
 - [ ] Módulo 07 — Arrendamientos
 - [ ] Módulo 08 — Pagos

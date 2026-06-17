@@ -1,7 +1,7 @@
 # PROGRESS — Estado del proyecto
 
-Última actualización: 2026-06-17 · Módulo activo: 05-alquileres-v (pendiente)
-Esperando: —
+Última actualización: 2026-06-17 · Módulo activo: 05-alquileres-v
+Esperando: GATE 1: aprobación de spec (docs/modules/05-alquileres-v.md)
 
 ## Leyenda
 ⚪ Pendiente · 📝 Spec redacción · 🟠 Spec revisión (GATE 1) · 🟡 Iniciado ·
@@ -15,7 +15,7 @@ Esperando: —
 | 02 | auth | ✅ | docs/modules/02-auth.md | #3 | feat/modulo-02-auth | !3 | v0.02-modulo-auth | 10 back · 16 front |
 | 03 | clientes | ✅ | docs/modules/03-clientes.md | #4 | feat/modulo-03-clientes | !5 | v0.03-modulo-clientes | 11 back · 21 front |
 | 04 | vehiculos | ✅ | docs/modules/04-vehiculos.md | #5 | feat/modulo-04-vehiculos | !6 | v0.04-modulo-vehiculos | 11 back · 26 front |
-| 05 | alquileres-v | ⚪ | docs/modules/05-alquileres-v.md | #6 | — | — | — | — |
+| 05 | alquileres-v | 🟠 | docs/modules/05-alquileres-v.md | #6 | — | — | — | — |
 | 06 | inmuebles | ⚪ | docs/modules/06-inmuebles.md | #7 | — | — | — | — |
 | 07 | arrendamientos | ⚪ | docs/modules/07-arrendamientos.md | #8 | — | — | — | — |
 | 08 | pagos | ⚪ | docs/modules/08-pagos.md | #9 | — | — | — | — |
@@ -24,6 +24,7 @@ Esperando: —
 | 11 | dashboard | ⚪ | docs/modules/11-dashboard.md | #12 | — | — | — | — |
 
 ## Bitácora (cronológico inverso)
+- 2026-06-17 — Módulo 05 → 🟠 SPEC EN REVISIÓN. Escrita `docs/modules/05-alquileres-v.md` (ms-alquileres-v; orquesta clientes/vehiculos/auth/config). **Esperando GATE 1.**
 - 2026-06-17 — Módulo 04 → ✅ CONCLUIDO. MR !6 mergeado a `main` (commit `3d5ad83`), tag `v0.04-modulo-vehiculos`, issue #5 cerrado. Correcciones GATE 2: edición carga detalle (fix también en clientes) + UI/campo de imágenes. Siguiente: Módulo 05 (Alquileres).
 - 2026-06-17 — Módulo 04 → 🔍 EN REVISIÓN. Backend 11/11, front 26/26, E2E PASS (mantenimiento abre/cierra estado, registrado_por vía ms-auth). Suite 70. **Esperando GATE 2.**
 - 2026-06-16 — Módulo 04 → 🟠 SPEC EN REVISIÓN (GATE 1 aprobado: metadato url, mantenimientos con estado, PATCH /estado).
