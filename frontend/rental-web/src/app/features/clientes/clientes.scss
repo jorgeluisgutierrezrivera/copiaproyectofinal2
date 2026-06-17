@@ -1,0 +1,35 @@
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.filtros {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+
+.tabla {
+  width: 100%;
+}
+
+.ln {
+  color: var(--mat-sys-error, #b3261e);
+  vertical-align: middle;
+  font-size: 18px;
+  height: 18px;
+  width: 18px;
+}
+
+.vacio {
+  margin-top: 16px;
+  opacity: 0.7;
+}
