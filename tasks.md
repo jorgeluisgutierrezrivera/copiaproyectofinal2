@@ -11,7 +11,7 @@
 - [x] Módulo 00 — Infraestructura  ✅
 - [x] Módulo 01 — Config  ✅
 - [x] Módulo 02 — Auth  ✅
-- [ ] Módulo 03 — Clientes  🔍 (en revisión — GATE 2)
+- [x] Módulo 03 — Clientes  ✅
 - [ ] Módulo 04 — Vehículos
 - [ ] Módulo 05 — Alquileres
 - [ ] Módulo 06 — Inmuebles
@@ -96,6 +96,26 @@
   reiniciar Traefik tras editar `dynamic.yml` (Windows).
 - **Pendiente / Siguiente:** reconciliar `updated_by` de M01 (guardó el `sub`) cuando otros módulos
   resuelvan `usuarios.id` vía ms-auth. → Módulo 03 (Clientes, `ms-clientes`).
+
+### Módulo 03 — Clientes ✅ (cerrado, commit 85a6e02)
+- **Qué:** gestión integral de clientes (personas que alquilan/arriendan): CRUD con búsqueda y filtros,
+  documentos adjuntos, historial de cambios de estado y lista negra. Baja lógica.
+- **Cómo:** `ms-clientes` (8082, db_clientes): entidades `Cliente`/`DocumentoCliente`/`HistorialEstadoCliente`
+  + enums (`VARCHAR`/`@Enumerated`), Flyway `V1__init_clientes.sql`; `ClienteService` (reglas), `ClienteResource`
+  `/api/v1/clientes...`; **`MsAuthClient`** (REST reactivo + `AccessTokenRequestReactiveFilter`) resuelve
+  `creado_por = usuarios.id`. Frontend `features/clientes`: lista (búsqueda/filtros) + `ClienteForm` +
+  `ListaNegraDialog` + `ClienteDetalle` (documentos + historial); slice NgRx; acciones gateadas con `*appHasPermiso`.
+- **Reglas:** `nro_documento`/email únicos (409); baja lógica (`estado=inactivo`); historial automático en
+  cada cambio de estado; lista negra requiere motivo y fija `estado=lista_negra`.
+- **Impacto en esquema/contrato:** crea `clientes`/`documentos_cliente`/`historial_estado_cliente` en
+  `db_clientes`. Define `/api/v1/clientes`. **Estrena el patrón inter-servicio** (REST a ms-auth con token propagado).
+- **Verificado:** **11/11 backend** + **21/21 front** (suite 54) + lint OK. **E2E** vía Traefik con JWT de
+  `admin.demo`: crear cliente → `creado_por` resuelto vía ms-auth; lista negra → `lista_negra` + 2 eventos de
+  historial; 401 sin token; persiste en `db_clientes`. Dato `[DEMO]` limpiado.
+- **Decisiones (GATE 1):** REST a ms-auth (token propagado); documentos = metadato `archivo_url`; enums VARCHAR.
+- **Divergencias:** `@RegisterProvider(AccessTokenRequestReactiveFilter.class)` para propagar token (no `@AccessToken`);
+  estado NgRx sin propiedades opcionales.
+- **Pendiente / Siguiente:** upload real de documentos a MinIO (post-MVP). → Módulo 04 (Vehículos, `ms-vehiculos`).
 
 ---
 
