@@ -19,6 +19,20 @@
   (`@angular-eslint/schematics@21`). Regla: para cualquier `ng add`/dependencia del ecosistema
   Angular, fijar la versión a la MISMA major que `@angular/cli`; no usar `@latest` a ciegas.
 
+- 2026-06-16 (Mód. 03 / inter-servicio) — La propagación de token en el REST client reactivo no compila
+  con `@io.quarkus.oidc.token.propagation.reactive.AccessToken` (esa anotación no existe en la extensión
+  reactiva; `@AccessToken` solo está en `quarkus-oidc-token-propagation` clásico). Causa raíz: el
+  artefacto reactivo (`quarkus-oidc-token-propagation-reactive`) solo trae el **filtro**
+  `AccessTokenRequestReactiveFilter`, no la anotación. Solución: registrar el filtro en la interfaz del
+  cliente con `@RegisterProvider(AccessTokenRequestReactiveFilter.class)`. Regla: para propagar el JWT en
+  un REST client reactivo (Quarkus 3.8.5) usar `@RegisterProvider(AccessTokenRequestReactiveFilter.class)`,
+  no `@AccessToken`; verificar el contenido del jar de la extensión cuando una anotación no resuelve.
+
+- 2026-06-16 (Mód. 03 / frontend) — `createFeature` de NgRx no compiló: "optional properties are not
+  allowed in the feature state". Causa raíz: el estado tenía propiedades **opcionales** (`estado?`, `q?`).
+  Solución: declararlas como requeridas nullable (`estado: string | undefined`). Regla: en el state de un
+  `createFeature` de NgRx, nunca usar `?` (propiedades opcionales); usar `T | undefined` requerido.
+
 - 2026-06-16 (Mód. 02 / UI) — En el diálogo de editar usuario, los campos saltaban entre 2×2 y vertical
   en cada click. Causa raíz: `<mat-form-field>` es `display: inline-block` y el form no tenía layout
   propio, así que los campos fluían según el ancho disponible; al abrir el overlay del `mat-select`, el

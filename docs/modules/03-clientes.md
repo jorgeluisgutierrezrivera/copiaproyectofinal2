@@ -146,21 +146,34 @@ de permisos ocultando "Nuevo" para `supervisor`.
 ## 9. Definition of Done del módulo
 
 ### Backend
-- [ ] Estructura `com.rental.clientes`; entidades + enums; Flyway `V1__init_clientes.sql` (3 tablas, enums, índices).
-- [ ] Repositorios; `ClienteService`/`DocumentoService` con reglas §5; `MsAuthClient` (REST, token propagado).
-- [ ] Resources `/api/v1/clientes...` con `@RolesAllowed`, OpenAPI, paginación + búsqueda.
-- [ ] DTOs validados + responses; mappers; patrón de errores + `PageResponse`.
-- [ ] `application.properties` (8082, `db_clientes`, OIDC `ms-clientes`, Flyway, REST client ms-auth), `Dockerfile`, compose + Traefik `/api/v1/clientes`.
-- [ ] `mvn test` verde; levanta en Docker.
+- [x] Estructura `com.rental.clientes`; entidades + enums (`VARCHAR`/`@Enumerated`); Flyway `V1__init_clientes.sql` (3 tablas, índices).
+- [x] Repositorios; `ClienteService` con reglas §5; `MsAuthClient` (REST reactivo, token propagado).
+- [x] `ClienteResource` `/api/v1/clientes...` con `@RolesAllowed`, OpenAPI, paginación + búsqueda + filtros.
+- [x] DTOs validados + responses; `ClienteMapper`; patrón de errores + `PageResponse`.
+- [x] `application.properties` (8082, `db_clientes`, OIDC `ms-clientes`, Flyway, REST client ms-auth), `Dockerfile`, compose + Traefik `/api/v1/clientes`.
+- [x] `mvn test` verde (11/11); levanta en Docker (perfil prod).
 
 ### Frontend
-- [ ] `features/clientes` (lista + form + detalle con documentos/historial), ruta lazy + guard, enlace en shell.
-- [ ] `ClientesService` + slice NgRx; permisos con `*appHasPermiso`; errores por snackbar.
-- [ ] `ng build` + `ng lint` limpios; tests vitest en verde.
+- [x] `features/clientes` (lista con búsqueda/filtros + form + detalle con documentos/historial), ruta lazy + guard, enlace en shell.
+- [x] `ClientesService` + slice NgRx; permisos con `*appHasPermiso`; errores por snackbar.
+- [x] `ng build` + `ng lint` limpios; tests vitest en verde (21/21).
 
 ### Integración
-- [ ] Smoke E2E (crear cliente → lista negra → historial), con `creado_por` resuelto desde ms-auth.
-- [ ] Spec refleja lo construido; `tasks.md` (A+B), `PROGRESS.md`, issue #4 y `lessons.md` actualizados.
+- [x] Smoke E2E (crear cliente → lista negra → historial) con `creado_por` resuelto desde ms-auth.
+- [x] Spec refleja lo construido; `tasks.md` (A+B), `PROGRESS.md`, issue #4 y `lessons.md` actualizados.
+
+### Verificación realizada (2026-06-16)
+- **Backend 11/11** (`mvn test`): `ClienteResourceTest` (listar, 401, crear 201/409/400/403, 404,
+  lista-negra poner/quitar+historial, sin motivo 400, baja lógica, documentos crear/listar). REST client
+  ms-auth mockeado con `@InjectMock`.
+- **Frontend 21/21** (vitest): `ClientesService` (3) + `Clientes` componente (2) + acumulados M00–M02.
+- **E2E** vía Traefik con JWT de `admin.demo`: crear cliente → **`creado_por` resuelto vía ms-clientes →
+  ms-auth (token propagado)**; lista negra → estado `lista_negra` + 2 eventos de historial; 401 sin token;
+  persiste en `db_clientes`. Dato `[DEMO]` limpiado.
+- **Suite acumulada = 54** (33 backend: 12 config + 10 auth + 11 clientes · 21 frontend) — todo verde.
+- **Divergencias técnicas:** enums como `VARCHAR + @Enumerated`; propagación de token con
+  `@RegisterProvider(AccessTokenRequestReactiveFilter.class)` (no `@AccessToken`); estado NgRx sin
+  propiedades opcionales (`T | undefined`).
 
 ## 10. Decisiones y preguntas abiertas
 
@@ -171,12 +184,10 @@ de permisos ocultando "Nuevo" para `supervisor`.
 - **Baja lógica** (DELETE = `estado=inactivo`), nunca borrado físico.
 - **`creado_por` vía REST a ms-auth** con propagación de token (introduce el patrón inter-servicio).
 
-**Preguntas para el humano:**
-1. **Resolución de `creado_por`:** ¿implemento el **REST Client a ms-auth** con propagación de token
-   (recomendado — es el patrón inter-servicio que pide el proyecto) o, para simplificar, guardo el
-   `keycloak_sub` directamente como en M01 (interim, sin llamada extra)?
-2. **Documentos del cliente:** ¿**metadato `archivo_url`** (string) en este módulo y el upload real a
-   **MinIO** como sub-bloque/post-MVP (recomendado, mantiene el módulo acotado), o implemento ya el
-   upload multipart a MinIO?
-3. **Enums:** ¿`VARCHAR + @Enumerated(STRING)` (recomendado, sin fricción) o tipos `CREATE TYPE`
-   nativos de PostgreSQL?
+**Decisiones resueltas en GATE 1 (2026-06-16):**
+1. ✅ **REST Client a ms-auth** con **propagación de token** (`@AccessToken`) para resolver
+   `creado_por = usuarios.id`. Introduce el patrón inter-servicio (project-spec §11).
+2. ✅ **Documentos = metadato `archivo_url`** (string); upload real a MinIO queda post-MVP.
+3. ✅ **Enums `VARCHAR + @Enumerated(STRING)`** (sin tipos `CREATE TYPE` en este servicio).
+
+**Preguntas abiertas pendientes:** ninguna.

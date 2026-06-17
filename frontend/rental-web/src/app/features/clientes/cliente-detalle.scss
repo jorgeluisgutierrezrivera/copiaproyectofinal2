@@ -1,0 +1,19 @@
+.page {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.bloque {
+  margin: 12px 0;
+}
+
+.ln {
+  color: var(--mat-sys-error, #b3261e);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vacio {
+  opacity: 0.7;
+}

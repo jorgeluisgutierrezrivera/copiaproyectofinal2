@@ -1,0 +1,55 @@
+<div class="page">
+  <a mat-button routerLink="/clientes"><mat-icon>arrow_back</mat-icon> Volver</a>
+
+  @if (cliente(); as c) {
+    <mat-card class="bloque">
+      <mat-card-header>
+        <mat-card-title>{{ c.nombre }} {{ c.apellido }}</mat-card-title>
+        <mat-card-subtitle>{{ c.tipoDocumento }}: {{ c.nroDocumento }} · {{ c.estado }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p><strong>Email:</strong> {{ c.email || '—' }}</p>
+        <p><strong>Teléfono:</strong> {{ c.telefono || '—' }} · <strong>Celular:</strong> {{ c.celular || '—' }}</p>
+        <p><strong>Ciudad:</strong> {{ c.ciudad || '—' }} · <strong>Departamento:</strong> {{ c.departamento || '—' }}</p>
+        <p><strong>Dirección:</strong> {{ c.direccion || '—' }}</p>
+        @if (c.listaNegra) {
+          <p class="ln"><mat-icon>block</mat-icon> En lista negra: {{ c.motivoListaNegra }}</p>
+        }
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="bloque">
+      <mat-card-header><mat-card-title>Documentos</mat-card-title></mat-card-header>
+      <mat-card-content>
+        @if (documentos().length) {
+          <mat-list>
+            @for (d of documentos(); track d.id) {
+              <mat-list-item>{{ d.tipoDoc }} — {{ d.descripcion || d.archivoUrl }}</mat-list-item>
+            }
+          </mat-list>
+        } @else {
+          <p class="vacio">Sin documentos.</p>
+        }
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="bloque">
+      <mat-card-header><mat-card-title>Historial de estado</mat-card-title></mat-card-header>
+      <mat-card-content>
+        @if (historial().length) {
+          <mat-list>
+            @for (h of historial(); track h.id) {
+              <mat-list-item>
+                {{ h.estadoAnt || '—' }} → {{ h.estadoNuevo }} @if (h.motivo) { · {{ h.motivo }} }
+              </mat-list-item>
+            }
+          </mat-list>
+        } @else {
+          <p class="vacio">Sin historial.</p>
+        }
+      </mat-card-content>
+    </mat-card>
+  } @else {
+    <p class="vacio">Cargando…</p>
+  }
+</div>
