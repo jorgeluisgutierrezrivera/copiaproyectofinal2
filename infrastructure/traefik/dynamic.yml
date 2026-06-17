@@ -48,6 +48,13 @@ http:
       service: ms-auth
       middlewares:
         - cors-frontend
+    ms-clientes:
+      rule: "PathPrefix(`/api/v1/clientes`)"
+      entryPoints:
+        - web
+      service: ms-clientes
+      middlewares:
+        - cors-frontend
 
   services:
     ms-config:
@@ -58,3 +65,7 @@ http:
       loadBalancer:
         servers:
           - url: "http://ms-auth:8081"
+    ms-clientes:
+      loadBalancer:
+        servers:
+          - url: "http://ms-clientes:8082"
