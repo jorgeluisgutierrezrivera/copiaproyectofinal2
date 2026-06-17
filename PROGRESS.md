@@ -1,7 +1,7 @@
 # PROGRESS — Estado del proyecto
 
 Última actualización: 2026-06-16 · Módulo activo: 03-clientes
-Esperando: GATE 1: aprobación de spec (docs/modules/03-clientes.md)
+Esperando: GATE 2: CONCLUIDO (MR del módulo 03)
 
 ## Leyenda
 ⚪ Pendiente · 📝 Spec redacción · 🟠 Spec revisión (GATE 1) · 🟡 Iniciado ·
@@ -13,7 +13,7 @@ Esperando: GATE 1: aprobación de spec (docs/modules/03-clientes.md)
 | 00 | infra | ✅ | docs/modules/00-infra.md | #1 | feat/modulo-00-infra | !1 | v0.00-modulo-infra | 5/5 plat · 5/5 front |
 | 01 | config | ✅ | docs/modules/01-config.md | #2 | feat/modulo-01-config | !2 | v0.01-modulo-config | 12 back · 9 front |
 | 02 | auth | ✅ | docs/modules/02-auth.md | #3 | feat/modulo-02-auth | !3 | v0.02-modulo-auth | 10 back · 16 front |
-| 03 | clientes | 🟠 | docs/modules/03-clientes.md | #4 | — | — | — | — |
+| 03 | clientes | 🔍 | docs/modules/03-clientes.md | #4 | feat/modulo-03-clientes | !5 | — | 11 back · 21 front |
 | 04 | vehiculos | ⚪ | docs/modules/04-vehiculos.md | #5 | — | — | — | — |
 | 05 | alquileres-v | ⚪ | docs/modules/05-alquileres-v.md | #6 | — | — | — | — |
 | 06 | inmuebles | ⚪ | docs/modules/06-inmuebles.md | #7 | — | — | — | — |
@@ -24,7 +24,8 @@ Esperando: GATE 1: aprobación de spec (docs/modules/03-clientes.md)
 | 11 | dashboard | ⚪ | docs/modules/11-dashboard.md | #12 | — | — | — | — |
 
 ## Bitácora (cronológico inverso)
-- 2026-06-16 — Módulo 03 → 🟠 SPEC EN REVISIÓN. Escrita `docs/modules/03-clientes.md` (ms-clientes + features/clientes; primer consumo de ms-auth). **Esperando GATE 1.**
+- 2026-06-16 — Módulo 03 → 🔍 EN REVISIÓN. Backend 11/11, front 21/21, E2E PASS (creado_por vía ms-auth, lista negra, historial). Suite 54. **Esperando GATE 2.**
+- 2026-06-16 — Módulo 03 → 🟠 SPEC EN REVISIÓN (GATE 1 aprobado: REST a ms-auth, metadato archivo_url, enums VARCHAR).
 - 2026-06-16 — Fix: layout estable de diálogos (MR !4, commit `b44a156`).
 - 2026-06-16 — Módulo 02 → ✅ CONCLUIDO. MR !3 mergeado a `main` (commit `40948dc`), tag `v0.02-modulo-auth`, issue #3 cerrado. Siguiente: Módulo 03 (Clientes).
 - 2026-06-16 — Módulo 02 → 🔍 EN REVISIÓN. Backend 10/10, front 16/16, E2E PASS (JIT, perfil, sesión). **Esperando GATE 2.**

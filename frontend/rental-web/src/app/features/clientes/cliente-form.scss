@@ -1,0 +1,17 @@
+// Grid explícito de 2 columnas (estable, no depende del ancho del overlay).
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+  width: 520px;
+  max-width: 100%;
+  margin-top: 8px;
+}
+
+.form-grid mat-form-field {
+  width: 100%;
+}
+
+.form-grid .full {
+  grid-column: 1 / -1;
+}
