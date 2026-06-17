@@ -50,6 +50,16 @@
       <mat-label>Ubicación</mat-label>
       <input matInput formControlName="ubicacionActual" />
     </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Imagen principal (URL)</mat-label>
+      <input matInput formControlName="imagenPrincipalUrl" placeholder="https://..." />
+      <mat-hint>Pega la URL de la imagen (la subida de archivos a MinIO llegará después).</mat-hint>
+    </mat-form-field>
+
+    @if (form.controls.imagenPrincipalUrl.value) {
+      <img class="preview full" [src]="form.controls.imagenPrincipalUrl.value" alt="Vista previa" />
+    }
   </form>
 </mat-dialog-content>
 

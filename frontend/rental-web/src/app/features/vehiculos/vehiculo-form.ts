@@ -47,6 +47,7 @@ export class VehiculoForm {
     nroChasis: [this.v?.nroChasis ?? ''],
     tipoCombustible: [this.v?.tipoCombustible ?? ''],
     ubicacionActual: [this.v?.ubicacionActual ?? ''],
+    imagenPrincipalUrl: [this.v?.imagenPrincipalUrl ?? ''],
   });
 
   guardar(): void {
