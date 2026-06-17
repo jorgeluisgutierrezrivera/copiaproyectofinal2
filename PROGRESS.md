@@ -14,7 +14,7 @@ Esperando: GATE 2: CONCLUIDO (MR del módulo 04)
 | 01 | config | ✅ | docs/modules/01-config.md | #2 | feat/modulo-01-config | !2 | v0.01-modulo-config | 12 back · 9 front |
 | 02 | auth | ✅ | docs/modules/02-auth.md | #3 | feat/modulo-02-auth | !3 | v0.02-modulo-auth | 10 back · 16 front |
 | 03 | clientes | ✅ | docs/modules/03-clientes.md | #4 | feat/modulo-03-clientes | !5 | v0.03-modulo-clientes | 11 back · 21 front |
-| 04 | vehiculos | 🔍 | docs/modules/04-vehiculos.md | #5 | feat/modulo-04-vehiculos | (por crear) | — | 11 back · 26 front |
+| 04 | vehiculos | 🔍 | docs/modules/04-vehiculos.md | #5 | feat/modulo-04-vehiculos | !6 | — | 11 back · 26 front |
 | 05 | alquileres-v | ⚪ | docs/modules/05-alquileres-v.md | #6 | — | — | — | — |
 | 06 | inmuebles | ⚪ | docs/modules/06-inmuebles.md | #7 | — | — | — | — |
 | 07 | arrendamientos | ⚪ | docs/modules/07-arrendamientos.md | #8 | — | — | — | — |
