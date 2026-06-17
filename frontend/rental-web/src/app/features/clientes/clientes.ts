@@ -13,6 +13,7 @@ import { RouterLink } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { HasPermisoDirective } from '../../core/auth/has-permiso.directive';
 import { Cliente } from '../../core/models/cliente.model';
+import { ClientesService } from './data/clientes.service';
 import { ClienteForm } from './cliente-form';
 import { ListaNegraDialog } from './lista-negra-dialog';
 import { ClientesActions } from './state/clientes.actions';
@@ -39,6 +40,7 @@ export class Clientes implements OnInit {
   private readonly store = inject(Store);
   private readonly dialog = inject(MatDialog);
   private readonly snackBar = inject(MatSnackBar);
+  private readonly service = inject(ClientesService);
 
   protected readonly items = this.store.selectSignal(clientesFeature.selectItems);
   protected readonly loading = this.store.selectSignal(clientesFeature.selectLoading);
@@ -82,11 +84,14 @@ export class Clientes implements OnInit {
   }
 
   editar(c: Cliente): void {
-    const ref = this.dialog.open(ClienteForm, { data: { cliente: c }, width: '560px' });
-    ref.afterClosed().subscribe((req) => {
-      if (req) {
-        this.store.dispatch(ClientesActions.update({ id: c.id, req }));
-      }
+    // Cargar el detalle completo (la fila de la lista no trae dirección/departamento/etc.)
+    this.service.obtener(c.id).subscribe((detalle) => {
+      const ref = this.dialog.open(ClienteForm, { data: { cliente: detalle }, width: '560px' });
+      ref.afterClosed().subscribe((req) => {
+        if (req) {
+          this.store.dispatch(ClientesActions.update({ id: c.id, req }));
+        }
+      });
     });
   }
 

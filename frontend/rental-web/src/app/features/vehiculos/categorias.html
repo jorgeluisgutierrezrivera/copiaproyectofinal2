@@ -1,0 +1,28 @@
+<div class="page">
+  <a mat-button routerLink="/vehiculos"><mat-icon>arrow_back</mat-icon> Volver</a>
+  <div class="header">
+    <h1>Categorías de vehículo</h1>
+    <button mat-flat-button color="primary" (click)="nueva()"><mat-icon>add</mat-icon> Nueva</button>
+  </div>
+
+  <table mat-table [dataSource]="categorias()" class="mat-elevation-z1 tabla">
+    <ng-container matColumnDef="nombre">
+      <th mat-header-cell *matHeaderCellDef>Nombre</th>
+      <td mat-cell *matCellDef="let c">{{ c.nombre }}</td>
+    </ng-container>
+    <ng-container matColumnDef="precioDia">
+      <th mat-header-cell *matHeaderCellDef>Precio/día</th>
+      <td mat-cell *matCellDef="let c">{{ c.precioDia }}</td>
+    </ng-container>
+    <ng-container matColumnDef="deposito">
+      <th mat-header-cell *matHeaderCellDef>Depósito</th>
+      <td mat-cell *matCellDef="let c">{{ c.deposito }}</td>
+    </ng-container>
+    <ng-container matColumnDef="pasajerosMax">
+      <th mat-header-cell *matHeaderCellDef>Pasajeros</th>
+      <td mat-cell *matCellDef="let c">{{ c.pasajerosMax }}</td>
+    </ng-container>
+    <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+    <tr mat-row *matRowDef="let row; columns: columnas"></tr>
+  </table>
+</div>

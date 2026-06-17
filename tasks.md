@@ -12,7 +12,7 @@
 - [x] Módulo 01 — Config  ✅
 - [x] Módulo 02 — Auth  ✅
 - [x] Módulo 03 — Clientes  ✅
-- [ ] Módulo 04 — Vehículos  🟠 (spec en revisión — GATE 1)
+- [ ] Módulo 04 — Vehículos  🔍 (en revisión — GATE 2)
 - [ ] Módulo 05 — Alquileres
 - [ ] Módulo 06 — Inmuebles
 - [ ] Módulo 07 — Arrendamientos

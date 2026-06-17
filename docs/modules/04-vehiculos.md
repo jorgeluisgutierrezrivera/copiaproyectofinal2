@@ -136,21 +136,36 @@ aparece en lista → detalle → registrar mantenimiento (estado pasa a `en_mant
 ## 9. Definition of Done del módulo
 
 ### Backend
-- [ ] Estructura `com.rental.vehiculos`; entidades + enums; Flyway `V1` (4 tablas, índices, seeds de categorías).
-- [ ] Repositorios; `VehiculoService`/`CategoriaService`/`MantenimientoService` con reglas §5; `MsAuthClient`.
-- [ ] Resources `/api/v1/vehiculos...` con `@RolesAllowed`, OpenAPI, paginación + filtros.
-- [ ] DTOs validados + responses; mappers; errores + `PageResponse`.
-- [ ] `application.properties` (8083, `db_vehiculos`, OIDC, REST client ms-auth), `Dockerfile`, compose + Traefik.
-- [ ] `mvn test` verde; levanta en Docker.
+- [x] Estructura `com.rental.vehiculos`; entidades + enums (`VARCHAR`/`@Enumerated`); Flyway `V1` (4 tablas, índices, seeds de 6 categorías).
+- [x] Repositorios; `VehiculoService` + `CategoriaService` con reglas §5; `MsAuthClient` (token propagado).
+- [x] `VehiculoResource` `/api/v1/vehiculos...` con `@RolesAllowed`, OpenAPI, paginación + filtros.
+- [x] DTOs validados + responses; `VehiculoMapper`; errores + `PageResponse`.
+- [x] `application.properties` (8083, `db_vehiculos`, OIDC, REST client ms-auth), `Dockerfile`, compose + Traefik.
+- [x] `mvn test` verde (11/11); levanta en Docker (perfil prod).
 
 ### Frontend
-- [ ] `features/vehiculos` (lista + form + detalle con imágenes/mantenimientos + categorías), rutas lazy + guard, enlace en shell.
-- [ ] Servicios HTTP + slice NgRx; permisos con `*appHasPermiso`.
-- [ ] `ng build` + `ng lint` limpios; tests vitest en verde.
+- [x] `features/vehiculos` (lista + form + detalle con imágenes/mantenimientos + categorías), rutas lazy + guard, enlace en shell.
+- [x] `VehiculosService` + slice NgRx; permisos con `*appHasPermiso`.
+- [x] `ng build` + `ng lint` limpios; tests vitest en verde (26/26).
 
 ### Integración
-- [ ] Smoke E2E (crear vehículo → mantenimiento abre/cierra estado), con `registrado_por` vía ms-auth.
-- [ ] Spec refleja lo construido; `tasks.md` (A+B), `PROGRESS.md`, issue #5 y `lessons.md` actualizados.
+- [x] Smoke E2E (crear vehículo → mantenimiento abre/cierra estado), con `registrado_por` vía ms-auth.
+- [x] Spec refleja lo construido; `tasks.md` (A+B), `PROGRESS.md`, issue #5 y `lessons.md` actualizados.
+
+### Verificación realizada (2026-06-17)
+- **Backend 11/11** (`mvn test`): categorías seeds, crear 201/409/400/403, 401, cambiar estado,
+  mantenimiento abre/cierra estado, baja lógica, imágenes, filtros. `MsAuthClient` mockeado con `@InjectMock`.
+- **Frontend 26/26** (vitest): `VehiculosService` (3) + `Vehiculos` componente (2) + acumulados M00–M03.
+- **E2E** vía Traefik con JWT de `admin.demo`: 6 categorías; crear vehículo; mantenimiento abre
+  (`registrado_por` resuelto vía ms-auth) → `en_mantenimiento`; cerrar → `disponible`; filtro; 401 sin token;
+  persiste en `db_vehiculos`. Dato `[DEMO]` limpiado.
+- **Suite acumulada = 70** (44 backend: 12+10+11+11 · 26 frontend) — todo verde.
+- **Divergencias:** imágenes como metadato `url`; enums VARCHAR; token propagado con
+  `@RegisterProvider(AccessTokenRequestReactiveFilter.class)`.
+- **Correcciones tras revisión (GATE 2):** (1) el formulario de **edición** ahora carga el detalle
+  completo (`GET /{id}`) antes de abrirse — antes se llenaba con el resumen de la lista y mostraba
+  vacíos chasis/combustible (mismo fix aplicado a clientes). (2) Se agregó la UI para **cargar
+  imágenes** (por URL/metadato) en el detalle del vehículo.
 
 ## 10. Decisiones y preguntas abiertas
 
@@ -160,9 +175,10 @@ aparece en lista → detalle → registrar mantenimiento (estado pasa a `en_mant
 - **Endpoint `PATCH /estado`** incluido ahora para que M05 lo consuma.
 - **Enums VARCHAR + `@Enumerated`**; baja lógica.
 
-**Preguntas para el humano:**
-1. **Imágenes:** ¿metadato `url` ahora y MinIO después (recomendado), o upload real a MinIO ya?
-2. **Mantenimientos:** ¿incluyo la gestión completa de mantenimientos con auto-cambio de estado del
-   vehículo en este módulo (recomendado, es parte del dominio), o solo CRUD de vehículos + categorías?
-3. **Endpoint de estado para M05:** ¿agrego `PATCH /vehiculos/{id}/estado` ahora (recomendado, lo
-   necesitará M05) o lo dejo para cuando se construya M05?
+**Decisiones resueltas en GATE 1 (2026-06-16):**
+1. ✅ **Imágenes = metadato `url`** (upload a MinIO post-MVP).
+2. ✅ **Mantenimientos completos** con auto-cambio de estado del vehículo (abrir/cerrar).
+3. ✅ **`PATCH /vehiculos/{id}/estado`** incluido ahora (lo consumirá M05).
+Además: `registrado_por` vía REST a ms-auth; enums VARCHAR; baja lógica.
+
+**Preguntas abiertas pendientes:** ninguna.

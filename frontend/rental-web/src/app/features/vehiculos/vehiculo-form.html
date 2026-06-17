@@ -1,0 +1,69 @@
+<h2 mat-dialog-title>{{ esEdicion ? 'Editar vehículo' : 'Nuevo vehículo' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="form-grid">
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Categoría</mat-label>
+      <mat-select formControlName="categoriaId">
+        @for (c of categorias; track c.id) {
+          <mat-option [value]="c.id">{{ c.nombre }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Marca</mat-label>
+      <input matInput formControlName="marca" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Modelo</mat-label>
+      <input matInput formControlName="modelo" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Año</mat-label>
+      <input matInput type="number" formControlName="anio" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Placa</mat-label>
+      <input matInput formControlName="placa" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Color</mat-label>
+      <input matInput formControlName="color" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Nro. chasis</mat-label>
+      <input matInput formControlName="nroChasis" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Combustible</mat-label>
+      <input matInput formControlName="tipoCombustible" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Ubicación</mat-label>
+      <input matInput formControlName="ubicacionActual" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Imagen principal (URL)</mat-label>
+      <input matInput formControlName="imagenPrincipalUrl" placeholder="https://..." />
+      <mat-hint>Pega la URL de la imagen (la subida de archivos a MinIO llegará después).</mat-hint>
+    </mat-form-field>
+
+    @if (form.controls.imagenPrincipalUrl.value) {
+      <img class="preview full" [src]="form.controls.imagenPrincipalUrl.value" alt="Vista previa" />
+    }
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancelar()">Cancelar</button>
+  <button mat-flat-button color="primary" (click)="guardar()">Guardar</button>
+</mat-dialog-actions>
