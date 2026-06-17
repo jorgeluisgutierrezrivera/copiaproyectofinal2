@@ -62,6 +62,9 @@ export class VehiculosService {
   listarImagenes(id: string): Observable<ImagenVehiculo[]> {
     return this.http.get<ImagenVehiculo[]>(`${this.base}/${id}/imagenes`);
   }
+  agregarImagen(id: string, req: { url: string; descripcion?: string; orden?: number }): Observable<ImagenVehiculo> {
+    return this.http.post<ImagenVehiculo>(`${this.base}/${id}/imagenes`, req);
+  }
   listarMantenimientos(id: string): Observable<MantenimientoVehiculo[]> {
     return this.http.get<MantenimientoVehiculo[]>(`${this.base}/${id}/mantenimientos`);
   }

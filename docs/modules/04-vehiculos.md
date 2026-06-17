@@ -162,6 +162,10 @@ aparece en lista → detalle → registrar mantenimiento (estado pasa a `en_mant
 - **Suite acumulada = 70** (44 backend: 12+10+11+11 · 26 frontend) — todo verde.
 - **Divergencias:** imágenes como metadato `url`; enums VARCHAR; token propagado con
   `@RegisterProvider(AccessTokenRequestReactiveFilter.class)`.
+- **Correcciones tras revisión (GATE 2):** (1) el formulario de **edición** ahora carga el detalle
+  completo (`GET /{id}`) antes de abrirse — antes se llenaba con el resumen de la lista y mostraba
+  vacíos chasis/combustible (mismo fix aplicado a clientes). (2) Se agregó la UI para **cargar
+  imágenes** (por URL/metadato) en el detalle del vehículo.
 
 ## 10. Decisiones y preguntas abiertas
 

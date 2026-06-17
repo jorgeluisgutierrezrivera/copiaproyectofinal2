@@ -13,6 +13,7 @@ import { RouterLink } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { HasPermisoDirective } from '../../core/auth/has-permiso.directive';
 import { Vehiculo } from '../../core/models/vehiculo.model';
+import { VehiculosService } from './data/vehiculos.service';
 import { VehiculoForm } from './vehiculo-form';
 import { VehiculosActions } from './state/vehiculos.actions';
 import { vehiculosFeature } from './state/vehiculos.reducer';
@@ -38,6 +39,7 @@ export class Vehiculos implements OnInit {
   private readonly store = inject(Store);
   private readonly dialog = inject(MatDialog);
   private readonly snackBar = inject(MatSnackBar);
+  private readonly service = inject(VehiculosService);
 
   protected readonly items = this.store.selectSignal(vehiculosFeature.selectItems);
   protected readonly categorias = this.store.selectSignal(vehiculosFeature.selectCategorias);
@@ -92,14 +94,17 @@ export class Vehiculos implements OnInit {
   }
 
   editar(v: Vehiculo): void {
-    const ref = this.dialog.open(VehiculoForm, {
-      data: { vehiculo: v, categorias: this.categorias() },
-      width: '560px',
-    });
-    ref.afterClosed().subscribe((req) => {
-      if (req) {
-        this.store.dispatch(VehiculosActions.update({ id: v.id, req }));
-      }
+    // Cargar el detalle completo (la fila de la lista no trae chasis/combustible/etc.)
+    this.service.obtener(v.id).subscribe((detalle) => {
+      const ref = this.dialog.open(VehiculoForm, {
+        data: { vehiculo: detalle, categorias: this.categorias() },
+        width: '560px',
+      });
+      ref.afterClosed().subscribe((req) => {
+        if (req) {
+          this.store.dispatch(VehiculosActions.update({ id: v.id, req }));
+        }
+      });
     });
   }
 

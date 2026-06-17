@@ -15,7 +15,13 @@
     </mat-card>
 
     <mat-card class="bloque">
-      <mat-card-header><mat-card-title>Imágenes</mat-card-title></mat-card-header>
+      <mat-card-header>
+        <mat-card-title>Imágenes</mat-card-title>
+        <span class="spacer"></span>
+        <button mat-stroked-button *appHasPermiso="'vehiculos:editar'" (click)="agregarImagen()">
+          <mat-icon>add_photo_alternate</mat-icon> Agregar
+        </button>
+      </mat-card-header>
       <mat-card-content>
         @if (imagenes().length) {
           <mat-list>

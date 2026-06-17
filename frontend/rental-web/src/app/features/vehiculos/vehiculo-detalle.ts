@@ -13,6 +13,7 @@ import {
   VehiculoDetalle as VehiculoDetalleModel,
 } from '../../core/models/vehiculo.model';
 import { VehiculosService } from './data/vehiculos.service';
+import { ImagenForm } from './imagen-form';
 import { MantenimientoForm } from './mantenimiento-form';
 
 @Component({
@@ -51,6 +52,18 @@ export class VehiculoDetalle implements OnInit {
     this.service.obtener(this.id).subscribe((v) => this.vehiculo.set(v));
     this.service.listarImagenes(this.id).subscribe((i) => this.imagenes.set(i));
     this.service.listarMantenimientos(this.id).subscribe((m) => this.mantenimientos.set(m));
+  }
+
+  agregarImagen(): void {
+    const ref = this.dialog.open(ImagenForm, { width: '440px' });
+    ref.afterClosed().subscribe((req) => {
+      if (req) {
+        this.service.agregarImagen(this.id, req).subscribe({
+          next: () => this.cargar(),
+          error: (e) => this.snackBar.open(e?.error?.error ?? 'Error', 'Cerrar', { duration: 4000 }),
+        });
+      }
+    });
   }
 
   registrarMantenimiento(): void {
