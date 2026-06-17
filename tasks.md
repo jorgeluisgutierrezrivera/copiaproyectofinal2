@@ -13,7 +13,7 @@
 - [x] Módulo 02 — Auth  ✅
 - [x] Módulo 03 — Clientes  ✅
 - [x] Módulo 04 — Vehículos  ✅
-- [ ] Módulo 05 — Alquileres  🔍 (construido y verificado — en revisión, GATE 2)
+- [x] Módulo 05 — Alquileres  ✅
 - [ ] Módulo 06 — Inmuebles
 - [ ] Módulo 07 — Arrendamientos
 - [ ] Módulo 08 — Pagos
@@ -137,7 +137,7 @@
 - **Decisiones (GATE 1):** imágenes metadato URL; mantenimientos con cambio de estado; `PATCH /estado`; enums VARCHAR.
 - **Pendiente / Siguiente:** upload real de imágenes a MinIO (post-MVP). → Módulo 05 (Alquileres, `ms-alquileres-v`).
 
-### Módulo 05 — Alquileres de vehículo 🔍 (construido y verificado — GATE 2 pendiente)
+### Módulo 05 — Alquileres de vehículo ✅ (cerrado, MR !7 → commit 9c7767d, tag v0.05-modulo-alquileres-v)
 - **Qué:** ciclo de vida del alquiler de vehículos — reserva → entrega → devolución (completar)/cancelación,
   con cargos adicionales (automáticos + manuales) y contrato. Primer módulo transaccional y de mayor integración.
 - **Cómo:** `ms-alquileres-v` (8084, db_alquileres_v): entidades `AlquilerVehiculo`/`ContratoVehiculo`/
@@ -157,7 +157,7 @@
   `completado` (final 1250 con cargos *Km excedente*+*Combustible faltante*) → vehículo `disponible` km=8000;
   contrato `ALQ-00001` + duplicado 409.
 - **Decisiones (GATE 1):** cargos automáticos; contratos con prefijo de ms-config; `PATCH /kilometraje` en M04.
-- **Pendiente / Siguiente:** PDF de contrato a MinIO (post-MVP). Cierre tras GATE 2 (actualizar hash de commit).
+- **Pendiente / Siguiente:** PDF de contrato a MinIO (post-MVP). → Módulo 06 (Inmuebles, `ms-inmuebles`).
 
 ---
 

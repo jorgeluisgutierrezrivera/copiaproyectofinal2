@@ -1,7 +1,7 @@
 # PROGRESS — Estado del proyecto
 
-Última actualización: 2026-06-17 · Módulo activo: 05-alquileres-v
-Esperando: GATE 2: "CONCLUIDO" para mergear (MR en Draft)
+Última actualización: 2026-06-17 · Módulo activo: 06-inmuebles (por iniciar)
+Esperando: GATE 1: aprobación de spec del Módulo 06 (Inmuebles)
 
 ## Leyenda
 ⚪ Pendiente · 📝 Spec redacción · 🟠 Spec revisión (GATE 1) · 🟡 Iniciado ·
@@ -15,7 +15,7 @@ Esperando: GATE 2: "CONCLUIDO" para mergear (MR en Draft)
 | 02 | auth | ✅ | docs/modules/02-auth.md | #3 | feat/modulo-02-auth | !3 | v0.02-modulo-auth | 10 back · 16 front |
 | 03 | clientes | ✅ | docs/modules/03-clientes.md | #4 | feat/modulo-03-clientes | !5 | v0.03-modulo-clientes | 11 back · 21 front |
 | 04 | vehiculos | ✅ | docs/modules/04-vehiculos.md | #5 | feat/modulo-04-vehiculos | !6 | v0.04-modulo-vehiculos | 11 back · 26 front |
-| 05 | alquileres-v | 🔍 | docs/modules/05-alquileres-v.md | #6 | feat/modulo-05-alquileres-v | !7 | — | 11 back · 33 front · E2E 9/9 |
+| 05 | alquileres-v | ✅ | docs/modules/05-alquileres-v.md | #6 | feat/modulo-05-alquileres-v | !7 | v0.05-modulo-alquileres-v | 11 back · 33 front · E2E 9/9 |
 | 06 | inmuebles | ⚪ | docs/modules/06-inmuebles.md | #7 | — | — | — | — |
 | 07 | arrendamientos | ⚪ | docs/modules/07-arrendamientos.md | #8 | — | — | — | — |
 | 08 | pagos | ⚪ | docs/modules/08-pagos.md | #9 | — | — | — | — |
@@ -24,6 +24,7 @@ Esperando: GATE 2: "CONCLUIDO" para mergear (MR en Draft)
 | 11 | dashboard | ⚪ | docs/modules/11-dashboard.md | #12 | — | — | — | — |
 
 ## Bitácora (cronológico inverso)
+- 2026-06-17 — Módulo 05 → ✅ CONCLUIDO. MR !7 mergeado a `main` (commit `9c7767d`), tag `v0.05-modulo-alquileres-v`, issue #6 cerrado. Siguiente: Módulo 06 (Inmuebles).
 - 2026-06-17 — Módulo 05 → 🔍 EN REVISIÓN. Backend 11/11 (+ ms-vehiculos 11/11 con `PATCH /kilometraje`), front 33/33, lint OK, **E2E 9/9** (reservar→entregar→completar con cargos automáticos, sync estado/km del vehículo, contrato + 409). Suite 33 front. MR !7 (Draft). **Esperando GATE 2.**
 - 2026-06-17 — Módulo 05 → 🟡 GATE 1 APROBADO. Cargos automáticos, contratos con prefijo de ms-config, `PATCH /kilometraje` en ms-vehiculos.
 - 2026-06-17 — Módulo 05 → 🟠 SPEC EN REVISIÓN. Escrita `docs/modules/05-alquileres-v.md` (ms-alquileres-v; orquesta clientes/vehiculos/auth/config). **Esperando GATE 1.**

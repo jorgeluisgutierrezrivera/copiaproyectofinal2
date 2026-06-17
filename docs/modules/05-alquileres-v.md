@@ -1,8 +1,8 @@
 # Módulo 05 — Alquileres de vehículo
 
-> Spec de desarrollo. Aprobada en **GATE 1** (2026-06-17). Construido y verificado; pendiente **GATE 2**.
-> Estado actual: 🔍 EN REVISIÓN (MR) · Backend: `ms-alquileres-v` (puerto 8084, BD `db_alquileres_v`) ·
-> Frontend: `features/alquileres`
+> Spec de desarrollo. Aprobada en **GATE 1** y cerrada en **GATE 2** (2026-06-17).
+> Estado actual: ✅ CONCLUIDO (MR !7 → `main` commit `9c7767d`, tag `v0.05-modulo-alquileres-v`) ·
+> Backend: `ms-alquileres-v` (puerto 8084, BD `db_alquileres_v`) · Frontend: `features/alquileres`
 >
 > Primer módulo **transaccional** y de mayor integración: orquesta el ciclo de vida del alquiler
 > consumiendo `ms-clientes`, `ms-vehiculos`, `ms-auth` (y `ms-config` para el nro de contrato).
