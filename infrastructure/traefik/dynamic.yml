@@ -55,6 +55,13 @@ http:
       service: ms-clientes
       middlewares:
         - cors-frontend
+    ms-vehiculos:
+      rule: "PathPrefix(`/api/v1/vehiculos`)"
+      entryPoints:
+        - web
+      service: ms-vehiculos
+      middlewares:
+        - cors-frontend
 
   services:
     ms-config:
@@ -69,3 +76,7 @@ http:
       loadBalancer:
         servers:
           - url: "http://ms-clientes:8082"
+    ms-vehiculos:
+      loadBalancer:
+        servers:
+          - url: "http://ms-vehiculos:8083"

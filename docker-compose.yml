@@ -229,6 +229,34 @@ services:
       - rental-net
     # Enrutamiento /api/v1/clientes en infrastructure/traefik/dynamic.yml -> http://ms-clientes:8082.
 
+  # ── Microservicio: Vehículos (Módulo 04) ─────────────────────
+  ms-vehiculos:
+    build: ./backend/ms-vehiculos
+    container_name: rental-ms-vehiculos
+    restart: unless-stopped
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: db_vehiculos
+      DB_USER: postgres
+      DB_PASSWORD: 1234
+      KEYCLOAK_URL: http://keycloak:8080
+      KEYCLOAK_REALM: alquileres
+      KEYCLOAK_CLIENT_ID: ms-vehiculos
+      KEYCLOAK_CLIENT_SECRET: secret
+      MS_AUTH_URL: http://ms-auth:8081
+      CORS_ORIGINS: http://localhost:4200
+    depends_on:
+      postgres:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+      ms-auth:
+        condition: service_started
+    networks:
+      - rental-net
+    # Enrutamiento /api/v1/vehiculos en infrastructure/traefik/dynamic.yml -> http://ms-vehiculos:8083.
+
 volumes:
   pg_data:
   rmq_data:

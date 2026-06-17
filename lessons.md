@@ -19,6 +19,15 @@
   (`@angular-eslint/schematics@21`). Regla: para cualquier `ng add`/dependencia del ecosistema
   Angular, fijar la versión a la MISMA major que `@angular/cli`; no usar `@latest` a ciegas.
 
+- 2026-06-17 (Mód. 04 / frontend) — Al editar un vehículo, el formulario mostraba vacíos chasis y
+  combustible (y al guardar los habría borrado). Causa raíz: el diálogo de edición se llenaba con la
+  **fila de la lista** (DTO resumen `VehiculoResponse`), que no incluye esos campos; solo el detalle
+  (`GET /{id}`) los trae. Como el resumen es asignable al tipo detalle (campos extra opcionales), TS no
+  lo detectó. Solución: en `editar()` cargar `service.obtener(id)` y abrir el form con el **detalle
+  completo**. Se aplicó el mismo arreglo en clientes (mismo bug latente: perdía dirección/departamento).
+  Regla: los formularios de EDICIÓN se pre-cargan con el detalle completo (GET /{id}), nunca con el
+  objeto resumen de la lista; un PUT con campos ausentes los sobrescribe (pérdida de datos).
+
 - 2026-06-16 (Mód. 03 / inter-servicio) — La propagación de token en el REST client reactivo no compila
   con `@io.quarkus.oidc.token.propagation.reactive.AccessToken` (esa anotación no existe en la extensión
   reactiva; `@AccessToken` solo está en `quarkus-oidc-token-propagation` clásico). Causa raíz: el
