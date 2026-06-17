@@ -171,12 +171,10 @@ de permisos ocultando "Nuevo" para `supervisor`.
 - **Baja lógica** (DELETE = `estado=inactivo`), nunca borrado físico.
 - **`creado_por` vía REST a ms-auth** con propagación de token (introduce el patrón inter-servicio).
 
-**Preguntas para el humano:**
-1. **Resolución de `creado_por`:** ¿implemento el **REST Client a ms-auth** con propagación de token
-   (recomendado — es el patrón inter-servicio que pide el proyecto) o, para simplificar, guardo el
-   `keycloak_sub` directamente como en M01 (interim, sin llamada extra)?
-2. **Documentos del cliente:** ¿**metadato `archivo_url`** (string) en este módulo y el upload real a
-   **MinIO** como sub-bloque/post-MVP (recomendado, mantiene el módulo acotado), o implemento ya el
-   upload multipart a MinIO?
-3. **Enums:** ¿`VARCHAR + @Enumerated(STRING)` (recomendado, sin fricción) o tipos `CREATE TYPE`
-   nativos de PostgreSQL?
+**Decisiones resueltas en GATE 1 (2026-06-16):**
+1. ✅ **REST Client a ms-auth** con **propagación de token** (`@AccessToken`) para resolver
+   `creado_por = usuarios.id`. Introduce el patrón inter-servicio (project-spec §11).
+2. ✅ **Documentos = metadato `archivo_url`** (string); upload real a MinIO queda post-MVP.
+3. ✅ **Enums `VARCHAR + @Enumerated(STRING)`** (sin tipos `CREATE TYPE` en este servicio).
+
+**Preguntas abiertas pendientes:** ninguna.
