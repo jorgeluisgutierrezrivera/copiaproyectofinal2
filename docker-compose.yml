@@ -294,6 +294,34 @@ services:
       - rental-net
     # Enrutamiento /api/v1/alquileres-vehiculo en infrastructure/traefik/dynamic.yml -> http://ms-alquileres-v:8084.
 
+  # ── Microservicio: Inmuebles (Módulo 06) ─────────────────────
+  ms-inmuebles:
+    build: ./backend/ms-inmuebles
+    container_name: rental-ms-inmuebles
+    restart: unless-stopped
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: db_inmuebles
+      DB_USER: postgres
+      DB_PASSWORD: 1234
+      KEYCLOAK_URL: http://keycloak:8080
+      KEYCLOAK_REALM: alquileres
+      KEYCLOAK_CLIENT_ID: ms-inmuebles
+      KEYCLOAK_CLIENT_SECRET: secret
+      MS_AUTH_URL: http://ms-auth:8081
+      CORS_ORIGINS: http://localhost:4200
+    depends_on:
+      postgres:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+      ms-auth:
+        condition: service_started
+    networks:
+      - rental-net
+    # Enrutamiento /api/v1/inmuebles en infrastructure/traefik/dynamic.yml -> http://ms-inmuebles:8085.
+
 volumes:
   pg_data:
   rmq_data:

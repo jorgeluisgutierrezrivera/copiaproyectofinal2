@@ -1,0 +1,106 @@
+<div class="page">
+  <a mat-button routerLink="/inmuebles"><mat-icon>arrow_back</mat-icon> Volver</a>
+
+  @if (inmueble(); as i) {
+    <mat-card class="bloque">
+      <mat-card-header>
+        <mat-card-title>{{ i.nombre }}</mat-card-title>
+        <mat-card-subtitle>{{ i.ciudad }} · {{ i.estado }} · {{ i.precioMes | number: '1.2-2' }}/mes</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p><strong>Dirección:</strong> {{ i.direccion }}@if (i.departamento) { · {{ i.departamento }} } · {{ i.pais }}</p>
+        <p>
+          <strong>Hab.:</strong> {{ i.habitaciones }} · <strong>Baños:</strong> {{ i.banos }}
+          @if (i.mediosBanos) { (+{{ i.mediosBanos }} medios) } · <strong>Parqueos:</strong> {{ i.parqueos }}
+          · <strong>Pisos:</strong> {{ i.pisos }} · <strong>Amoblado:</strong> {{ i.amoblado ? 'Sí' : 'No' }}
+        </p>
+        <p>
+          @if (i.areaM2) { <strong>Área:</strong> {{ i.areaM2 | number: '1.0-2' }} m² · }
+          <strong>Depósito:</strong> {{ i.depositoGarantia | number: '1.2-2' }} ({{ i.mesesDeposito }} mes(es))
+        </p>
+        @if (i.propietarioNombre) {
+          <p><strong>Propietario:</strong> {{ i.propietarioNombre }}@if (i.propietarioContacto) { · {{ i.propietarioContacto }} }</p>
+        }
+        @if (i.descripcion) {
+          <p><strong>Descripción:</strong> {{ i.descripcion }}</p>
+        }
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="bloque">
+      <mat-card-header>
+        <mat-card-title>Imágenes</mat-card-title>
+        <span class="spacer"></span>
+        <button mat-stroked-button *appHasPermiso="'inmuebles:editar'" (click)="agregarImagen()">
+          <mat-icon>add_photo_alternate</mat-icon> Agregar
+        </button>
+      </mat-card-header>
+      <mat-card-content>
+        @if (imagenes().length) {
+          <mat-list>
+            @for (im of imagenes(); track im.id) {
+              <mat-list-item>{{ im.descripcion || im.url }}</mat-list-item>
+            }
+          </mat-list>
+        } @else {
+          <p class="vacio">Sin imágenes.</p>
+        }
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="bloque">
+      <mat-card-header>
+        <mat-card-title>Características</mat-card-title>
+        <span class="spacer"></span>
+        <button mat-stroked-button *appHasPermiso="'inmuebles:editar'" (click)="agregarCaracteristica()">
+          <mat-icon>add</mat-icon> Agregar
+        </button>
+      </mat-card-header>
+      <mat-card-content>
+        @if (caracteristicas().length) {
+          <mat-list>
+            @for (c of caracteristicas(); track c.id) {
+              <mat-list-item>
+                {{ c.caracteristica }}
+                <button mat-icon-button *appHasPermiso="'inmuebles:editar'" (click)="eliminarCaracteristica(c)" title="Quitar">
+                  <mat-icon>close</mat-icon>
+                </button>
+              </mat-list-item>
+            }
+          </mat-list>
+        } @else {
+          <p class="vacio">Sin características.</p>
+        }
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="bloque">
+      <mat-card-header>
+        <mat-card-title>Mantenimientos</mat-card-title>
+        <span class="spacer"></span>
+        <button mat-stroked-button *appHasPermiso="'inmuebles:editar'" (click)="registrarMantenimiento()">
+          <mat-icon>build</mat-icon> Registrar
+        </button>
+      </mat-card-header>
+      <mat-card-content>
+        @if (mantenimientos().length) {
+          <mat-list>
+            @for (m of mantenimientos(); track m.id) {
+              <mat-list-item>
+                {{ m.descripcion }}
+                ({{ m.fechaSolicitud }}@if (m.fechaEjecucion) { → {{ m.fechaEjecucion }} })
+                @if (!m.fechaEjecucion) {
+                  <button mat-button color="primary" *appHasPermiso="'inmuebles:editar'" (click)="cerrarMantenimiento(m)">Cerrar</button>
+                }
+              </mat-list-item>
+            }
+          </mat-list>
+        } @else {
+          <p class="vacio">Sin mantenimientos.</p>
+        }
+      </mat-card-content>
+    </mat-card>
+  } @else {
+    <p class="vacio">Cargando…</p>
+  }
+</div>

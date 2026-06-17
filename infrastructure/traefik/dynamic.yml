@@ -69,6 +69,13 @@ http:
       service: ms-alquileres-v
       middlewares:
         - cors-frontend
+    ms-inmuebles:
+      rule: "PathPrefix(`/api/v1/inmuebles`)"
+      entryPoints:
+        - web
+      service: ms-inmuebles
+      middlewares:
+        - cors-frontend
 
   services:
     ms-config:
@@ -91,3 +98,7 @@ http:
       loadBalancer:
         servers:
           - url: "http://ms-alquileres-v:8084"
+    ms-inmuebles:
+      loadBalancer:
+        servers:
+          - url: "http://ms-inmuebles:8085"
