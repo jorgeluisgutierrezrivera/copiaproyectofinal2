@@ -14,7 +14,7 @@
 - [x] Módulo 03 — Clientes  ✅
 - [x] Módulo 04 — Vehículos  ✅
 - [x] Módulo 05 — Alquileres  ✅
-- [ ] Módulo 06 — Inmuebles
+- [ ] Módulo 06 — Inmuebles  🟠 (spec en revisión — GATE 1)
 - [ ] Módulo 07 — Arrendamientos
 - [ ] Módulo 08 — Pagos
 - [ ] Módulo 09 — Notificaciones
