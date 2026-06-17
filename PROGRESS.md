@@ -1,7 +1,7 @@
 # PROGRESS — Estado del proyecto
 
-Última actualización: 2026-06-16 · Módulo activo: 04-vehiculos
-Esperando: GATE 1: aprobación de spec (docs/modules/04-vehiculos.md)
+Última actualización: 2026-06-17 · Módulo activo: 04-vehiculos
+Esperando: GATE 2: CONCLUIDO (MR del módulo 04)
 
 ## Leyenda
 ⚪ Pendiente · 📝 Spec redacción · 🟠 Spec revisión (GATE 1) · 🟡 Iniciado ·
@@ -14,7 +14,7 @@ Esperando: GATE 1: aprobación de spec (docs/modules/04-vehiculos.md)
 | 01 | config | ✅ | docs/modules/01-config.md | #2 | feat/modulo-01-config | !2 | v0.01-modulo-config | 12 back · 9 front |
 | 02 | auth | ✅ | docs/modules/02-auth.md | #3 | feat/modulo-02-auth | !3 | v0.02-modulo-auth | 10 back · 16 front |
 | 03 | clientes | ✅ | docs/modules/03-clientes.md | #4 | feat/modulo-03-clientes | !5 | v0.03-modulo-clientes | 11 back · 21 front |
-| 04 | vehiculos | 🟠 | docs/modules/04-vehiculos.md | #5 | — | — | — | — |
+| 04 | vehiculos | 🔍 | docs/modules/04-vehiculos.md | #5 | feat/modulo-04-vehiculos | (por crear) | — | 11 back · 26 front |
 | 05 | alquileres-v | ⚪ | docs/modules/05-alquileres-v.md | #6 | — | — | — | — |
 | 06 | inmuebles | ⚪ | docs/modules/06-inmuebles.md | #7 | — | — | — | — |
 | 07 | arrendamientos | ⚪ | docs/modules/07-arrendamientos.md | #8 | — | — | — | — |
@@ -24,7 +24,8 @@ Esperando: GATE 1: aprobación de spec (docs/modules/04-vehiculos.md)
 | 11 | dashboard | ⚪ | docs/modules/11-dashboard.md | #12 | — | — | — | — |
 
 ## Bitácora (cronológico inverso)
-- 2026-06-16 — Módulo 04 → 🟠 SPEC EN REVISIÓN. Escrita `docs/modules/04-vehiculos.md` (ms-vehiculos + features/vehiculos). **Esperando GATE 1.**
+- 2026-06-17 — Módulo 04 → 🔍 EN REVISIÓN. Backend 11/11, front 26/26, E2E PASS (mantenimiento abre/cierra estado, registrado_por vía ms-auth). Suite 70. **Esperando GATE 2.**
+- 2026-06-16 — Módulo 04 → 🟠 SPEC EN REVISIÓN (GATE 1 aprobado: metadato url, mantenimientos con estado, PATCH /estado).
 - 2026-06-16 — Módulo 03 → ✅ CONCLUIDO. MR !5 mergeado a `main` (commit `85a6e02`), tag `v0.03-modulo-clientes`, issue #4 cerrado. Siguiente: Módulo 04 (Vehículos).
 - 2026-06-16 — Módulo 03 → 🔍 EN REVISIÓN. Backend 11/11, front 21/21, E2E PASS (creado_por vía ms-auth, lista negra, historial). Suite 54. **Esperando GATE 2.**
 - 2026-06-16 — Módulo 03 → 🟠 SPEC EN REVISIÓN (GATE 1 aprobado: REST a ms-auth, metadato archivo_url, enums VARCHAR).

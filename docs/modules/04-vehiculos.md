@@ -136,21 +136,32 @@ aparece en lista → detalle → registrar mantenimiento (estado pasa a `en_mant
 ## 9. Definition of Done del módulo
 
 ### Backend
-- [ ] Estructura `com.rental.vehiculos`; entidades + enums; Flyway `V1` (4 tablas, índices, seeds de categorías).
-- [ ] Repositorios; `VehiculoService`/`CategoriaService`/`MantenimientoService` con reglas §5; `MsAuthClient`.
-- [ ] Resources `/api/v1/vehiculos...` con `@RolesAllowed`, OpenAPI, paginación + filtros.
-- [ ] DTOs validados + responses; mappers; errores + `PageResponse`.
-- [ ] `application.properties` (8083, `db_vehiculos`, OIDC, REST client ms-auth), `Dockerfile`, compose + Traefik.
-- [ ] `mvn test` verde; levanta en Docker.
+- [x] Estructura `com.rental.vehiculos`; entidades + enums (`VARCHAR`/`@Enumerated`); Flyway `V1` (4 tablas, índices, seeds de 6 categorías).
+- [x] Repositorios; `VehiculoService` + `CategoriaService` con reglas §5; `MsAuthClient` (token propagado).
+- [x] `VehiculoResource` `/api/v1/vehiculos...` con `@RolesAllowed`, OpenAPI, paginación + filtros.
+- [x] DTOs validados + responses; `VehiculoMapper`; errores + `PageResponse`.
+- [x] `application.properties` (8083, `db_vehiculos`, OIDC, REST client ms-auth), `Dockerfile`, compose + Traefik.
+- [x] `mvn test` verde (11/11); levanta en Docker (perfil prod).
 
 ### Frontend
-- [ ] `features/vehiculos` (lista + form + detalle con imágenes/mantenimientos + categorías), rutas lazy + guard, enlace en shell.
-- [ ] Servicios HTTP + slice NgRx; permisos con `*appHasPermiso`.
-- [ ] `ng build` + `ng lint` limpios; tests vitest en verde.
+- [x] `features/vehiculos` (lista + form + detalle con imágenes/mantenimientos + categorías), rutas lazy + guard, enlace en shell.
+- [x] `VehiculosService` + slice NgRx; permisos con `*appHasPermiso`.
+- [x] `ng build` + `ng lint` limpios; tests vitest en verde (26/26).
 
 ### Integración
-- [ ] Smoke E2E (crear vehículo → mantenimiento abre/cierra estado), con `registrado_por` vía ms-auth.
-- [ ] Spec refleja lo construido; `tasks.md` (A+B), `PROGRESS.md`, issue #5 y `lessons.md` actualizados.
+- [x] Smoke E2E (crear vehículo → mantenimiento abre/cierra estado), con `registrado_por` vía ms-auth.
+- [x] Spec refleja lo construido; `tasks.md` (A+B), `PROGRESS.md`, issue #5 y `lessons.md` actualizados.
+
+### Verificación realizada (2026-06-17)
+- **Backend 11/11** (`mvn test`): categorías seeds, crear 201/409/400/403, 401, cambiar estado,
+  mantenimiento abre/cierra estado, baja lógica, imágenes, filtros. `MsAuthClient` mockeado con `@InjectMock`.
+- **Frontend 26/26** (vitest): `VehiculosService` (3) + `Vehiculos` componente (2) + acumulados M00–M03.
+- **E2E** vía Traefik con JWT de `admin.demo`: 6 categorías; crear vehículo; mantenimiento abre
+  (`registrado_por` resuelto vía ms-auth) → `en_mantenimiento`; cerrar → `disponible`; filtro; 401 sin token;
+  persiste en `db_vehiculos`. Dato `[DEMO]` limpiado.
+- **Suite acumulada = 70** (44 backend: 12+10+11+11 · 26 frontend) — todo verde.
+- **Divergencias:** imágenes como metadato `url`; enums VARCHAR; token propagado con
+  `@RegisterProvider(AccessTokenRequestReactiveFilter.class)`.
 
 ## 10. Decisiones y preguntas abiertas
 
