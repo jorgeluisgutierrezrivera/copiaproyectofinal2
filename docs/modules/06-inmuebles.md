@@ -1,7 +1,7 @@
 # Módulo 06 — Inmuebles
 
-> Spec de desarrollo. Se aprueba en **GATE 1** antes de codear.
-> Estado actual: 🟠 SPEC EN REVISIÓN · Backend: `ms-inmuebles` (puerto 8085, BD `db_inmuebles`) ·
+> Spec de desarrollo. Aprobada en **GATE 1 (2026-06-17)**. Construido y verificado; pendiente **GATE 2**.
+> Estado actual: 🔍 EN REVISIÓN (MR) · Backend: `ms-inmuebles` (puerto 8085, BD `db_inmuebles`) ·
 > Frontend: `features/inmuebles`
 >
 > Catálogo inmobiliario: tipos de inmueble, inmuebles (con atributos físicos y precio mensual),
@@ -19,21 +19,23 @@ condiciones de **garantía**, **imágenes**, **características** (amenidades) y
 (`disponible`, `arrendado`, `en_mantenimiento`, `baja`).
 
 **Entra (in scope):**
-- `ms-inmuebles` con entidades `TipoInmueble`, `Inmueble`, `ImagenInmueble`, `CaracteristicaInmueble`
-  + enum `EstadoInmueble`.
+- `ms-inmuebles` con entidades `TipoInmueble`, `Inmueble`, `ImagenInmueble`, `CaracteristicaInmueble`,
+  `MantenimientoInmueble` + enum `EstadoInmueble`.
 - API: tipos (CRUD ligero), inmuebles (CRUD + búsqueda/filtros), imágenes (metadato), características
-  (alta/baja de amenidades), y un endpoint de **cambio de estado** para que `ms-arrendamientos` (M07) lo consuma.
-- Regla de baja lógica y transiciones de estado válidas.
-- Frontend `features/inmuebles`: lista (filtros) + alta/edición + detalle (imágenes + características),
-  y gestión de tipos; UI gateada con `*appHasPermiso`.
+  (alta/baja de amenidades de texto libre), **mantenimientos** (registro + cierre, con auto-estado), y
+  un endpoint de **cambio de estado** para que `ms-arrendamientos` (M07) lo consuma.
+- **`registrado_por` (mantenimientos)** resuelto vía `ms-auth` (REST client con token propagado, patrón M04).
+- Regla de mantenimiento ↔ estado del inmueble (abrir ⇒ `en_mantenimiento`; cerrar ⇒ `disponible`) + baja lógica.
+- Frontend `features/inmuebles`: lista (filtros) + alta/edición + detalle (imágenes + características +
+  mantenimientos), y gestión de tipos; UI gateada con `*appHasPermiso`.
 - Tests backend (`@QuarkusTest` + `@TestSecurity`) + frontend (vitest) + smoke E2E.
 
 **NO entra (out of scope):**
 - Arrendamientos (contratos/cuotas) → Módulo 07 (`ms-arrendamientos`). Aquí solo se expone el estado y
   un endpoint para cambiarlo (igual que M04 hizo para M05).
-- **Mantenimientos e inspecciones de inmueble** (`mantenimientos_inmueble`, `inspecciones_inmueble`):
-  se difieren a M07/operación o post-MVP (a diferencia de M04, no se incluyen aquí para acotar el catálogo).
-- Upload real de imágenes a MinIO (decisión §10): por defecto metadato `url`.
+- **Inspecciones de inmueble** (`inspecciones_inmueble`): cuelgan de `arrendamiento_id` (entrada/salida del
+  contrato) → van en M07, no en el catálogo.
+- Upload real de imágenes/facturas a MinIO (decisión §10): por defecto metadato `url`.
 - Mapa interactivo: `latitud/longitud` se guardan como campos numéricos, sin selector geográfico.
 
 ## 2. Dependencias
@@ -41,18 +43,17 @@ condiciones de **garantía**, **imágenes**, **características** (amenidades) y
 | Depende de (debe estar ✅) | Cómo lo consume |
 |---|---|
 | Módulo 00 — Infra | BD `db_inmuebles`, Keycloak (cliente `ms-inmuebles`), Traefik, shell + `core/auth` |
-| Módulo 02 — Auth | Solo validación de JWT (OIDC). **Sin REST client** (los inmuebles no llevan `creado_por`) |
-| Módulo 04 — Vehículos | Reutiliza patrón (catálogo + imágenes + estado); sin dependencia funcional |
+| Módulo 02 — Auth | **REST Client** a `ms-auth` para `registrado_por` (mantenimientos), token propagado |
+| Módulo 04 — Vehículos | Reutiliza patrón (catálogo + imágenes + mantenimientos + estado) |
 
-- **REST Clients que define:** ninguno (catálogo autónomo; a diferencia de M04, el esquema de inmuebles
-  no tiene columna de auditoría `creado_por`, así que no se llama a `ms-auth`).
+- **REST Clients que define:** `MsAuthClient` (igual que M04, `@RegisterProvider(AccessTokenRequestReactiveFilter.class)`).
 - **Es consumido por (futuro):** M07 (arrendamientos) consultará el inmueble + disponibilidad y cambiará su estado.
 - **Eventos:** ninguno en MVP (posible `inmueble.estado.cambiado` → post-MVP).
 
 ## 3. Modelo de datos del módulo
 
 **Tablas propias** (BD `db_inmuebles`, Flyway `V1__init_inmuebles.sql`):
-`tipos_inmueble`, `inmuebles`, `imagenes_inmueble`, `caracteristicas_inmueble`.
+`tipos_inmueble`, `inmuebles`, `imagenes_inmueble`, `caracteristicas_inmueble`, `mantenimientos_inmueble`.
 
 - **Enum (VARCHAR + `@Enumerated`):** `estado_inmueble` (`disponible|arrendado|en_mantenimiento|baja`).
 - **`TipoInmueble`**: nombre (único), descripcion, activo. (Catálogo simple, **sin precios**: el precio es
@@ -63,7 +64,9 @@ condiciones de **garantía**, **imágenes**, **características** (amenidades) y
   depositoGarantia (def 0), mesesDeposito (def 1), estado (def `disponible`), imagenPrincipalUrl,
   notasInternas, propietarioNombre, propietarioContacto, activo, createdAt, updatedAt.
 - **`ImagenInmueble`**: inmuebleId (FK), url, descripcion, orden, createdAt.
-- **`CaracteristicaInmueble`**: inmuebleId (FK), caracteristica (texto), createdAt.
+- **`CaracteristicaInmueble`**: inmuebleId (FK), caracteristica (texto libre), createdAt.
+- **`MantenimientoInmueble`**: inmuebleId (FK), descripcion (NOT NULL), tipo, fechaSolicitud (NOT NULL),
+  fechaEjecucion, proveedor, costo, facturaUrl, registradoPor (UUID), createdAt.
 - **Seeds:** los 6 `tipos_inmueble` del schema (Casa, Apartamento, Local comercial, Oficina, Bodega, Terreno).
 
 ## 4. Contrato de API
@@ -86,6 +89,9 @@ condiciones de **garantía**, **imágenes**, **características** (amenidades) y
 | GET | `/api/v1/inmuebles/{id}/caracteristicas` | ver* | — | `List<CaracteristicaResponse>` | 200 |
 | POST | `/api/v1/inmuebles/{id}/caracteristicas` | admin, super_admin, agente_inmuebles | `CaracteristicaRequest` | `CaracteristicaResponse` | 201 |
 | DELETE | `/api/v1/inmuebles/caracteristicas/{id}` | admin, super_admin, agente_inmuebles | — | — | 204/404 |
+| GET | `/api/v1/inmuebles/{id}/mantenimientos` | ver* | — | `List<MantenimientoResponse>` | 200 |
+| POST | `/api/v1/inmuebles/{id}/mantenimientos` | admin, super_admin, agente_inmuebles | `MantenimientoRequest` | `MantenimientoResponse` | 201 |
+| PATCH | `/api/v1/inmuebles/mantenimientos/{id}/cerrar` | admin, super_admin, agente_inmuebles | `CierreMantenimientoRequest{fechaEjecucion,costo}` | `MantenimientoResponse` | 200/404 |
 
 > *ver = `admin, super_admin, agente_inmuebles, supervisor` (roles con `inmuebles:ver`).
 
@@ -106,6 +112,10 @@ condiciones de **garantía**, **imágenes**, **características** (amenidades) y
 5. **Imágenes:** metadato `url` (+ descripcion/orden). `imagen_principal_url` se setea en el alta/edición.
 6. **Características:** lista de amenidades de texto libre (p. ej. "Piscina", "Seguridad 24h"); alta y baja
    individuales desde el detalle.
+7. **Mantenimiento abre estado:** al registrar un mantenimiento **sin fecha de ejecución**, el inmueble
+   pasa a `en_mantenimiento` (si estaba `disponible`). No se permite abrir mantenimiento si está `arrendado`.
+8. **Cierre de mantenimiento:** al cerrar (`fecha_ejecucion`), si el inmueble estaba `en_mantenimiento`
+   vuelve a `disponible`. `registrado_por` se resuelve vía `ms-auth` al registrar.
 
 ## 6. Mensajería (RabbitMQ)
 
@@ -118,7 +128,7 @@ No aplica en MVP. (Posible `inmueble.estado.cambiado` hacia notificaciones/audit
 - **Componentes:** `Inmuebles` (tabla: nombre, tipo, ciudad, precio/mes, estado; filtros por
   estado/tipo/ciudad + búsqueda; "Nuevo" gateado `inmuebles:crear`), `InmuebleForm` (alta/edición con
   select de tipo + atributos + imagen principal con preview), `InmuebleDetalle` (datos + imágenes +
-  características con agregar/quitar), `Tipos`/`TipoForm` (admin).
+  características con agregar/quitar + mantenimientos con abrir/cerrar), `Tipos`/`TipoForm` (admin).
 - **Estado NgRx `inmuebles`** + servicios HTTP. Permisos con `*appHasPermiso` (`inmuebles:*`); errores por snackbar.
 - **Edición:** el form se pre-carga con el **detalle completo** (`GET /{id}`), nunca con el resumen de la
   lista (lección de M04: evita borrar campos en el PUT).
@@ -131,49 +141,57 @@ No aplica en MVP. (Posible `inmueble.estado.cambiado` hacia notificaciones/audit
 3. `GET /inmuebles` (paginado + filtros estado/tipo/ciudad/q).
 4. `PATCH .../estado` cambia estado → 200; `DELETE` → `baja`; no baja si `arrendado` → 409.
 5. Imágenes: `POST`/`GET`. Características: `POST`/`GET`/`DELETE`.
-6. `401` sin token.
+6. Mantenimiento: `POST` abre (inmueble → `en_mantenimiento`, `registrado_por` vía ms-auth mock); `cerrar`
+   → `disponible`; `GET` lista.
+7. `401` sin token.
 
 **Frontend (vitest):** `InmueblesService` (HTTP), `Inmuebles` (MockStore: render + filtro), gating de "Nuevo".
 
 **Smoke E2E (UI → API → DB):** login `admin.demo` → `/inmuebles` → crear inmueble `[DEMO]` con tipo →
-aparece en lista → detalle → agregar imagen + característica → `PATCH /estado` a `arrendado` y de vuelta
-a `disponible`; verificar en `db_inmuebles`. 403 por rol; 401 sin token.
+aparece en lista → detalle → agregar imagen + característica → registrar mantenimiento (estado →
+`en_mantenimiento`) → cerrarlo (→ `disponible`); verificar en `db_inmuebles` y `registrado_por` resuelto
+vía ms-auth. 403 por rol; 401 sin token.
 
-**Conteo acumulado esperado:** 88 actuales (55 backend + 33 front) → +~10 backend +~5 front → **suite ≈ 103** (se ajustará).
+**Conteo acumulado esperado:** 88 actuales (55 backend + 33 front) → +~13 backend +~5 front → **suite ≈ 106** (se ajustará).
 
 ## 9. Definition of Done del módulo
 
 ### Backend
-- [ ] Estructura `com.rental.inmuebles`; entidades + enum (`VARCHAR`/`@Enumerated`); Flyway `V1` (4 tablas, índices, 6 tipos seed).
-- [ ] Repositorios; `InmuebleService` + `TipoInmuebleService` con reglas §5.
-- [ ] `InmuebleResource` `/api/v1/inmuebles...` con `@RolesAllowed`, OpenAPI, paginación + filtros.
-- [ ] DTOs validados + responses; `InmuebleMapper`; errores + `PageResponse`.
-- [ ] `application.properties` (8085, `db_inmuebles`, OIDC), `Dockerfile`, compose + Traefik.
-- [ ] `mvn test` verde; levanta en Docker (perfil prod).
+- [x] Estructura `com.rental.inmuebles`; entidades + enum (`VARCHAR`/`@Enumerated`); Flyway `V1` (5 tablas, índices, 6 tipos seed).
+- [x] Repositorios; `InmuebleService` + `TipoInmuebleService` con reglas §5; `MsAuthClient` (token propagado).
+- [x] `InmuebleResource` `/api/v1/inmuebles...` con `@RolesAllowed`, OpenAPI, paginación + filtros.
+- [x] DTOs validados + responses; `InmuebleMapper`; errores + `PageResponse`.
+- [x] `application.properties` (8085, `db_inmuebles`, OIDC, REST client ms-auth), `Dockerfile`, compose + Traefik.
+- [x] `mvn test` verde (12/12); levanta en Docker (perfil prod, Flyway V1 OK).
 
 ### Frontend
-- [ ] `features/inmuebles` (lista + form + detalle con imágenes/características + tipos), rutas lazy + guard, enlace en shell.
-- [ ] `InmueblesService` + slice NgRx; permisos con `*appHasPermiso`.
-- [ ] `ng build` + `ng lint` limpios; tests vitest en verde.
+- [x] `features/inmuebles` (lista + form + detalle con imágenes/características/mantenimientos + tipos), rutas lazy + guard, enlace en shell.
+- [x] `InmueblesService` + slice NgRx; permisos con `*appHasPermiso` (`inmuebles:*`).
+- [x] `ng build` + `ng lint` limpios; tests vitest en verde (39/39 suite completa).
 
 ### Integración
-- [ ] Smoke E2E (crear inmueble → imagen/característica → cambio de estado), persistido en `db_inmuebles`.
-- [ ] Spec refleja lo construido; `tasks.md` (A+B), `PROGRESS.md`, issue #7 y `lessons.md` actualizados.
+- [x] Smoke E2E (crear inmueble → imagen/característica → mantenimiento abre/cierra → cambio de estado), persistido en `db_inmuebles`.
+- [x] Spec refleja lo construido; `tasks.md` (A+B), `PROGRESS.md`, issue #7 y `lessons.md` actualizados.
+
+### Verificación (2026-06-17)
+- **Backend** `ms-inmuebles`: `mvn test` → **12/12** (tipos seed, crear 201/400/403, tipo duplicado 409,
+  cambiar estado, mantenimiento abre/cierra, baja, imágenes, características CRUD, filtros, 401).
+- **Frontend**: `ng lint` limpio · vitest **39/39** (incl. servicio 4 + lista 2 del módulo).
+- **E2E** `infrastructure/smoke-inmuebles.ps1` (Traefik :80, token real): **10/10** — 6 tipos seed, crear
+  inmueble (precio 3200), imagen, característica *Piscina*, mantenimiento → `en_mantenimiento` y cierre →
+  `disponible` (`registrado_por` vía ms-auth), `PATCH /estado` a `arrendado`, listado filtrado, baja lógica.
 
 ## 10. Decisiones y preguntas abiertas
 
-**Decisiones propuestas (confirmar en GATE 1):**
-1. **Tipos de inmueble = catálogo simple** (nombre/descr/activo), **sin precios**; el precio es por
-   inmueble (`precio_mes`, `deposito_garantia`, `meses_deposito`). (Difiere de M04, donde la categoría
-   llevaba la tarifa.)
-2. **Mantenimientos e inspecciones de inmueble se difieren** (a M07/operación o post-MVP); M06 = catálogo.
-3. **`PATCH /inmuebles/{id}/estado`** incluido ahora (lo consumirá M07).
-4. **Imágenes = metadato `url`** (upload a MinIO post-MVP); **características** como lista de texto libre.
-5. **Sin REST client a ms-auth** (el esquema de inmuebles no tiene `creado_por`); enums VARCHAR; baja lógica.
+**Decisiones resueltas en GATE 1 (2026-06-17):**
+1. ✅ **Tipos de inmueble = catálogo simple** (nombre/descr/activo), **sin precios**; el precio es por
+   inmueble (`precio_mes`, `deposito_garantia`, `meses_deposito`).
+2. ✅ **Mantenimientos incluidos ahora** (como M04): `mantenimientos_inmueble` con ciclo abrir/cerrar y
+   auto-cambio de estado del inmueble; `registrado_por` vía **REST a ms-auth** (token propagado).
+   **Inspecciones diferidas** a M07 (cuelgan de `arrendamiento_id`).
+3. ✅ **Características = texto libre** (alta/baja individual).
+4. ✅ **Filtros estándar**: estado, tipo, ciudad, búsqueda (sin rango de precio / nº habitaciones en MVP).
+5. ✅ **`PATCH /inmuebles/{id}/estado`** incluido ahora (lo consumirá M07); imágenes/facturas = metadato
+   `url`; enums VARCHAR + `@Enumerated`; baja lógica.
 
-**Preguntas abiertas (para GATE 1):**
-- **A)** ¿Confirmas **diferir mantenimientos/inspecciones de inmueble** y mantener M06 como catálogo puro,
-  o prefieres incluir `mantenimientos_inmueble` ahora (como en M04)?
-- **B)** ¿Características como **texto libre** (flexible) o como **lista cerrada** de amenidades predefinidas?
-- **C)** ¿Algún filtro adicional en la lista además de estado/tipo/ciudad/búsqueda (p. ej. rango de precio,
-  nº de habitaciones)?
+**Preguntas abiertas pendientes:** ninguna.

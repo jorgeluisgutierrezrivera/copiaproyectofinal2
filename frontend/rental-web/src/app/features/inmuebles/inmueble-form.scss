@@ -1,0 +1,24 @@
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+  width: 600px;
+  max-width: 100%;
+  margin-top: 8px;
+}
+
+.form-grid mat-form-field {
+  width: 100%;
+}
+
+.form-grid .full {
+  grid-column: 1 / -1;
+}
+
+.preview {
+  max-height: 160px;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+  justify-self: start;
+}

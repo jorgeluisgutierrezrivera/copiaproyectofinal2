@@ -14,7 +14,7 @@
 - [x] Módulo 03 — Clientes  ✅
 - [x] Módulo 04 — Vehículos  ✅
 - [x] Módulo 05 — Alquileres  ✅
-- [ ] Módulo 06 — Inmuebles  🟠 (spec en revisión — GATE 1)
+- [ ] Módulo 06 — Inmuebles  🔍 (construido y verificado — en revisión, GATE 2)
 - [ ] Módulo 07 — Arrendamientos
 - [ ] Módulo 08 — Pagos
 - [ ] Módulo 09 — Notificaciones
@@ -158,6 +158,26 @@
   contrato `ALQ-00001` + duplicado 409.
 - **Decisiones (GATE 1):** cargos automáticos; contratos con prefijo de ms-config; `PATCH /kilometraje` en M04.
 - **Pendiente / Siguiente:** PDF de contrato a MinIO (post-MVP). → Módulo 06 (Inmuebles, `ms-inmuebles`).
+
+### Módulo 06 — Inmuebles 🔍 (construido y verificado — GATE 2 pendiente)
+- **Qué:** catálogo inmobiliario — tipos, inmuebles (atributos físicos + precio mensual + garantía),
+  imágenes, características (amenidades) y mantenimientos. Análogo inmobiliario del M04 (Vehículos); habilita M07.
+- **Cómo:** `ms-inmuebles` (8085, db_inmuebles): entidades `TipoInmueble`/`Inmueble`/`ImagenInmueble`/
+  `CaracteristicaInmueble`/`MantenimientoInmueble` + enum `EstadoInmueble` (VARCHAR); Flyway `V1` (5 tablas,
+  índices, 6 tipos seed); `InmuebleService` + `TipoInmuebleService`; `MsAuthClient` (token propagado) para
+  `registrado_por`. Frontend `features/inmuebles`: lista (filtros estado/tipo/ciudad/q) + `InmuebleForm` +
+  `InmuebleDetalle` (imágenes + características + mantenimientos) + gestión de tipos + diálogos.
+- **Reglas:** tipo válido y nombre único (409); `precio_mes` positivo; baja lógica (no si `arrendado` → 409);
+  mantenimiento abre `en_mantenimiento`/cierra `disponible`; `PATCH /estado` (para M07); características texto libre.
+- **Impacto en esquema/contrato:** crea 5 tablas en `db_inmuebles`. Expone `PATCH /inmuebles/{id}/estado` que
+  consumirá M07. Sin FK físicas a otras BD (registrado_por es UUID lógico vía ms-auth).
+- **Verificado (2026-06-17):** **12/12 backend** + **39/39 front** + lint OK. **E2E 10/10**
+  (`infrastructure/smoke-inmuebles.ps1`): 6 tipos seed, crear (precio 3200), imagen, característica *Piscina*,
+  mantenimiento abre→`en_mantenimiento` / cierra→`disponible` (registrado_por vía ms-auth), `PATCH /estado`
+  `arrendado`, listado filtrado, baja lógica del `[DEMO]`.
+- **Decisiones (GATE 1):** mantenimientos incluidos (como M04, registrado_por vía ms-auth); características
+  texto libre; filtros estándar; inspecciones diferidas a M07; tipos sin precio (precio por inmueble).
+- **Pendiente / Siguiente:** upload de imágenes/facturas a MinIO + inspecciones (post-MVP/M07). Cierre tras GATE 2.
 
 ---
 
