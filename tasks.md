@@ -15,7 +15,7 @@
 - [x] Módulo 04 — Vehículos  ✅
 - [x] Módulo 05 — Alquileres  ✅
 - [x] Módulo 06 — Inmuebles  ✅
-- [ ] Módulo 07 — Arrendamientos
+- [ ] Módulo 07 — Arrendamientos  🟠 (spec en revisión — GATE 1)
 - [ ] Módulo 08 — Pagos
 - [ ] Módulo 09 — Notificaciones
 - [ ] Módulo 10 — Auditoría
