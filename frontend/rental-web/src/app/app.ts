@@ -31,6 +31,9 @@ export class App {
   protected readonly puedeNotif = ['admin', 'super_admin', 'supervisor', 'agente_cobranzas'].some((r) =>
     this.keycloak.hasRole(r),
   );
+  protected readonly puedeAuditoria = ['admin', 'super_admin', 'supervisor'].some((r) =>
+    this.keycloak.hasRole(r),
+  );
 
   protected readonly displayName = computed(() => {
     const u = this.usuario();

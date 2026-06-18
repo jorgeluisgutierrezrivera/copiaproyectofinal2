@@ -1,0 +1,31 @@
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.bloque {
+  margin: 12px 0;
+}
+
+.diff {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.diff .col {
+  flex: 1;
+  min-width: 280px;
+}
+
+.diff pre {
+  background: rgba(0, 0, 0, 0.05);
+  padding: 8px;
+  border-radius: 4px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+.vacio {
+  opacity: 0.7;
+}

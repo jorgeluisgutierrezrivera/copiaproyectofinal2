@@ -1,0 +1,27 @@
+<div class="page">
+  <a mat-button routerLink="/auditoria"><mat-icon>arrow_back</mat-icon> Volver</a>
+
+  @if (entry(); as a) {
+    <mat-card class="bloque">
+      <mat-card-header>
+        <mat-card-title>{{ a.tabla }} · {{ a.accion }}</mat-card-title>
+        <mat-card-subtitle>{{ a.createdAt }} · registro {{ a.registroId }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p><strong>Usuario:</strong> {{ a.usuarioId || '—' }} · <strong>IP:</strong> {{ a.ipAddress || '—' }}</p>
+        <div class="diff">
+          <div class="col">
+            <h3>Datos anteriores</h3>
+            <pre>{{ a.datosAnt ? (a.datosAnt | json) : '—' }}</pre>
+          </div>
+          <div class="col">
+            <h3>Datos nuevos</h3>
+            <pre>{{ a.datosNuevo ? (a.datosNuevo | json) : '—' }}</pre>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  } @else {
+    <p class="vacio">Cargando…</p>
+  }
+</div>
