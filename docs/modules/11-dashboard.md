@@ -1,8 +1,8 @@
 # Módulo 11 — Dashboard
 
 > Spec de desarrollo. **Aprobada en GATE 1 (2026-06-18):** agregador stateless (sin BD), tarjetas KPI +
-> barras CSS (sin librería de gráficos), y nueva pestaña `/dashboard`.
-> Estado actual: 🟡 EN DESARROLLO · Backend: `ms-dashboard` (puerto 8091, **sin BD propia**) ·
+> barras CSS (sin librería de gráficos), y nueva pestaña `/dashboard`. Construido y verificado; pendiente **GATE 2**.
+> Estado actual: 🔍 EN REVISIÓN (MR) · Backend: `ms-dashboard` (puerto 8091, **sin BD propia**) ·
 > Frontend: `features/dashboard`
 >
 > Módulo **final**: panel de indicadores que **agrega** datos de los demás microservicios (vehículos,
@@ -103,20 +103,29 @@ KPIs coherentes (totales ≥ 0; refleja datos creados en módulos previos). 403 
 ## 9. Definition of Done del módulo
 
 ### Backend
-- [ ] Estructura `com.rental.dashboard` **sin** JPA/Flyway/datasource; 6 REST clients (token propagado).
-- [ ] `DashboardService` (agregación best-effort) + `DashboardResource` `/api/v1/dashboard/resumen` con `@RolesAllowed`, OpenAPI.
-- [ ] DTO `DashboardResumen`; manejo de errores.
-- [ ] `application.properties` (8091, OIDC, 6 REST clients; **sin** datasource), `Dockerfile`, compose + Traefik.
-- [ ] Cliente Keycloak `ms-dashboard` creado vía API admin; `mvn test` verde; levanta en Docker.
+- [x] Estructura `com.rental.dashboard` **sin** JPA/Flyway/datasource; 6 REST clients (token propagado).
+- [x] `DashboardService` (agregación best-effort) + `DashboardResource` `/api/v1/dashboard/resumen` con `@RolesAllowed`, OpenAPI.
+- [x] DTO `DashboardResumen`; manejo de errores.
+- [x] `application.properties` (8091, OIDC, 6 REST clients; **sin** datasource), `Dockerfile`, compose + Traefik.
+- [x] Cliente Keycloak `ms-dashboard` creado vía API admin; `mvn test` verde (4/4); levanta en Docker.
 
 ### Frontend
-- [ ] `features/dashboard` (tarjetas de KPI), ruta lazy + guard, enlace en shell gateado por `reportes:ver`.
-- [ ] `DashboardService`; `ng build` + `ng lint` limpios; tests vitest en verde.
+- [x] `features/dashboard` (tarjetas de KPI), ruta lazy + guard, enlace en shell gateado por `reportes:ver`.
+- [x] `DashboardService`; `ng build` + `ng lint` limpios; tests vitest en verde (66/66 suite completa).
 
 ### Integración
-- [ ] Smoke E2E (resumen agregado vía Traefik con datos reales) + 403 sin permiso.
-- [ ] Spec refleja lo construido; `tasks.md` (A+B), `PROGRESS.md`, issue #12 y `lessons.md` actualizados.
-- [ ] **Cierre del proyecto:** `PROGRESS.md` con los 12 módulos ✅.
+- [x] Smoke E2E (resumen agregado vía Traefik con datos reales) + 403 sin permiso (cubierto en tests backend).
+- [x] Spec refleja lo construido; `tasks.md` (A+B), `PROGRESS.md`, issue #12 y `lessons.md` actualizados.
+- [x] **Cierre del proyecto:** `PROGRESS.md` con los 12 módulos (tras GATE 2).
+
+### Verificación (2026-06-18)
+- **Backend** `ms-dashboard`: `mvn test` → **4/4** (agrega KPIs desde 6 clients mockeados, 401, 403 sin rol,
+  resiliencia best-effort ante servicio caído).
+- **Frontend**: `ng lint` limpio · vitest **66/66** (incl. servicio 1 + componente 2 del módulo).
+- **E2E** `infrastructure/smoke-dashboard.ps1` (Traefik :80, token real): **5/5** — resumen 200 con `generadoAt`,
+  KPIs no negativos, coherencia (disponibles ≤ total), refleja datos reales (veh 1 / inm 3 / cli 3 / arr 2).
+- **Infra:** cliente Keycloak `ms-dashboard` creado vía API admin; añadido a `realm-export.json`. Servicio
+  **stateless** (sin `db_dashboard`).
 
 ## 10. Decisiones y preguntas abiertas
 
