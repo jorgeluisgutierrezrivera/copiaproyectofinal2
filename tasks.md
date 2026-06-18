@@ -19,7 +19,7 @@
 - [x] Módulo 08 — Pagos  ✅
 - [x] Módulo 09 — Notificaciones  ✅
 - [x] Módulo 10 — Auditoría  ✅
-- [ ] Módulo 11 — Dashboard
+- [ ] Módulo 11 — Dashboard  🟠 (spec en revisión — GATE 1)
 
 ---
 
