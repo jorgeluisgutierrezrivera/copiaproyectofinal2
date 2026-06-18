@@ -1,0 +1,137 @@
+<div class="page">
+  <a mat-button routerLink="/arrendamientos"><mat-icon>arrow_back</mat-icon> Volver</a>
+
+  @if (arrendamiento(); as a) {
+    <mat-card class="bloque">
+      <mat-card-header>
+        <mat-card-title>Arrendamiento · {{ a.estado }}</mat-card-title>
+        <mat-card-subtitle>{{ a.fechaInicio }} → {{ a.fechaFin }} · día de cobro {{ a.diaCobro }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p><strong>Canon/mes:</strong> {{ a.canonMensual | number: '1.2-2' }} · <strong>Depósito:</strong> {{ a.depositoPagado | number: '1.2-2' }}</p>
+        @if (a.observaciones) {
+          <p><strong>Observaciones:</strong> {{ a.observaciones }}</p>
+        }
+        @if (a.motivoFin) {
+          <p><strong>Motivo de cierre:</strong> {{ a.motivoFin }}</p>
+        }
+      </mat-card-content>
+      <mat-card-actions>
+        @if (esVigente()) {
+          <button mat-flat-button color="primary" *appHasPermiso="'arrend:cerrar'" (click)="finalizar()">
+            <mat-icon>check_circle</mat-icon> Finalizar
+          </button>
+          <button mat-stroked-button color="warn" *appHasPermiso="'arrend:editar'" (click)="cancelar()">
+            <mat-icon>cancel</mat-icon> Cancelar
+          </button>
+        }
+      </mat-card-actions>
+    </mat-card>
+
+    <mat-card class="bloque">
+      <mat-card-header><mat-card-title>Cuotas</mat-card-title></mat-card-header>
+      <mat-card-content>
+        @if (cuotas().length) {
+          <table mat-table [dataSource]="cuotas()" class="mat-elevation-z1 tabla">
+            <ng-container matColumnDef="periodo">
+              <th mat-header-cell *matHeaderCellDef>Período</th>
+              <td mat-cell *matCellDef="let c">{{ c.mes }}/{{ c.anio }}</td>
+            </ng-container>
+            <ng-container matColumnDef="vencimiento">
+              <th mat-header-cell *matHeaderCellDef>Vence</th>
+              <td mat-cell *matCellDef="let c">{{ c.fechaVencimiento }}</td>
+            </ng-container>
+            <ng-container matColumnDef="monto">
+              <th mat-header-cell *matHeaderCellDef>Monto</th>
+              <td mat-cell *matCellDef="let c">{{ c.monto | number: '1.2-2' }}</td>
+            </ng-container>
+            <ng-container matColumnDef="mora">
+              <th mat-header-cell *matHeaderCellDef>Mora</th>
+              <td mat-cell *matCellDef="let c">{{ c.montoMora | number: '1.2-2' }}</td>
+            </ng-container>
+            <ng-container matColumnDef="estado">
+              <th mat-header-cell *matHeaderCellDef>Estado</th>
+              <td mat-cell *matCellDef="let c">{{ c.estado }}</td>
+            </ng-container>
+            <ng-container matColumnDef="acciones">
+              <th mat-header-cell *matHeaderCellDef></th>
+              <td mat-cell *matCellDef="let c">
+                @if (c.estado !== 'pagada' && c.estado !== 'condonada') {
+                  <button mat-button color="primary" *appHasPermiso="'arrend:editar'" (click)="pagarCuota(c)">Pagar</button>
+                }
+              </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="columnasCuotas"></tr>
+            <tr mat-row *matRowDef="let row; columns: columnasCuotas"></tr>
+          </table>
+        } @else {
+          <p class="vacio">Sin cuotas.</p>
+        }
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="bloque">
+      <mat-card-header>
+        <mat-card-title>Cargos adicionales</mat-card-title>
+        <span class="spacer"></span>
+        <button mat-stroked-button *appHasPermiso="'arrend:editar'" (click)="agregarCargo()">
+          <mat-icon>add</mat-icon> Agregar
+        </button>
+      </mat-card-header>
+      <mat-card-content>
+        @if (cargos().length) {
+          <mat-list>
+            @for (c of cargos(); track c.id) {
+              <mat-list-item>{{ c.concepto }} — {{ c.monto | number: '1.2-2' }}@if (c.motivo) { ({{ c.motivo }}) }</mat-list-item>
+            }
+          </mat-list>
+        } @else {
+          <p class="vacio">Sin cargos.</p>
+        }
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="bloque">
+      <mat-card-header>
+        <mat-card-title>Inspecciones</mat-card-title>
+        <span class="spacer"></span>
+        <button mat-stroked-button *appHasPermiso="'arrend:editar'" (click)="registrarInspeccion()">
+          <mat-icon>fact_check</mat-icon> Registrar
+        </button>
+      </mat-card-header>
+      <mat-card-content>
+        @if (inspecciones().length) {
+          <mat-list>
+            @for (i of inspecciones(); track i.id) {
+              <mat-list-item>{{ i.tipo }} — {{ i.fecha }}@if (i.condicionGeneral) { · {{ i.condicionGeneral }} }</mat-list-item>
+            }
+          </mat-list>
+        } @else {
+          <p class="vacio">Sin inspecciones.</p>
+        }
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="bloque">
+      <mat-card-header>
+        <mat-card-title>Contrato</mat-card-title>
+        <span class="spacer"></span>
+        @if (!contrato()) {
+          <button mat-stroked-button *appHasPermiso="'arrend:editar'" (click)="generarContrato()">
+            <mat-icon>description</mat-icon> Generar
+          </button>
+        }
+      </mat-card-header>
+      <mat-card-content>
+        @if (contrato(); as ct) {
+          <p><strong>Nº:</strong> {{ ct.nroContrato }}</p>
+          <p><strong>Firmado cliente:</strong> {{ ct.firmadoCliente ? 'Sí' : 'No' }} · <strong>Firmado agente:</strong> {{ ct.firmadoAgente ? 'Sí' : 'No' }}</p>
+        } @else {
+          <p class="vacio">Sin contrato generado.</p>
+        }
+      </mat-card-content>
+    </mat-card>
+  } @else {
+    <p class="vacio">Cargando…</p>
+  }
+</div>
