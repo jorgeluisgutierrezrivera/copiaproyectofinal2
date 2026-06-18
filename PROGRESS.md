@@ -1,7 +1,7 @@
 # PROGRESS — Estado del proyecto
 
 Última actualización: 2026-06-17 · Módulo activo: 07-arrendamientos
-Esperando: GATE 1: aprobación de spec (docs/modules/07-arrendamientos.md)
+Esperando: GATE 2: "CONCLUIDO" para mergear (MR en Draft)
 
 ## Leyenda
 ⚪ Pendiente · 📝 Spec redacción · 🟠 Spec revisión (GATE 1) · 🟡 Iniciado ·
@@ -17,13 +17,15 @@ Esperando: GATE 1: aprobación de spec (docs/modules/07-arrendamientos.md)
 | 04 | vehiculos | ✅ | docs/modules/04-vehiculos.md | #5 | feat/modulo-04-vehiculos | !6 | v0.04-modulo-vehiculos | 11 back · 26 front |
 | 05 | alquileres-v | ✅ | docs/modules/05-alquileres-v.md | #6 | feat/modulo-05-alquileres-v | !7 | v0.05-modulo-alquileres-v | 11 back · 33 front · E2E 9/9 |
 | 06 | inmuebles | ✅ | docs/modules/06-inmuebles.md | #7 | feat/modulo-06-inmuebles | !8 | v0.06-modulo-inmuebles | 12 back · 39 front · E2E 10/10 |
-| 07 | arrendamientos | 🟠 | docs/modules/07-arrendamientos.md | #8 | — | — | — | — |
+| 07 | arrendamientos | 🔍 | docs/modules/07-arrendamientos.md | #8 | feat/modulo-07-arrendamientos | !9 | — | 12 back · 46 front · E2E 10/10 |
 | 08 | pagos | ⚪ | docs/modules/08-pagos.md | #9 | — | — | — | — |
 | 09 | notificaciones | ⚪ | docs/modules/09-notificaciones.md | #10 | — | — | — | — |
 | 10 | auditoria | ⚪ | docs/modules/10-auditoria.md | #11 | — | — | — | — |
 | 11 | dashboard | ⚪ | docs/modules/11-dashboard.md | #12 | — | — | — | — |
 
 ## Bitácora (cronológico inverso)
+- 2026-06-17 — Módulo 07 → 🔍 EN REVISIÓN. Backend 12/12, front 46/46, lint OK, **E2E 10/10** (crear→cuotas→pagar→cargo→contrato ARR-00001 + 409→inspección→finalizar con sync del inmueble). MR !9 (Draft). **Esperando GATE 2.**
+- 2026-06-17 — Módulo 07 → 🟡 GATE 1 APROBADO. Cobro de cuota en M07, mora lazy con ms-config, inspecciones incluidas.
 - 2026-06-17 — Módulo 07 → 🟠 SPEC EN REVISIÓN. Escrita `docs/modules/07-arrendamientos.md` (ms-arrendamientos, 8086; paralelo de alquileres con cuotas mensuales; consume inmuebles/clientes/auth/config). **Esperando GATE 1.**
 - 2026-06-17 — Módulo 06 → ✅ CONCLUIDO. MR !8 mergeado a `main` (commit `00cd572`), tag `v0.06-modulo-inmuebles`, issue #7 cerrado. Siguiente: Módulo 07 (Arrendamientos).
 - 2026-06-17 — Módulo 06 → 🔍 EN REVISIÓN. Backend 12/12, front 39/39, lint OK, **E2E 10/10** (tipos seed, crear, imagen, característica, mantenimiento abre/cierra estado con registrado_por vía ms-auth, PATCH /estado, baja). MR !8 (Draft). **Esperando GATE 2.**

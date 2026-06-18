@@ -322,6 +322,43 @@ services:
       - rental-net
     # Enrutamiento /api/v1/inmuebles en infrastructure/traefik/dynamic.yml -> http://ms-inmuebles:8085.
 
+  # ── Microservicio: Arrendamientos de inmueble (Módulo 07) ────
+  ms-arrendamientos:
+    build: ./backend/ms-arrendamientos
+    container_name: rental-ms-arrendamientos
+    restart: unless-stopped
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: db_arrendamientos
+      DB_USER: postgres
+      DB_PASSWORD: 1234
+      KEYCLOAK_URL: http://keycloak:8080
+      KEYCLOAK_REALM: alquileres
+      KEYCLOAK_CLIENT_ID: ms-arrendamientos
+      KEYCLOAK_CLIENT_SECRET: secret
+      MS_AUTH_URL: http://ms-auth:8081
+      MS_CLIENTES_URL: http://ms-clientes:8082
+      MS_INMUEBLES_URL: http://ms-inmuebles:8085
+      MS_CONFIG_URL: http://ms-config:8090
+      CORS_ORIGINS: http://localhost:4200
+    depends_on:
+      postgres:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+      ms-auth:
+        condition: service_started
+      ms-clientes:
+        condition: service_started
+      ms-inmuebles:
+        condition: service_started
+      ms-config:
+        condition: service_started
+    networks:
+      - rental-net
+    # Enrutamiento /api/v1/arrendamientos en infrastructure/traefik/dynamic.yml -> http://ms-arrendamientos:8086.
+
 volumes:
   pg_data:
   rmq_data:
