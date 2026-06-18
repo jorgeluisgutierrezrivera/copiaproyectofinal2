@@ -458,6 +458,30 @@ services:
       - rental-net
     # Enrutamiento /api/v1/auditoria en infrastructure/traefik/dynamic.yml -> http://ms-auditoria:8089.
 
+  # ── Microservicio: Dashboard (Módulo 11, agregador sin BD) ───
+  ms-dashboard:
+    build: ./backend/ms-dashboard
+    container_name: rental-ms-dashboard
+    restart: unless-stopped
+    environment:
+      KEYCLOAK_URL: http://keycloak:8080
+      KEYCLOAK_REALM: alquileres
+      KEYCLOAK_CLIENT_ID: ms-dashboard
+      KEYCLOAK_CLIENT_SECRET: secret
+      MS_CLIENTES_URL: http://ms-clientes:8082
+      MS_VEHICULOS_URL: http://ms-vehiculos:8083
+      MS_ALQUILERES_URL: http://ms-alquileres-v:8084
+      MS_INMUEBLES_URL: http://ms-inmuebles:8085
+      MS_ARRENDAMIENTOS_URL: http://ms-arrendamientos:8086
+      MS_PAGOS_URL: http://ms-pagos:8087
+      CORS_ORIGINS: http://localhost:4200
+    depends_on:
+      keycloak:
+        condition: service_started
+    networks:
+      - rental-net
+    # Enrutamiento /api/v1/dashboard en infrastructure/traefik/dynamic.yml -> http://ms-dashboard:8091.
+
 volumes:
   pg_data:
   rmq_data:
