@@ -1,7 +1,8 @@
 # Módulo 10 — Auditoría
 
-> Spec de desarrollo. Se aprueba en **GATE 1** antes de codear.
-> Estado actual: 🟠 SPEC EN REVISIÓN · Backend: `ms-auditoria` (puerto 8089, BD `db_audit`) ·
+> Spec de desarrollo. **Aprobada en GATE 1 (2026-06-18):** API-driven, gateo por roles, y línea de tiempo
+> por registro incluida.
+> Estado actual: 🟡 EN DESARROLLO · Backend: `ms-auditoria` (puerto 8089, BD `db_audit`) ·
 > Frontend: `features/auditoria`
 >
 > Registro central de auditoría (quién hizo qué, cuándo, sobre qué registro), con `datos_ant`/`datos_nuevo`
@@ -133,10 +134,9 @@ listar con filtro por tabla → ver línea de tiempo del registro → detalle mu
 - **JSONB** para `datos_ant`/`datos_nuevo` (`@JdbcTypeCode(SqlTypes.JSON)` sobre `Map`); **`ip_address` VARCHAR(45)**.
 - **Cliente Keycloak `ms-auditoria` por API admin** (mismo patrón que M09; `create-keycloak-client.ps1`).
 
-**Preguntas abiertas (para GATE 1):**
-- **A)** **Transporte:** ¿**API-driven** (registrar/consultar por API) ahora; **o** intentar **auto-auditoría**
-  (eventos RabbitMQ / interceptor común) que requeriría re-tocar los módulos ya cerrados?
-- **B)** **Autorización:** ¿gatear **por roles** (ver: admin/super_admin/supervisor; registrar: admin/super_admin;
-  sin permiso nuevo); **o** añadir un permiso `auditoria:*` a `ms-auth` (migración V2)?
-- **C)** **Línea de tiempo por registro:** ¿incluir el endpoint `/registro/{tabla}/{id}` ahora; **o** dejar
-  solo la lista con filtros?
+**Decisiones resueltas en GATE 1 (2026-06-18):**
+1. ✅ **API-driven** (registrar + consultar); auto-auditoría por eventos/interceptor → post-MVP.
+2. ✅ **Gateo por roles** (ver: admin/super_admin/supervisor; registrar: admin/super_admin); sin permiso nuevo.
+3. ✅ **Línea de tiempo por registro** (`/registro/{tabla}/{id}`) incluida.
+
+**Preguntas abiertas pendientes:** ninguna.
