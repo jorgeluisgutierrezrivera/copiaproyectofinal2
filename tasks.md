@@ -16,7 +16,7 @@
 - [x] Módulo 05 — Alquileres  ✅
 - [x] Módulo 06 — Inmuebles  ✅
 - [x] Módulo 07 — Arrendamientos  ✅
-- [ ] Módulo 08 — Pagos
+- [ ] Módulo 08 — Pagos  🟠 (spec en revisión — GATE 1)
 - [ ] Módulo 09 — Notificaciones
 - [ ] Módulo 10 — Auditoría
 - [ ] Módulo 11 — Dashboard
