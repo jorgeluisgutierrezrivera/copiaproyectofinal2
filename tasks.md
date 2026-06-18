@@ -18,7 +18,7 @@
 - [x] Módulo 07 — Arrendamientos  ✅
 - [x] Módulo 08 — Pagos  ✅
 - [x] Módulo 09 — Notificaciones  ✅
-- [ ] Módulo 10 — Auditoría  🔍 (construido y verificado — en revisión, GATE 2)
+- [x] Módulo 10 — Auditoría  ✅
 - [ ] Módulo 11 — Dashboard
 
 ---
@@ -235,7 +235,7 @@
 - **Decisiones (GATE 1):** API síncrona con envío simulado; recordatorios incluidos; gateo por roles.
 - **Pendiente / Siguiente:** proveedor real (SMTP/Twilio) + consumo de eventos RabbitMQ (post-MVP). → Módulo 10 (Auditoría, `ms-auditoria`).
 
-### Módulo 10 — Auditoría 🔍 (construido y verificado — GATE 2 pendiente)
+### Módulo 10 — Auditoría ✅ (cerrado, MR !12 → commit 55ff9bd, tag v0.10-modulo-auditoria)
 - **Qué:** bitácora central e inmutable (quién/qué/cuándo/sobre qué registro) con `datos_ant`/`datos_nuevo`
   en JSONB; consultas con filtros y línea de tiempo por registro.
 - **Cómo:** `ms-auditoria` (8089, db_audit): entidad `Auditoria` con `@JdbcTypeCode(SqlTypes.JSON)` sobre
@@ -249,7 +249,7 @@
 - **Verificado (2026-06-18):** **10/10 backend** + **63/63 front** + lint OK. **E2E 6/6**
   (`infrastructure/smoke-auditoria.ps1`): registrar x2 (JSONB) → listar filtro → línea de tiempo (2) → detalle diff.
 - **Decisiones (GATE 1):** API-driven; gateo por roles; línea de tiempo incluida.
-- **Pendiente / Siguiente:** auto-auditoría por eventos/interceptor (post-MVP). → Módulo 11 (Dashboard).
+- **Pendiente / Siguiente:** auto-auditoría por eventos/interceptor (post-MVP). → Módulo 11 (Dashboard, `ms-dashboard`).
 
 ---
 

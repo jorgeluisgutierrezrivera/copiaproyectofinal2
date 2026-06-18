@@ -1,9 +1,9 @@
 # Módulo 10 — Auditoría
 
 > Spec de desarrollo. **Aprobada en GATE 1 (2026-06-18):** API-driven, gateo por roles, y línea de tiempo
-> por registro incluida. Construido y verificado; pendiente **GATE 2**.
-> Estado actual: 🔍 EN REVISIÓN (MR) · Backend: `ms-auditoria` (puerto 8089, BD `db_audit`) ·
-> Frontend: `features/auditoria`
+> por registro incluida. Cerrada en **GATE 2** (2026-06-18).
+> Estado actual: ✅ CONCLUIDO (MR !12 → `main` commit `55ff9bd`, tag `v0.10-modulo-auditoria`) ·
+> Backend: `ms-auditoria` (puerto 8089, BD `db_audit`) · Frontend: `features/auditoria`
 >
 > Registro central de auditoría (quién hizo qué, cuándo, sobre qué registro), con `datos_ant`/`datos_nuevo`
 > en JSONB. API-driven en el MVP (los servicios podrán publicar eventos a futuro). Reutiliza el patrón de
