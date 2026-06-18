@@ -63,6 +63,11 @@ export const routes: Routes = [
     canActivate: [authGuard, rolGuard('admin', 'super_admin', 'supervisor')],
     loadChildren: () => import('./features/auditoria/auditoria.routes').then((m) => m.AUDITORIA_ROUTES),
   },
+  {
+    path: 'dashboard',
+    canActivate: [authGuard, rolGuard('admin', 'super_admin', 'supervisor')],
+    loadChildren: () => import('./features/dashboard/dashboard.routes').then((m) => m.DASHBOARD_ROUTES),
+  },
   // Los demás features de negocio (clientes, vehiculos, ...) se añaden con lazy loading
   // a medida que cada módulo entra.
   { path: '**', redirectTo: 'inicio' },

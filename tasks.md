@@ -19,7 +19,7 @@
 - [x] Módulo 08 — Pagos  ✅
 - [x] Módulo 09 — Notificaciones  ✅
 - [x] Módulo 10 — Auditoría  ✅
-- [ ] Módulo 11 — Dashboard  🟠 (spec en revisión — GATE 1)
+- [ ] Módulo 11 — Dashboard  🔍 (construido y verificado — en revisión, GATE 2)
 
 ---
 
@@ -250,6 +250,21 @@
   (`infrastructure/smoke-auditoria.ps1`): registrar x2 (JSONB) → listar filtro → línea de tiempo (2) → detalle diff.
 - **Decisiones (GATE 1):** API-driven; gateo por roles; línea de tiempo incluida.
 - **Pendiente / Siguiente:** auto-auditoría por eventos/interceptor (post-MVP). → Módulo 11 (Dashboard, `ms-dashboard`).
+
+### Módulo 11 — Dashboard 🔍 (construido y verificado — GATE 2 pendiente)
+- **Qué:** panel ejecutivo de KPIs que **agrega en vivo** los datos de todos los dominios (flota, inmuebles,
+  alquileres, arrendamientos, clientes, pagos). Módulo final.
+- **Cómo:** `ms-dashboard` (8091, **sin BD**, stateless): 6 REST clients con token propagado leen
+  `totalElements` de los listados (`size=1`); `DashboardService` agrega best-effort; `DashboardResource`
+  `GET /api/v1/dashboard/resumen`. Frontend `features/dashboard`: tarjetas de KPI por dominio + barras CSS.
+- **Reglas:** agregación en vivo (no persiste); resiliente (servicio caído → KPI 0); gateo por
+  `reportes:ver` (roles admin/super_admin/supervisor).
+- **Impacto en esquema/contrato:** ninguno (no crea tablas; no hay `db_dashboard`). **Infra:** cliente
+  Keycloak creado vía API admin.
+- **Verificado (2026-06-18):** **4/4 backend** + **66/66 front** + lint OK. **E2E 5/5**
+  (`infrastructure/smoke-dashboard.ps1`): resumen agregado coherente con datos reales.
+- **Decisiones (GATE 1):** stateless agregador; tarjetas KPI + barras CSS; nueva pestaña /dashboard.
+- **Pendiente / Siguiente:** gráficos avanzados / históricos (post-MVP). **Último módulo del proyecto.**
 
 ---
 

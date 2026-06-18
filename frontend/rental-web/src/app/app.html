@@ -3,6 +3,9 @@
   <span class="app-title">{{ title }}</span>
   <nav class="app-nav">
     <a mat-button routerLink="/inicio" routerLinkActive="active-link">Inicio</a>
+    @if (puedeReportes) {
+      <a mat-button routerLink="/dashboard" routerLinkActive="active-link">Dashboard</a>
+    }
     <a mat-button routerLink="/clientes" routerLinkActive="active-link">Clientes</a>
     <a mat-button routerLink="/vehiculos" routerLinkActive="active-link">Vehículos</a>
     <a mat-button routerLink="/alquileres" routerLinkActive="active-link">Alquileres</a>
