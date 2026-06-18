@@ -1,7 +1,8 @@
 # Módulo 11 — Dashboard
 
-> Spec de desarrollo. Se aprueba en **GATE 1** antes de codear.
-> Estado actual: 🟠 SPEC EN REVISIÓN · Backend: `ms-dashboard` (puerto 8091, **sin BD propia**) ·
+> Spec de desarrollo. **Aprobada en GATE 1 (2026-06-18):** agregador stateless (sin BD), tarjetas KPI +
+> barras CSS (sin librería de gráficos), y nueva pestaña `/dashboard`.
+> Estado actual: 🟡 EN DESARROLLO · Backend: `ms-dashboard` (puerto 8091, **sin BD propia**) ·
 > Frontend: `features/dashboard`
 >
 > Módulo **final**: panel de indicadores que **agrega** datos de los demás microservicios (vehículos,
@@ -124,9 +125,9 @@ KPIs coherentes (totales ≥ 0; refleja datos creados en módulos previos). 403 
 - **Permiso `reportes:ver`** (ya en el seed) para el gateo (front con `*appHasPermiso`, back con roles equivalentes).
 - **Cliente Keycloak `ms-dashboard` por API admin** (mismo patrón que M09/M10).
 
-**Preguntas abiertas (para GATE 1):**
-- **A)** **Arquitectura:** ¿**stateless agregador** (sin BD, en vivo); **o** con una BD/caché propia de métricas?
-- **B)** **Frontend:** ¿**tarjetas de KPI + barras CSS** (sin dependencias nuevas); **o** integrar una librería
-  de gráficos (chart.js/ng2-charts)?
-- **C)** **Ubicación:** ¿**nueva pestaña `/dashboard`** dejando "Inicio" como está; **o** convertir la página
-  de Inicio en el dashboard?
+**Decisiones resueltas en GATE 1 (2026-06-18):**
+1. ✅ **Stateless agregador** (sin `db_dashboard`): agrega en vivo vía REST; no persiste.
+2. ✅ **Tarjetas KPI + barras CSS** (sin librería de gráficos).
+3. ✅ **Nueva pestaña `/dashboard`** (se conserva la página de Inicio).
+
+**Preguntas abiertas pendientes:** ninguna.
