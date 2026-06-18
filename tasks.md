@@ -18,7 +18,7 @@
 - [x] Módulo 07 — Arrendamientos  ✅
 - [x] Módulo 08 — Pagos  ✅
 - [x] Módulo 09 — Notificaciones  ✅
-- [ ] Módulo 10 — Auditoría
+- [ ] Módulo 10 — Auditoría  🟠 (spec en revisión — GATE 1)
 - [ ] Módulo 11 — Dashboard
 
 ---
