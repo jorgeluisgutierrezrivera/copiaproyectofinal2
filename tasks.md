@@ -17,7 +17,7 @@
 - [x] Módulo 06 — Inmuebles  ✅
 - [x] Módulo 07 — Arrendamientos  ✅
 - [x] Módulo 08 — Pagos  ✅
-- [ ] Módulo 09 — Notificaciones  🟠 (spec en revisión — GATE 1)
+- [ ] Módulo 09 — Notificaciones  🔍 (construido y verificado — en revisión, GATE 2)
 - [ ] Módulo 10 — Auditoría
 - [ ] Módulo 11 — Dashboard
 
@@ -216,6 +216,24 @@
   + dup 409 → anular 2º pago (`reembolsado`) → listar.
 - **Decisiones (GATE 1):** marca cuota en M07 (best-effort); `procesado` inmediato; recibos incluidos.
 - **Pendiente / Siguiente:** PDF de recibo a MinIO + pasarela real (post-MVP). → Módulo 09 (Notificaciones, `ms-notificaciones`).
+
+### Módulo 09 — Notificaciones 🔍 (construido y verificado — GATE 2 pendiente)
+- **Qué:** registro y "envío" (simulado) de avisos a clientes (email/SMS/in-app/WhatsApp) con control de
+  estado e intentos; incluye generador de recordatorios de cuotas.
+- **Cómo:** `ms-notificaciones` (8088, db_notif): entidad `Notificacion` + enums (VARCHAR); Flyway `V1`
+  (1 tabla, índices); `NotificacionService`; `NotificacionResource` `/api/v1/notificaciones`. 3 REST clients
+  con token propagado (clientes/config/arrendamientos). Frontend `features/notificaciones`: lista (filtros
+  estado/canal) + `NotificacionForm` + `NotificacionDetalle` (enviar/reintentar). Gateo por **rol**.
+- **Reglas:** cliente válido (404); registrar → `pendiente`; enviar/reintentar → `enviado` (intentos++);
+  reenviar una `enviado` → 409; recordatorios consulta `ms-arrendamientos` y crea un aviso por cuota
+  pendiente/en mora. Envío **simulado** (sin proveedor real).
+- **Impacto en esquema/contrato:** crea `notificaciones` en `db_notif`. Consume
+  `GET /arrendamientos/{id}/cuotas` (M07). **Infra:** cliente Keycloak creado vía API admin (no estaba en
+  el realm); gateo por roles (no hay permiso `notificaciones` en el seed).
+- **Verificado (2026-06-18):** **10/10 backend** + **58/58 front** + lint OK. **E2E 7/7**
+  (`infrastructure/smoke-notificaciones.ps1`): registrar → enviar → reenviar 409 → recordatorios (3) → listar.
+- **Decisiones (GATE 1):** API síncrona con envío simulado; recordatorios incluidos; gateo por roles.
+- **Pendiente / Siguiente:** proveedor real (SMTP/Twilio) + consumo de eventos RabbitMQ (post-MVP). → Módulo 10 (Auditoría).
 
 ---
 
