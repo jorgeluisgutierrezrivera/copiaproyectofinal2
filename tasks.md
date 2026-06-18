@@ -15,7 +15,7 @@
 - [x] Módulo 04 — Vehículos  ✅
 - [x] Módulo 05 — Alquileres  ✅
 - [x] Módulo 06 — Inmuebles  ✅
-- [ ] Módulo 07 — Arrendamientos  🔍 (construido y verificado — en revisión, GATE 2)
+- [x] Módulo 07 — Arrendamientos  ✅
 - [ ] Módulo 08 — Pagos
 - [ ] Módulo 09 — Notificaciones
 - [ ] Módulo 10 — Auditoría
@@ -179,7 +179,7 @@
   texto libre; filtros estándar; inspecciones diferidas a M07; tipos sin precio (precio por inmueble).
 - **Pendiente / Siguiente:** upload de imágenes/facturas a MinIO + inspecciones (post-MVP/M07). → Módulo 07 (Arrendamientos, `ms-arrendamientos`).
 
-### Módulo 07 — Arrendamientos 🔍 (construido y verificado — GATE 2 pendiente)
+### Módulo 07 — Arrendamientos ✅ (cerrado, MR !9 → commit 6be354c, tag v0.07-modulo-arrendamientos)
 - **Qué:** ciclo del arriendo de inmuebles a mediano/largo plazo — crear (con cronograma de cuotas mensuales),
   cobro de cuotas, mora, cargos, contrato e inspecciones de entrada/salida. Paralelo inmobiliario de M05.
 - **Cómo:** `ms-arrendamientos` (8086, db_arrendamientos): entidades `Arrendamiento`/`ContratoArrendamiento`/
@@ -197,7 +197,7 @@
   (`infrastructure/smoke-arrendamientos.ps1`): crear (canon 800) → `arrendado` → 5 cuotas → pagar 1ª →
   cargo → contrato `ARR-00001` + dup 409 → inspección entrada → finalizar + inmueble `disponible`.
 - **Decisiones (GATE 1):** cobro de cuota en M07; mora *lazy* con ms-config; inspecciones incluidas.
-- **Pendiente / Siguiente:** ledger de pagos/recibos + mora programada (M08). Cierre tras GATE 2.
+- **Pendiente / Siguiente:** ledger de pagos/recibos + mora programada (M08). → Módulo 08 (Pagos, `ms-pagos`).
 
 ---
 

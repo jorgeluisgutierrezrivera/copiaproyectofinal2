@@ -2,9 +2,9 @@
 
 > Spec de desarrollo. **Aprobada en GATE 1 (2026-06-17):** cobro de cuota en M07 (marcar pagada), mora
 > *lazy* con ms-config, e inspecciones incluidas. El *ledger* de pagos/recibos queda para M08.
-> Construido y verificado; pendiente **GATE 2**.
-> Estado actual: 🔍 EN REVISIÓN (MR) · Backend: `ms-arrendamientos` (puerto 8086, BD `db_arrendamientos`) ·
-> Frontend: `features/arrendamientos`
+> Cerrada en **GATE 2** (2026-06-17).
+> Estado actual: ✅ CONCLUIDO (MR !9 → `main` commit `6be354c`, tag `v0.07-modulo-arrendamientos`) ·
+> Backend: `ms-arrendamientos` (puerto 8086, BD `db_arrendamientos`) · Frontend: `features/arrendamientos`
 >
 > Paralelo inmobiliario del Módulo 05 (Alquileres): orquesta el ciclo del arriendo de inmuebles con
 > **cuotas mensuales**, contratos e inspecciones, consumiendo `ms-inmuebles`, `ms-clientes`, `ms-auth`
