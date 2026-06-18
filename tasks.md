@@ -19,7 +19,7 @@
 - [x] Módulo 08 — Pagos  ✅
 - [x] Módulo 09 — Notificaciones  ✅
 - [x] Módulo 10 — Auditoría  ✅
-- [ ] Módulo 11 — Dashboard  🔍 (construido y verificado — en revisión, GATE 2)
+- [x] Módulo 11 — Dashboard  ✅
 
 ---
 
@@ -251,7 +251,7 @@
 - **Decisiones (GATE 1):** API-driven; gateo por roles; línea de tiempo incluida.
 - **Pendiente / Siguiente:** auto-auditoría por eventos/interceptor (post-MVP). → Módulo 11 (Dashboard, `ms-dashboard`).
 
-### Módulo 11 — Dashboard 🔍 (construido y verificado — GATE 2 pendiente)
+### Módulo 11 — Dashboard ✅ (cerrado, MR !13 → commit e31b6ad, tag v0.11-modulo-dashboard)
 - **Qué:** panel ejecutivo de KPIs que **agrega en vivo** los datos de todos los dominios (flota, inmuebles,
   alquileres, arrendamientos, clientes, pagos). Módulo final.
 - **Cómo:** `ms-dashboard` (8091, **sin BD**, stateless): 6 REST clients con token propagado leen

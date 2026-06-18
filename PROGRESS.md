@@ -1,7 +1,7 @@
 # PROGRESS — Estado del proyecto
 
-Última actualización: 2026-06-18 · Módulo activo: 11-dashboard
-Esperando: GATE 2: "CONCLUIDO" para mergear (MR en Draft) — último módulo
+Última actualización: 2026-06-18 · Módulo activo: — (12/12 módulos concluidos)
+Esperando: ajustes/observaciones post-cierre solicitados por el usuario
 
 ## Leyenda
 ⚪ Pendiente · 📝 Spec redacción · 🟠 Spec revisión (GATE 1) · 🟡 Iniciado ·
@@ -21,9 +21,10 @@ Esperando: GATE 2: "CONCLUIDO" para mergear (MR en Draft) — último módulo
 | 08 | pagos | ✅ | docs/modules/08-pagos.md | #9 | feat/modulo-08-pagos | !10 | v0.08-modulo-pagos | 11 back · 52 front · E2E 7/7 |
 | 09 | notificaciones | ✅ | docs/modules/09-notificaciones.md | #10 | feat/modulo-09-notificaciones | !11 | v0.09-modulo-notificaciones | 10 back · 58 front · E2E 7/7 |
 | 10 | auditoria | ✅ | docs/modules/10-auditoria.md | #11 | feat/modulo-10-auditoria | !12 | v0.10-modulo-auditoria | 10 back · 63 front · E2E 6/6 |
-| 11 | dashboard | 🔍 | docs/modules/11-dashboard.md | #12 | feat/modulo-11-dashboard | !13 | — | 4 back · 66 front · E2E 5/5 |
+| 11 | dashboard | ✅ | docs/modules/11-dashboard.md | #12 | feat/modulo-11-dashboard | !13 | v0.11-modulo-dashboard | 4 back · 66 front · E2E 5/5 |
 
 ## Bitácora (cronológico inverso)
+- 2026-06-18 — Módulo 11 → ✅ CONCLUIDO. MR !13 mergeado a `main` (commit `e31b6ad`), tag `v0.11-modulo-dashboard`, issue #12 cerrado. **🏁 12/12 MÓDULOS CONCLUIDOS — proyecto base completo.**
 - 2026-06-18 — Módulo 11 → 🔍 EN REVISIÓN. Backend 4/4, front 66/66, lint OK, **E2E 5/5** (resumen agregado coherente con datos reales). Stateless, cliente Keycloak vía API admin. MR !13 (Draft). **Esperando GATE 2 (último módulo).**
 - 2026-06-18 — Módulo 11 → 🟡 GATE 1 APROBADO. Stateless agregador, tarjetas KPI + barras CSS, nueva pestaña /dashboard.
 - 2026-06-18 — Módulo 11 → 🟠 SPEC EN REVISIÓN. Escrita `docs/modules/11-dashboard.md` (ms-dashboard, 8091; agregador stateless de KPIs vía REST, gateado por reportes:ver). Módulo final. **Esperando GATE 1.**

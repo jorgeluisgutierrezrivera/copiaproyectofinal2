@@ -1,9 +1,9 @@
 # Módulo 11 — Dashboard
 
 > Spec de desarrollo. **Aprobada en GATE 1 (2026-06-18):** agregador stateless (sin BD), tarjetas KPI +
-> barras CSS (sin librería de gráficos), y nueva pestaña `/dashboard`. Construido y verificado; pendiente **GATE 2**.
-> Estado actual: 🔍 EN REVISIÓN (MR) · Backend: `ms-dashboard` (puerto 8091, **sin BD propia**) ·
-> Frontend: `features/dashboard`
+> barras CSS (sin librería de gráficos), y nueva pestaña `/dashboard`. Cerrada en **GATE 2** (2026-06-18).
+> Estado actual: ✅ CONCLUIDO (MR !13 → `main` commit `e31b6ad`, tag `v0.11-modulo-dashboard`) ·
+> Backend: `ms-dashboard` (puerto 8091, **sin BD propia**) · Frontend: `features/dashboard`
 >
 > Módulo **final**: panel de indicadores que **agrega** datos de los demás microservicios (vehículos,
 > inmuebles, alquileres, arrendamientos, clientes, pagos) vía REST con token propagado. Es el único
