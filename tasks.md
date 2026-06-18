@@ -15,7 +15,7 @@
 - [x] Módulo 04 — Vehículos  ✅
 - [x] Módulo 05 — Alquileres  ✅
 - [x] Módulo 06 — Inmuebles  ✅
-- [ ] Módulo 07 — Arrendamientos  🟠 (spec en revisión — GATE 1)
+- [ ] Módulo 07 — Arrendamientos  🔍 (construido y verificado — en revisión, GATE 2)
 - [ ] Módulo 08 — Pagos
 - [ ] Módulo 09 — Notificaciones
 - [ ] Módulo 10 — Auditoría
@@ -178,6 +178,26 @@
 - **Decisiones (GATE 1):** mantenimientos incluidos (como M04, registrado_por vía ms-auth); características
   texto libre; filtros estándar; inspecciones diferidas a M07; tipos sin precio (precio por inmueble).
 - **Pendiente / Siguiente:** upload de imágenes/facturas a MinIO + inspecciones (post-MVP/M07). → Módulo 07 (Arrendamientos, `ms-arrendamientos`).
+
+### Módulo 07 — Arrendamientos 🔍 (construido y verificado — GATE 2 pendiente)
+- **Qué:** ciclo del arriendo de inmuebles a mediano/largo plazo — crear (con cronograma de cuotas mensuales),
+  cobro de cuotas, mora, cargos, contrato e inspecciones de entrada/salida. Paralelo inmobiliario de M05.
+- **Cómo:** `ms-arrendamientos` (8086, db_arrendamientos): entidades `Arrendamiento`/`ContratoArrendamiento`/
+  `CuotaArrendamiento`/`CargoAdicionalInmueble`/`InspeccionInmueble` + enums (VARCHAR); Flyway `V1` (5 tablas,
+  ck_fechas_i/ck_dia_cobro, índices); `ArrendamientoService`; `ArrendamientoResource` `/api/v1/arrendamientos`.
+  4 REST clients con token propagado (clientes/inmuebles/auth/config). Frontend `features/arrendamientos`:
+  lista (filtro estado) + `ArrendamientoForm` + `ArrendamientoDetalle` (cuotas con pagar, cargos, contrato,
+  inspecciones, finalizar/cancelar) + diálogos.
+- **Reglas:** cliente no lista negra + inmueble disponible (409); `fecha_fin > fecha_inicio`; snapshot de canon
+  desde ms-inmuebles; generación de cuotas mensuales; cobro de cuota (no re-pago, 409); mora *lazy* con config
+  (tasa/gracia); contrato `<prefijo_contrato_i>-<secuencial>` (único, 409); transiciones de estado validadas.
+- **Impacto en esquema/contrato:** crea 5 tablas en `db_arrendamientos`. Consume `PATCH /inmuebles/{id}/estado`
+  (M06): crear→`arrendado`, finalizar/cancelar→`disponible`. Expone cobro de cuota (el ledger de pagos es M08).
+- **Verificado (2026-06-17):** **12/12 backend** + **46/46 front** + lint OK. **E2E 10/10**
+  (`infrastructure/smoke-arrendamientos.ps1`): crear (canon 800) → `arrendado` → 5 cuotas → pagar 1ª →
+  cargo → contrato `ARR-00001` + dup 409 → inspección entrada → finalizar + inmueble `disponible`.
+- **Decisiones (GATE 1):** cobro de cuota en M07; mora *lazy* con ms-config; inspecciones incluidas.
+- **Pendiente / Siguiente:** ledger de pagos/recibos + mora programada (M08). Cierre tras GATE 2.
 
 ---
 

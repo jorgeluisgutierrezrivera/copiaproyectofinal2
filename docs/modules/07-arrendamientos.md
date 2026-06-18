@@ -2,7 +2,8 @@
 
 > Spec de desarrollo. **Aprobada en GATE 1 (2026-06-17):** cobro de cuota en M07 (marcar pagada), mora
 > *lazy* con ms-config, e inspecciones incluidas. El *ledger* de pagos/recibos queda para M08.
-> Estado actual: 🟡 EN DESARROLLO · Backend: `ms-arrendamientos` (puerto 8086, BD `db_arrendamientos`) ·
+> Construido y verificado; pendiente **GATE 2**.
+> Estado actual: 🔍 EN REVISIÓN (MR) · Backend: `ms-arrendamientos` (puerto 8086, BD `db_arrendamientos`) ·
 > Frontend: `features/arrendamientos`
 >
 > Paralelo inmobiliario del Módulo 05 (Alquileres): orquesta el ciclo del arriendo de inmuebles con
@@ -151,21 +152,29 @@ registrar inspección de entrada → finalizar (inmueble vuelve a `disponible`);
 ## 9. Definition of Done del módulo
 
 ### Backend
-- [ ] Estructura `com.rental.arrendamientos`; entidades + enums (VARCHAR); Flyway `V1` (5 tablas, checks, índices).
-- [ ] Repositorios; `ArrendamientoService` (reglas §5, generación de cuotas, mora); 4 REST clients (token propagado).
-- [ ] `ArrendamientoResource` `/api/v1/arrendamientos...` con `@RolesAllowed`, OpenAPI, paginación + filtros.
-- [ ] DTOs validados + responses; `ArrendamientoMapper`; errores + `PageResponse`.
-- [ ] `application.properties` (8086, `db_arrendamientos`, OIDC, 4 REST clients), `Dockerfile`, compose + Traefik.
-- [ ] `mvn test` verde; levanta en Docker (perfil prod).
+- [x] Estructura `com.rental.arrendamientos`; entidades + enums (VARCHAR); Flyway `V1` (5 tablas, checks, índices).
+- [x] Repositorios; `ArrendamientoService` (reglas §5, generación de cuotas, mora); 4 REST clients (token propagado).
+- [x] `ArrendamientoResource` `/api/v1/arrendamientos...` con `@RolesAllowed`, OpenAPI, paginación + filtros.
+- [x] DTOs validados + responses; `ArrendamientoMapper`; errores + `PageResponse`.
+- [x] `application.properties` (8086, `db_arrendamientos`, OIDC, 4 REST clients), `Dockerfile`, compose + Traefik.
+- [x] `mvn test` verde (12/12); levanta en Docker (perfil prod, Flyway V1 OK).
 
 ### Frontend
-- [ ] `features/arrendamientos` (lista + alta + detalle con cuotas/cargos/contrato/inspecciones), rutas lazy + guard, enlace en shell.
-- [ ] `ArrendamientosService` + slice NgRx; permisos con `*appHasPermiso`.
-- [ ] `ng build` + `ng lint` limpios; tests vitest en verde.
+- [x] `features/arrendamientos` (lista + alta + detalle con cuotas/cargos/contrato/inspecciones), rutas lazy + guard, enlace en shell.
+- [x] `ArrendamientosService` + slice NgRx; permisos con `*appHasPermiso` (`arrend:*`).
+- [x] `ng build` + `ng lint` limpios; tests vitest en verde (46/46 suite completa).
 
 ### Integración
-- [ ] Smoke E2E (crear → cuotas → pagar → contrato → inspección → finalizar) con sincronización del inmueble.
-- [ ] Spec refleja lo construido; `tasks.md` (A+B), `PROGRESS.md`, issue #8 y `lessons.md` actualizados.
+- [x] Smoke E2E (crear → cuotas → pagar → contrato → inspección → finalizar) con sincronización del inmueble.
+- [x] Spec refleja lo construido; `tasks.md` (A+B), `PROGRESS.md`, issue #8 y `lessons.md` actualizados.
+
+### Verificación (2026-06-17)
+- **Backend** `ms-arrendamientos`: `mvn test` → **12/12** (crear+cuotas, lista negra/no disponible 409, 403/401,
+  pagar cuota + duplicado 409, mora con config mock, cargos, contrato `ARR-` + duplicado, inspección, finalizar).
+- **Frontend**: `ng lint` limpio · vitest **46/46** (incl. servicio 5 + lista 2 del módulo).
+- **E2E** `infrastructure/smoke-arrendamientos.ps1` (Traefik :80, token real): **10/10** — crear (canon snapshot),
+  inmueble→`arrendado`, 5 cuotas generadas, pagar 1ª cuota, cargo, contrato `ARR-00001` + duplicado 409,
+  inspección de entrada, finalizar→`finalizado` con inmueble de vuelta a `disponible`.
 
 ## 10. Decisiones y preguntas abiertas
 
