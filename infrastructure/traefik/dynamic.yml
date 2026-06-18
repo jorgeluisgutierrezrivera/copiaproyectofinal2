@@ -97,6 +97,13 @@ http:
       service: ms-notificaciones
       middlewares:
         - cors-frontend
+    ms-auditoria:
+      rule: "PathPrefix(`/api/v1/auditoria`)"
+      entryPoints:
+        - web
+      service: ms-auditoria
+      middlewares:
+        - cors-frontend
 
   services:
     ms-config:
@@ -135,3 +142,7 @@ http:
       loadBalancer:
         servers:
           - url: "http://ms-notificaciones:8088"
+    ms-auditoria:
+      loadBalancer:
+        servers:
+          - url: "http://ms-auditoria:8089"

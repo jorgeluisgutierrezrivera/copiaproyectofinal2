@@ -18,7 +18,7 @@
 - [x] Módulo 07 — Arrendamientos  ✅
 - [x] Módulo 08 — Pagos  ✅
 - [x] Módulo 09 — Notificaciones  ✅
-- [ ] Módulo 10 — Auditoría  🟠 (spec en revisión — GATE 1)
+- [ ] Módulo 10 — Auditoría  🔍 (construido y verificado — en revisión, GATE 2)
 - [ ] Módulo 11 — Dashboard
 
 ---
@@ -234,6 +234,22 @@
   (`infrastructure/smoke-notificaciones.ps1`): registrar → enviar → reenviar 409 → recordatorios (3) → listar.
 - **Decisiones (GATE 1):** API síncrona con envío simulado; recordatorios incluidos; gateo por roles.
 - **Pendiente / Siguiente:** proveedor real (SMTP/Twilio) + consumo de eventos RabbitMQ (post-MVP). → Módulo 10 (Auditoría, `ms-auditoria`).
+
+### Módulo 10 — Auditoría 🔍 (construido y verificado — GATE 2 pendiente)
+- **Qué:** bitácora central e inmutable (quién/qué/cuándo/sobre qué registro) con `datos_ant`/`datos_nuevo`
+  en JSONB; consultas con filtros y línea de tiempo por registro.
+- **Cómo:** `ms-auditoria` (8089, db_audit): entidad `Auditoria` con `@JdbcTypeCode(SqlTypes.JSON)` sobre
+  `Map`; Flyway `V1` (1 tabla, índices); `AuditoriaService`; `AuditoriaResource` `/api/v1/auditoria`. REST
+  client `ms-auth` (actor). Frontend `features/auditoria`: lista con filtros + detalle con diff (solo lectura).
+  Gateo por **rol**.
+- **Reglas:** alta + lectura (inmutable por contrato); registrar setea actor vía ms-auth; filtros por
+  tabla/usuario/acción/registro/rango de fechas; línea de tiempo `/registro/{tabla}/{id}`.
+- **Impacto en esquema/contrato:** crea `auditoria` en `db_audit` (`ip_address` VARCHAR en vez de INET).
+  **Infra:** cliente Keycloak creado vía API admin; gateo por roles (sin permiso `auditoria` en el seed).
+- **Verificado (2026-06-18):** **10/10 backend** + **63/63 front** + lint OK. **E2E 6/6**
+  (`infrastructure/smoke-auditoria.ps1`): registrar x2 (JSONB) → listar filtro → línea de tiempo (2) → detalle diff.
+- **Decisiones (GATE 1):** API-driven; gateo por roles; línea de tiempo incluida.
+- **Pendiente / Siguiente:** auto-auditoría por eventos/interceptor (post-MVP). → Módulo 11 (Dashboard).
 
 ---
 
