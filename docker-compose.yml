@@ -396,6 +396,40 @@ services:
       - rental-net
     # Enrutamiento /api/v1/pagos en infrastructure/traefik/dynamic.yml -> http://ms-pagos:8087.
 
+  # ── Microservicio: Notificaciones (Módulo 09) ────────────────
+  ms-notificaciones:
+    build: ./backend/ms-notificaciones
+    container_name: rental-ms-notificaciones
+    restart: unless-stopped
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: db_notif
+      DB_USER: postgres
+      DB_PASSWORD: 1234
+      KEYCLOAK_URL: http://keycloak:8080
+      KEYCLOAK_REALM: alquileres
+      KEYCLOAK_CLIENT_ID: ms-notificaciones
+      KEYCLOAK_CLIENT_SECRET: secret
+      MS_CLIENTES_URL: http://ms-clientes:8082
+      MS_ARRENDAMIENTOS_URL: http://ms-arrendamientos:8086
+      MS_CONFIG_URL: http://ms-config:8090
+      CORS_ORIGINS: http://localhost:4200
+    depends_on:
+      postgres:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+      ms-clientes:
+        condition: service_started
+      ms-arrendamientos:
+        condition: service_started
+      ms-config:
+        condition: service_started
+    networks:
+      - rental-net
+    # Enrutamiento /api/v1/notificaciones en infrastructure/traefik/dynamic.yml -> http://ms-notificaciones:8088.
+
 volumes:
   pg_data:
   rmq_data:

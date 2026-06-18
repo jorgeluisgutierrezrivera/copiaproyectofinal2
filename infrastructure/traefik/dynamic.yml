@@ -90,6 +90,13 @@ http:
       service: ms-pagos
       middlewares:
         - cors-frontend
+    ms-notificaciones:
+      rule: "PathPrefix(`/api/v1/notificaciones`)"
+      entryPoints:
+        - web
+      service: ms-notificaciones
+      middlewares:
+        - cors-frontend
 
   services:
     ms-config:
@@ -124,3 +131,7 @@ http:
       loadBalancer:
         servers:
           - url: "http://ms-pagos:8087"
+    ms-notificaciones:
+      loadBalancer:
+        servers:
+          - url: "http://ms-notificaciones:8088"
