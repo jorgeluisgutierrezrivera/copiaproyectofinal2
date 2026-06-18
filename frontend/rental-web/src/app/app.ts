@@ -28,6 +28,9 @@ export class App {
   protected readonly usuario = this.store.selectSignal(authFeature.selectUsuario);
   protected readonly esAdmin =
     this.keycloak.hasRole('admin') || this.keycloak.hasRole('super_admin');
+  protected readonly puedeNotif = ['admin', 'super_admin', 'supervisor', 'agente_cobranzas'].some((r) =>
+    this.keycloak.hasRole(r),
+  );
 
   protected readonly displayName = computed(() => {
     const u = this.usuario();

@@ -1,0 +1,33 @@
+<div class="page">
+  <a mat-button routerLink="/notificaciones"><mat-icon>arrow_back</mat-icon> Volver</a>
+
+  @if (notif(); as n) {
+    <mat-card class="bloque">
+      <mat-card-header>
+        <mat-card-title>{{ n.asunto || 'Notificación' }} · {{ n.estado }}</mat-card-title>
+        <mat-card-subtitle>{{ n.canal }} · intentos: {{ n.intentos }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p>{{ n.mensaje }}</p>
+        @if (n.enviadoAt) {
+          <p><strong>Enviado:</strong> {{ n.enviadoAt }}</p>
+        }
+        @if (n.errorDetalle) {
+          <p><strong>Error:</strong> {{ n.errorDetalle }}</p>
+        }
+      </mat-card-content>
+      <mat-card-actions>
+        @if (puedeGestionar() && !esEnviado()) {
+          <button mat-flat-button color="primary" (click)="enviar()">
+            <mat-icon>send</mat-icon> Enviar
+          </button>
+          <button mat-stroked-button (click)="reintentar()">
+            <mat-icon>refresh</mat-icon> Reintentar
+          </button>
+        }
+      </mat-card-actions>
+    </mat-card>
+  } @else {
+    <p class="vacio">Cargando…</p>
+  }
+</div>

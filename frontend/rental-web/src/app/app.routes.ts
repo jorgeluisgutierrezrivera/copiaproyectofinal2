@@ -52,6 +52,12 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadChildren: () => import('./features/pagos/pagos.routes').then((m) => m.PAGOS_ROUTES),
   },
+  {
+    path: 'notificaciones',
+    canActivate: [authGuard, rolGuard('admin', 'super_admin', 'supervisor', 'agente_cobranzas')],
+    loadChildren: () =>
+      import('./features/notificaciones/notificaciones.routes').then((m) => m.NOTIFICACIONES_ROUTES),
+  },
   // Los demás features de negocio (clientes, vehiculos, ...) se añaden con lazy loading
   // a medida que cada módulo entra.
   { path: '**', redirectTo: 'inicio' },
