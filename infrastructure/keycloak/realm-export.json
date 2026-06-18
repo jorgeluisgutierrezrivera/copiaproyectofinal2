@@ -127,6 +127,17 @@
       "fullScopeAllowed": true
     },
     {
+      "clientId": "ms-auditoria",
+      "enabled": true,
+      "publicClient": false,
+      "protocol": "openid-connect",
+      "secret": "secret",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "fullScopeAllowed": true
+    },
+    {
       "clientId": "ms-config",
       "enabled": true,
       "publicClient": false,
