@@ -83,6 +83,13 @@ http:
       service: ms-arrendamientos
       middlewares:
         - cors-frontend
+    ms-pagos:
+      rule: "PathPrefix(`/api/v1/pagos`)"
+      entryPoints:
+        - web
+      service: ms-pagos
+      middlewares:
+        - cors-frontend
 
   services:
     ms-config:
@@ -113,3 +120,7 @@ http:
       loadBalancer:
         servers:
           - url: "http://ms-arrendamientos:8086"
+    ms-pagos:
+      loadBalancer:
+        servers:
+          - url: "http://ms-pagos:8087"

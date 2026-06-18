@@ -1,0 +1,73 @@
+<div class="page">
+  <div class="header">
+    <h1>Pagos</h1>
+    <button mat-flat-button color="primary" *appHasPermiso="'pagos:crear'" (click)="nuevo()">
+      <mat-icon>add</mat-icon> Registrar
+    </button>
+  </div>
+
+  <div class="filtros">
+    <mat-form-field appearance="outline">
+      <mat-label>Estado</mat-label>
+      <mat-select [(ngModel)]="estado" (selectionChange)="buscar()">
+        <mat-option value="">Todos</mat-option>
+        <mat-option value="procesado">Procesado</mat-option>
+        <mat-option value="reembolsado">Reembolsado</mat-option>
+        <mat-option value="pendiente">Pendiente</mat-option>
+        <mat-option value="fallido">Fallido</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Origen</mat-label>
+      <mat-select [(ngModel)]="tipoOrigen" (selectionChange)="buscar()">
+        <mat-option value="">Todos</mat-option>
+        <mat-option value="alquiler_vehiculo">Alquiler vehículo</mat-option>
+        <mat-option value="arrendamiento_inmueble">Arrendamiento inmueble</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  @if (loading()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+
+  <table mat-table [dataSource]="items()" class="mat-elevation-z1 tabla">
+    <ng-container matColumnDef="cliente">
+      <th mat-header-cell *matHeaderCellDef>Cliente</th>
+      <td mat-cell *matCellDef="let p">{{ nombreCliente(p.clienteId) }}</td>
+    </ng-container>
+    <ng-container matColumnDef="origen">
+      <th mat-header-cell *matHeaderCellDef>Origen</th>
+      <td mat-cell *matCellDef="let p">{{ p.tipoOrigen }}</td>
+    </ng-container>
+    <ng-container matColumnDef="tipo">
+      <th mat-header-cell *matHeaderCellDef>Tipo</th>
+      <td mat-cell *matCellDef="let p">{{ p.tipoPago }}</td>
+    </ng-container>
+    <ng-container matColumnDef="metodo">
+      <th mat-header-cell *matHeaderCellDef>Método</th>
+      <td mat-cell *matCellDef="let p">{{ p.metodoPago }}</td>
+    </ng-container>
+    <ng-container matColumnDef="monto">
+      <th mat-header-cell *matHeaderCellDef>Monto</th>
+      <td mat-cell *matCellDef="let p">{{ p.monto | number: '1.2-2' }}</td>
+    </ng-container>
+    <ng-container matColumnDef="estado">
+      <th mat-header-cell *matHeaderCellDef>Estado</th>
+      <td mat-cell *matCellDef="let p">{{ p.estado }}</td>
+    </ng-container>
+    <ng-container matColumnDef="acciones">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let p">
+        <a mat-icon-button [routerLink]="[p.id]" title="Ver detalle"><mat-icon>visibility</mat-icon></a>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+    <tr mat-row *matRowDef="let row; columns: columnas"></tr>
+  </table>
+
+  @if (!loading() && items().length === 0) {
+    <p class="vacio">No hay pagos.</p>
+  }
+</div>

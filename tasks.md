@@ -16,7 +16,7 @@
 - [x] Módulo 05 — Alquileres  ✅
 - [x] Módulo 06 — Inmuebles  ✅
 - [x] Módulo 07 — Arrendamientos  ✅
-- [ ] Módulo 08 — Pagos  🟠 (spec en revisión — GATE 1)
+- [ ] Módulo 08 — Pagos  🔍 (construido y verificado — en revisión, GATE 2)
 - [ ] Módulo 09 — Notificaciones
 - [ ] Módulo 10 — Auditoría
 - [ ] Módulo 11 — Dashboard
@@ -198,6 +198,24 @@
   cargo → contrato `ARR-00001` + dup 409 → inspección entrada → finalizar + inmueble `disponible`.
 - **Decisiones (GATE 1):** cobro de cuota en M07; mora *lazy* con ms-config; inspecciones incluidas.
 - **Pendiente / Siguiente:** ledger de pagos/recibos + mora programada (M08). → Módulo 08 (Pagos, `ms-pagos`).
+
+### Módulo 08 — Pagos 🔍 (construido y verificado — GATE 2 pendiente)
+- **Qué:** registro centralizado de pagos (anticipo/saldo/depósito/**cuota**/cargo_extra/devolución) con
+  método de pago, estado y **recibos** numerados; transversal a alquileres (M05) y arrendamientos (M07).
+- **Cómo:** `ms-pagos` (8087, db_pagos): entidades `Pago`/`Recibo` + enums (VARCHAR); Flyway `V1` (2 tablas,
+  ck_monto_positivo, índices); `PagoService`; `PagoResource` `/api/v1/pagos`. 4 REST clients con token
+  propagado (clientes/auth/config/arrendamientos). Frontend `features/pagos`: lista (filtros estado/origen) +
+  `PagoForm` + `PagoDetalle` (anular, emitir/ver recibo).
+- **Reglas:** cliente válido (404); monto > 0; pago nace `procesado` (caja); al registrar un pago `tipo_pago=cuota`
+  de arrendamiento marca la cuota pagada en M07 (*best-effort*); anular `procesado→reembolsado` (no si tiene
+  recibo); recibo `<prefijo_recibo>-<secuencial>` (único por pago, 409); recibo solo de pago procesado.
+- **Impacto en esquema/contrato:** crea `pagos`/`recibos` en `db_pagos`. Consume
+  `PATCH /arrendamientos/cuotas/{id}/pagar` (M07) — cierra el lazo del cobro de cuotas.
+- **Verificado (2026-06-17):** **11/11 backend** + **52/52 front** + lint OK. **E2E 7/7**
+  (`infrastructure/smoke-pagos.ps1`): pago de cuota (procesado) → cuota `pagada` en M07 → recibo `REC-00001`
+  + dup 409 → anular 2º pago (`reembolsado`) → listar.
+- **Decisiones (GATE 1):** marca cuota en M07 (best-effort); `procesado` inmediato; recibos incluidos.
+- **Pendiente / Siguiente:** PDF de recibo a MinIO + pasarela real (post-MVP). → Módulo 09 (Notificaciones).
 
 ---
 

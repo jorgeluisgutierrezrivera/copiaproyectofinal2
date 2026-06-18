@@ -1,0 +1,49 @@
+<div class="page">
+  <a mat-button routerLink="/pagos"><mat-icon>arrow_back</mat-icon> Volver</a>
+
+  @if (pago(); as p) {
+    <mat-card class="bloque">
+      <mat-card-header>
+        <mat-card-title>Pago · {{ p.estado }}</mat-card-title>
+        <mat-card-subtitle>{{ p.tipoOrigen }} · {{ p.tipoPago }} · {{ p.metodoPago }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p><strong>Monto:</strong> {{ p.monto | number: '1.2-2' }}</p>
+        <p><strong>Referencia:</strong> {{ p.referenciaId }}</p>
+        @if (p.referenciaExterna) {
+          <p><strong>Comprobante:</strong> {{ p.referenciaExterna }}</p>
+        }
+        @if (p.notas) {
+          <p><strong>Notas:</strong> {{ p.notas }}</p>
+        }
+        @if (p.pagadoAt) {
+          <p><strong>Pagado:</strong> {{ p.pagadoAt }}</p>
+        }
+      </mat-card-content>
+      <mat-card-actions>
+        @if (esProcesado() && !recibo()) {
+          <button mat-flat-button color="primary" *appHasPermiso="'pagos:crear'" (click)="emitirRecibo()">
+            <mat-icon>receipt_long</mat-icon> Emitir recibo
+          </button>
+          <button mat-stroked-button color="warn" *appHasPermiso="'pagos:anular'" (click)="anular()">
+            <mat-icon>cancel</mat-icon> Anular
+          </button>
+        }
+      </mat-card-actions>
+    </mat-card>
+
+    <mat-card class="bloque">
+      <mat-card-header><mat-card-title>Recibo</mat-card-title></mat-card-header>
+      <mat-card-content>
+        @if (recibo(); as r) {
+          <p><strong>Nº:</strong> {{ r.nroRecibo }}</p>
+          <p><strong>Emitido:</strong> {{ r.emitidoAt }}</p>
+        } @else {
+          <p class="vacio">Sin recibo emitido.</p>
+        }
+      </mat-card-content>
+    </mat-card>
+  } @else {
+    <p class="vacio">Cargando…</p>
+  }
+</div>
