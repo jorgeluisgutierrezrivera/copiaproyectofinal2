@@ -2,7 +2,8 @@
 
 > Spec de desarrollo. **Aprobada en GATE 1 (2026-06-17):** un pago de cuota marca la cuota pagada en M07
 > (*best-effort*), estado `procesado` inmediato (caja), y recibos numerados incluidos.
-> Estado actual: 🟡 EN DESARROLLO · Backend: `ms-pagos` (puerto 8087, BD `db_pagos`) ·
+> Construido y verificado; pendiente **GATE 2**.
+> Estado actual: 🔍 EN REVISIÓN (MR) · Backend: `ms-pagos` (puerto 8087, BD `db_pagos`) ·
 > Frontend: `features/pagos`
 >
 > Módulo de pagos **genérico y transversal** a ambos dominios: registra pagos y emite recibos para
@@ -125,21 +126,29 @@ verificado vía Traefik con token real.
 ## 9. Definition of Done del módulo
 
 ### Backend
-- [ ] Estructura `com.rental.pagos`; entidades + enums (VARCHAR); Flyway `V1` (2 tablas, índices, check monto).
-- [ ] Repositorios; `PagoService` (reglas §5, integración cuota); 4 REST clients (token propagado).
-- [ ] `PagoResource` `/api/v1/pagos...` con `@RolesAllowed`, OpenAPI, paginación + filtros.
-- [ ] DTOs validados + responses; `PagoMapper`; errores + `PageResponse`.
-- [ ] `application.properties` (8087, `db_pagos`, OIDC, 4 REST clients), `Dockerfile`, compose + Traefik.
-- [ ] `mvn test` verde; levanta en Docker (perfil prod).
+- [x] Estructura `com.rental.pagos`; entidades + enums (VARCHAR); Flyway `V1` (2 tablas, índices, check monto).
+- [x] Repositorios; `PagoService` (reglas §5, integración cuota); 4 REST clients (token propagado).
+- [x] `PagoResource` `/api/v1/pagos...` con `@RolesAllowed`, OpenAPI, paginación + filtros.
+- [x] DTOs validados + responses; `PagoMapper`; errores + `PageResponse`.
+- [x] `application.properties` (8087, `db_pagos`, OIDC, 4 REST clients), `Dockerfile`, compose + Traefik.
+- [x] `mvn test` verde (11/11); levanta en Docker (perfil prod, Flyway V1 OK).
 
 ### Frontend
-- [ ] `features/pagos` (lista + registrar + detalle con anular/recibo), rutas lazy + guard, enlace en shell.
-- [ ] `PagosService` + slice NgRx; permisos con `*appHasPermiso`.
-- [ ] `ng build` + `ng lint` limpios; tests vitest en verde.
+- [x] `features/pagos` (lista + registrar + detalle con anular/recibo), rutas lazy + guard, enlace en shell.
+- [x] `PagosService` + slice NgRx; permisos con `*appHasPermiso` (`pagos:*`).
+- [x] `ng build` + `ng lint` limpios; tests vitest en verde (52/52 suite completa).
 
 ### Integración
-- [ ] Smoke E2E (registrar pago de cuota → cuota pagada en M07 → recibo → anular) vía Traefik.
-- [ ] Spec refleja lo construido; `tasks.md` (A+B), `PROGRESS.md`, issue #9 y `lessons.md` actualizados.
+- [x] Smoke E2E (registrar pago de cuota → cuota pagada en M07 → recibo → anular) vía Traefik.
+- [x] Spec refleja lo construido; `tasks.md` (A+B), `PROGRESS.md`, issue #9 y `lessons.md` actualizados.
+
+### Verificación (2026-06-17)
+- **Backend** `ms-pagos`: `mvn test` → **11/11** (registrar 201/400/403/404/401, marca cuota en M07 verificada
+  con mock, listar, anular + duplicado 409, recibo `REC-` + duplicado, anular con recibo 409, recibo de no procesado 409).
+- **Frontend**: `ng lint` limpio · vitest **52/52** (incl. servicio 4 + lista 2 del módulo).
+- **E2E** `infrastructure/smoke-pagos.ps1` (Traefik :80, token real): **7/7** — registrar pago de cuota
+  (procesado) → **cuota marcada `pagada` en M07** → recibo `REC-00001` + duplicado 409 → anular 2º pago
+  (`reembolsado`) → listar pagos del cliente.
 
 ## 10. Decisiones y preguntas abiertas
 

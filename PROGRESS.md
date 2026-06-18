@@ -1,7 +1,7 @@
 # PROGRESS — Estado del proyecto
 
 Última actualización: 2026-06-17 · Módulo activo: 08-pagos
-Esperando: GATE 1: aprobación de spec (docs/modules/08-pagos.md)
+Esperando: GATE 2: "CONCLUIDO" para mergear (MR en Draft)
 
 ## Leyenda
 ⚪ Pendiente · 📝 Spec redacción · 🟠 Spec revisión (GATE 1) · 🟡 Iniciado ·
@@ -18,12 +18,14 @@ Esperando: GATE 1: aprobación de spec (docs/modules/08-pagos.md)
 | 05 | alquileres-v | ✅ | docs/modules/05-alquileres-v.md | #6 | feat/modulo-05-alquileres-v | !7 | v0.05-modulo-alquileres-v | 11 back · 33 front · E2E 9/9 |
 | 06 | inmuebles | ✅ | docs/modules/06-inmuebles.md | #7 | feat/modulo-06-inmuebles | !8 | v0.06-modulo-inmuebles | 12 back · 39 front · E2E 10/10 |
 | 07 | arrendamientos | ✅ | docs/modules/07-arrendamientos.md | #8 | feat/modulo-07-arrendamientos | !9 | v0.07-modulo-arrendamientos | 12 back · 46 front · E2E 10/10 |
-| 08 | pagos | 🟠 | docs/modules/08-pagos.md | #9 | — | — | — | — |
+| 08 | pagos | 🔍 | docs/modules/08-pagos.md | #9 | feat/modulo-08-pagos | !10 | — | 11 back · 52 front · E2E 7/7 |
 | 09 | notificaciones | ⚪ | docs/modules/09-notificaciones.md | #10 | — | — | — | — |
 | 10 | auditoria | ⚪ | docs/modules/10-auditoria.md | #11 | — | — | — | — |
 | 11 | dashboard | ⚪ | docs/modules/11-dashboard.md | #12 | — | — | — | — |
 
 ## Bitácora (cronológico inverso)
+- 2026-06-17 — Módulo 08 → 🔍 EN REVISIÓN. Backend 11/11, front 52/52, lint OK, **E2E 7/7** (pago de cuota → cuota pagada en M07, recibo REC-00001 + 409, anular). MR !10 (Draft). **Esperando GATE 2.**
+- 2026-06-17 — Módulo 08 → 🟡 GATE 1 APROBADO. Marca cuota en M07 (best-effort), procesado inmediato, recibos incluidos.
 - 2026-06-17 — Módulo 08 → 🟠 SPEC EN REVISIÓN. Escrita `docs/modules/08-pagos.md` (ms-pagos, 8087; pagos genéricos + recibos, transversal a alquileres/arrendamientos; marca cuota pagada en M07). **Esperando GATE 1.**
 - 2026-06-17 — Módulo 07 → ✅ CONCLUIDO. MR !9 mergeado a `main` (commit `6be354c`), tag `v0.07-modulo-arrendamientos`, issue #8 cerrado. Siguiente: Módulo 08 (Pagos).
 - 2026-06-17 — Módulo 07 → 🔍 EN REVISIÓN. Backend 12/12, front 46/46, lint OK, **E2E 10/10** (crear→cuotas→pagar→cargo→contrato ARR-00001 + 409→inspección→finalizar con sync del inmueble). MR !9 (Draft). **Esperando GATE 2.**
