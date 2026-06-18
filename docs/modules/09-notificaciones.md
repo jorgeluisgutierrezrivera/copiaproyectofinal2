@@ -1,7 +1,8 @@
 # Módulo 09 — Notificaciones
 
-> Spec de desarrollo. Se aprueba en **GATE 1** antes de codear.
-> Estado actual: 🟠 SPEC EN REVISIÓN · Backend: `ms-notificaciones` (puerto 8088, BD `db_notif`) ·
+> Spec de desarrollo. **Aprobada en GATE 1 (2026-06-18):** API síncrona con envío simulado, recordatorios
+> de cuotas (consulta a M07) incluidos, y gateo por roles (sin permiso nuevo).
+> Estado actual: 🟡 EN DESARROLLO · Backend: `ms-notificaciones` (puerto 8088, BD `db_notif`) ·
 > Frontend: `features/notificaciones`
 >
 > Registro y "envío" de avisos a clientes (email/SMS/in-app/WhatsApp) — p. ej. vencimiento de cuota o
@@ -144,10 +145,9 @@ M09 los consumirá y generará notificaciones automáticamente — post-MVP.
   en caliente (script en `infrastructure/`), y se añadirá también al `realm-export.json` para futuros arranques.
 - **Envío simulado** (sin proveedor real); enums VARCHAR; REST clients con token propagado.
 
-**Preguntas abiertas (para GATE 1):**
-- **A)** **Transporte:** ¿**API síncrona con envío simulado** (registrar/enviar/reintentar); **o** integrar
-  **RabbitMQ** ahora (requeriría que otros módulos publiquen eventos, que hoy no lo hacen)?
-- **B)** **Recordatorios de cuotas:** ¿incluir el endpoint que consulta `ms-arrendamientos` y genera avisos
-  (añade REST client a arrendamientos); **o** dejar M09 solo para notificaciones que le envían?
-- **C)** **Autorización:** ¿gatear **por roles** (sin permiso nuevo; MVP simple); **o** añadir un permiso
-  `notificaciones:*` a `ms-auth` (migración V2 + re-asignar a roles) para gatear con `*appHasPermiso`?
+**Decisiones resueltas en GATE 1 (2026-06-18):**
+1. ✅ **API síncrona con envío simulado** (registrar/enviar/reintentar); RabbitMQ post-MVP.
+2. ✅ **Recordatorios de cuotas incluidos** (consulta `ms-arrendamientos` y genera un aviso por cuota pendiente/en mora).
+3. ✅ **Gateo por roles** (sin permiso nuevo): `@RolesAllowed` + `rolGuard`; el frontend gatea por rol.
+
+**Preguntas abiertas pendientes:** ninguna.
