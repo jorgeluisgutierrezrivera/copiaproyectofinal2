@@ -1,7 +1,9 @@
 # Módulo 09 — Notificaciones
 
-> Spec de desarrollo. Se aprueba en **GATE 1** antes de codear.
-> Estado actual: 🟠 SPEC EN REVISIÓN · Backend: `ms-notificaciones` (puerto 8088, BD `db_notif`) ·
+> Spec de desarrollo. **Aprobada en GATE 1 (2026-06-18):** API síncrona con envío simulado, recordatorios
+> de cuotas (consulta a M07) incluidos, y gateo por roles (sin permiso nuevo).
+> Construido y verificado; pendiente **GATE 2**.
+> Estado actual: 🔍 EN REVISIÓN (MR) · Backend: `ms-notificaciones` (puerto 8088, BD `db_notif`) ·
 > Frontend: `features/notificaciones`
 >
 > Registro y "envío" de avisos a clientes (email/SMS/in-app/WhatsApp) — p. ej. vencimiento de cuota o
@@ -120,21 +122,31 @@ M09 los consumirá y generará notificaciones automáticamente — post-MVP.
 ## 9. Definition of Done del módulo
 
 ### Backend
-- [ ] Estructura `com.rental.notificaciones`; entidad + enums (VARCHAR); Flyway `V1` (1 tabla, índices).
-- [ ] Repositorio; `NotificacionService` (reglas §5, envío simulado, recordatorios); 3 REST clients.
-- [ ] `NotificacionResource` `/api/v1/notificaciones...` con `@RolesAllowed`, OpenAPI, paginación + filtros.
-- [ ] DTOs validados + responses; `NotificacionMapper`; errores + `PageResponse`.
-- [ ] `application.properties` (8088, `db_notif`, OIDC, 3 REST clients), `Dockerfile`, compose + Traefik.
-- [ ] Cliente Keycloak `ms-notificaciones` creado vía API admin; `mvn test` verde; levanta en Docker.
+- [x] Estructura `com.rental.notificaciones`; entidad + enums (VARCHAR); Flyway `V1` (1 tabla, índices).
+- [x] Repositorio; `NotificacionService` (reglas §5, envío simulado, recordatorios); 3 REST clients.
+- [x] `NotificacionResource` `/api/v1/notificaciones...` con `@RolesAllowed`, OpenAPI, paginación + filtros.
+- [x] DTOs validados + responses; `NotificacionMapper`; errores + `PageResponse`.
+- [x] `application.properties` (8088, `db_notif`, OIDC, 3 REST clients), `Dockerfile`, compose + Traefik.
+- [x] Cliente Keycloak `ms-notificaciones` creado vía API admin; `mvn test` verde (10/10); levanta en Docker.
 
 ### Frontend
-- [ ] `features/notificaciones` (lista + registrar + detalle con enviar/reintentar), rutas lazy + rolGuard, enlace en shell.
-- [ ] `NotificacionesService` + slice NgRx; gateo por rol.
-- [ ] `ng build` + `ng lint` limpios; tests vitest en verde.
+- [x] `features/notificaciones` (lista + registrar + detalle con enviar/reintentar), rutas lazy + rolGuard, enlace en shell.
+- [x] `NotificacionesService` + slice NgRx; gateo por rol.
+- [x] `ng build` + `ng lint` limpios; tests vitest en verde (58/58 suite completa).
 
 ### Integración
-- [ ] Smoke E2E (registrar → enviar → recordatorios de cuotas) vía Traefik.
-- [ ] Spec refleja lo construido; `tasks.md` (A+B), `PROGRESS.md`, issue #10 y `lessons.md` actualizados.
+- [x] Smoke E2E (registrar → enviar → recordatorios de cuotas) vía Traefik.
+- [x] Spec refleja lo construido; `tasks.md` (A+B), `PROGRESS.md`, issue #10 y `lessons.md` actualizados.
+
+### Verificación (2026-06-18)
+- **Backend** `ms-notificaciones`: `mvn test` → **10/10** (registrar 201/400/403/404/401, enviar + reenviar 409,
+  reintentar, listar por rol/estado, recordatorios genera 1 aviso por cuota pendiente/en mora).
+- **Frontend**: `ng lint` limpio · vitest **58/58** (incl. servicio 4 + lista 2 del módulo).
+- **E2E** `infrastructure/smoke-notificaciones.ps1` (Traefik :80, token real): **7/7** — registrar (pendiente)
+  → enviar (`enviado`, intentos 1) → reenviar 409 → **recordatorios de cuotas** (3 avisos de un arrendamiento)
+  → listar.
+- **Infra:** cliente Keycloak `ms-notificaciones` creado vía API admin (`create-keycloak-client.ps1`) por no
+  estar en el realm importado; añadido también a `realm-export.json`.
 
 ## 10. Decisiones y preguntas abiertas
 
@@ -144,10 +156,9 @@ M09 los consumirá y generará notificaciones automáticamente — post-MVP.
   en caliente (script en `infrastructure/`), y se añadirá también al `realm-export.json` para futuros arranques.
 - **Envío simulado** (sin proveedor real); enums VARCHAR; REST clients con token propagado.
 
-**Preguntas abiertas (para GATE 1):**
-- **A)** **Transporte:** ¿**API síncrona con envío simulado** (registrar/enviar/reintentar); **o** integrar
-  **RabbitMQ** ahora (requeriría que otros módulos publiquen eventos, que hoy no lo hacen)?
-- **B)** **Recordatorios de cuotas:** ¿incluir el endpoint que consulta `ms-arrendamientos` y genera avisos
-  (añade REST client a arrendamientos); **o** dejar M09 solo para notificaciones que le envían?
-- **C)** **Autorización:** ¿gatear **por roles** (sin permiso nuevo; MVP simple); **o** añadir un permiso
-  `notificaciones:*` a `ms-auth` (migración V2 + re-asignar a roles) para gatear con `*appHasPermiso`?
+**Decisiones resueltas en GATE 1 (2026-06-18):**
+1. ✅ **API síncrona con envío simulado** (registrar/enviar/reintentar); RabbitMQ post-MVP.
+2. ✅ **Recordatorios de cuotas incluidos** (consulta `ms-arrendamientos` y genera un aviso por cuota pendiente/en mora).
+3. ✅ **Gateo por roles** (sin permiso nuevo): `@RolesAllowed` + `rolGuard`; el frontend gatea por rol.
+
+**Preguntas abiertas pendientes:** ninguna.

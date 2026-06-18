@@ -47,6 +47,17 @@
   dinero con escala fija (2) en la capa de respuesta; en tests numéricos usar comparación por valor
   (`comparesEqualTo`), nunca matchers sensibles a la representación (`is(250.0f)`).
 
+- 2026-06-18 (Mód. 09 / auth) — El `realm-export.json` solo trae clientes Keycloak hasta M08
+  (`ms-pagos`); los microservicios nuevos (M09+) no tienen cliente, y `--import-realm` solo corre en el
+  **primer** arranque (re-importar exige `down -v`, que borra TODOS los datos). Causa raíz: el realm es un
+  artefacto de import único, no se re-sincroniza con el JSON. Solución: crear el cliente confidential de
+  servicio en caliente con la **API admin** de Keycloak (token de `admin-cli` en el realm master → `POST
+  /admin/realms/alquileres/clients`), idempotente, y además añadirlo al `realm-export.json` para arranques
+  futuros (`infrastructure/create-keycloak-client.ps1`). Regla: para añadir clientes/roles a un realm ya
+  importado, usar la API admin (no re-importar); mantener el `realm-export.json` en paralelo para entornos
+  nuevos. Nota: un servicio OIDC `application-type=service` valida JWT por JWKS y arranca aunque su client
+  no exista, pero crearlo evita sorpresas con introspección/audiencia y mantiene el patrón.
+
 - 2026-06-17 (Mód. 05 / API) — Un `POST` sin cuerpo (`/contrato`) devolvía `415 Unsupported Media Type`
   cuando el cliente no enviaba `Content-Type`. Causa raíz: el `@Consumes(APPLICATION_JSON)` a nivel de
   clase aplica también a los métodos sin entidad; RESTEasy Reactive exige entonces ese content-type aun
