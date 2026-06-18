@@ -2,9 +2,9 @@
 
 > Spec de desarrollo. **Aprobada en GATE 1 (2026-06-18):** API síncrona con envío simulado, recordatorios
 > de cuotas (consulta a M07) incluidos, y gateo por roles (sin permiso nuevo).
-> Construido y verificado; pendiente **GATE 2**.
-> Estado actual: 🔍 EN REVISIÓN (MR) · Backend: `ms-notificaciones` (puerto 8088, BD `db_notif`) ·
-> Frontend: `features/notificaciones`
+> Cerrada en **GATE 2** (2026-06-18).
+> Estado actual: ✅ CONCLUIDO (MR !11 → `main` commit `be44490`, tag `v0.09-modulo-notificaciones`) ·
+> Backend: `ms-notificaciones` (puerto 8088, BD `db_notif`) · Frontend: `features/notificaciones`
 >
 > Registro y "envío" de avisos a clientes (email/SMS/in-app/WhatsApp) — p. ej. vencimiento de cuota o
 > pago registrado. Reutiliza el patrón de los módulos previos (REST clients con token propagado, enums

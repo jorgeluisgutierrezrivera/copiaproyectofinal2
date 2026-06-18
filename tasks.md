@@ -17,7 +17,7 @@
 - [x] Módulo 06 — Inmuebles  ✅
 - [x] Módulo 07 — Arrendamientos  ✅
 - [x] Módulo 08 — Pagos  ✅
-- [ ] Módulo 09 — Notificaciones  🔍 (construido y verificado — en revisión, GATE 2)
+- [x] Módulo 09 — Notificaciones  ✅
 - [ ] Módulo 10 — Auditoría
 - [ ] Módulo 11 — Dashboard
 
@@ -217,7 +217,7 @@
 - **Decisiones (GATE 1):** marca cuota en M07 (best-effort); `procesado` inmediato; recibos incluidos.
 - **Pendiente / Siguiente:** PDF de recibo a MinIO + pasarela real (post-MVP). → Módulo 09 (Notificaciones, `ms-notificaciones`).
 
-### Módulo 09 — Notificaciones 🔍 (construido y verificado — GATE 2 pendiente)
+### Módulo 09 — Notificaciones ✅ (cerrado, MR !11 → commit be44490, tag v0.09-modulo-notificaciones)
 - **Qué:** registro y "envío" (simulado) de avisos a clientes (email/SMS/in-app/WhatsApp) con control de
   estado e intentos; incluye generador de recordatorios de cuotas.
 - **Cómo:** `ms-notificaciones` (8088, db_notif): entidad `Notificacion` + enums (VARCHAR); Flyway `V1`
@@ -233,7 +233,7 @@
 - **Verificado (2026-06-18):** **10/10 backend** + **58/58 front** + lint OK. **E2E 7/7**
   (`infrastructure/smoke-notificaciones.ps1`): registrar → enviar → reenviar 409 → recordatorios (3) → listar.
 - **Decisiones (GATE 1):** API síncrona con envío simulado; recordatorios incluidos; gateo por roles.
-- **Pendiente / Siguiente:** proveedor real (SMTP/Twilio) + consumo de eventos RabbitMQ (post-MVP). → Módulo 10 (Auditoría).
+- **Pendiente / Siguiente:** proveedor real (SMTP/Twilio) + consumo de eventos RabbitMQ (post-MVP). → Módulo 10 (Auditoría, `ms-auditoria`).
 
 ---
 
