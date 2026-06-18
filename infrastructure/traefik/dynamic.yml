@@ -104,6 +104,13 @@ http:
       service: ms-auditoria
       middlewares:
         - cors-frontend
+    ms-dashboard:
+      rule: "PathPrefix(`/api/v1/dashboard`)"
+      entryPoints:
+        - web
+      service: ms-dashboard
+      middlewares:
+        - cors-frontend
 
   services:
     ms-config:
@@ -146,3 +153,7 @@ http:
       loadBalancer:
         servers:
           - url: "http://ms-auditoria:8089"
+    ms-dashboard:
+      loadBalancer:
+        servers:
+          - url: "http://ms-dashboard:8091"
