@@ -1,7 +1,8 @@
 # Módulo 08 — Pagos
 
-> Spec de desarrollo. Se aprueba en **GATE 1** antes de codear.
-> Estado actual: 🟠 SPEC EN REVISIÓN · Backend: `ms-pagos` (puerto 8087, BD `db_pagos`) ·
+> Spec de desarrollo. **Aprobada en GATE 1 (2026-06-17):** un pago de cuota marca la cuota pagada en M07
+> (*best-effort*), estado `procesado` inmediato (caja), y recibos numerados incluidos.
+> Estado actual: 🟡 EN DESARROLLO · Backend: `ms-pagos` (puerto 8087, BD `db_pagos`) ·
 > Frontend: `features/pagos`
 >
 > Módulo de pagos **genérico y transversal** a ambos dominios: registra pagos y emite recibos para
@@ -147,9 +148,11 @@ verificado vía Traefik con token real.
 - **Recibos** con prefijo `prefijo_recibo` de ms-config; PDF post-MVP.
 - **REST clients con token propagado** (patrón M05/M07); enums VARCHAR.
 
-**Preguntas abiertas (para GATE 1):**
-- **A)** **Integración con cuotas:** ¿al registrar un pago `tipo_pago=cuota` de arrendamiento, marcar la cuota
-  como pagada en `ms-arrendamientos` (*best-effort*); **o** dejar el pago solo como registro contable sin tocar M07?
-- **B)** **Estado al registrar:** ¿`procesado` inmediato (caja, con anulación → `reembolsado`); **o** flujo
-  `pendiente` → confirmar → `procesado`?
-- **C)** **Recibos:** ¿incluir emisión de recibo numerado ahora (`REC-#####`), **o** diferirla a post-MVP?
+**Decisiones resueltas en GATE 1 (2026-06-17):**
+1. ✅ **Integración con cuotas:** al registrar un pago `tipo_pago=cuota` de `arrendamiento_inmueble`, se marca
+   la cuota (`referencia_id`) pagada en `ms-arrendamientos` (*best-effort*: si ya estaba pagada o falla, el
+   pago se registra igual y se loguea).
+2. ✅ **Estado `procesado` inmediato** al registrar (caja), `pagado_at = ahora`; anular → `reembolsado`.
+3. ✅ **Recibos numerados** (`REC-#####`, prefijo de ms-config) incluidos; PDF a MinIO post-MVP.
+
+**Preguntas abiertas pendientes:** ninguna.
