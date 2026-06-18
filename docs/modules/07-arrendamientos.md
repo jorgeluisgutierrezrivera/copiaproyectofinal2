@@ -1,7 +1,8 @@
 # Módulo 07 — Arrendamientos
 
-> Spec de desarrollo. Se aprueba en **GATE 1** antes de codear.
-> Estado actual: 🟠 SPEC EN REVISIÓN · Backend: `ms-arrendamientos` (puerto 8086, BD `db_arrendamientos`) ·
+> Spec de desarrollo. **Aprobada en GATE 1 (2026-06-17):** cobro de cuota en M07 (marcar pagada), mora
+> *lazy* con ms-config, e inspecciones incluidas. El *ledger* de pagos/recibos queda para M08.
+> Estado actual: 🟡 EN DESARROLLO · Backend: `ms-arrendamientos` (puerto 8086, BD `db_arrendamientos`) ·
 > Frontend: `features/arrendamientos`
 >
 > Paralelo inmobiliario del Módulo 05 (Alquileres): orquesta el ciclo del arriendo de inmuebles con
@@ -174,9 +175,11 @@ registrar inspección de entrada → finalizar (inmueble vuelve a `disponible`);
 - **Contratos** con prefijo `prefijo_contrato_i` de ms-config; PDF post-MVP.
 - **REST clients con token propagado** (patrón M05); enums VARCHAR; `fotos_url` de inspección simplificado a texto.
 
-**Preguntas abiertas (para GATE 1):**
-- **A)** **Cobro de cuotas:** ¿incluir `PATCH /cuotas/{id}/pagar` en M07 ahora (marca la cuota pagada), dejando
-  el *ledger* de pagos y recibos para M08; **o** que TODO el pago (incl. estado de cuota) lo maneje M08?
-- **B)** **Mora:** ¿cálculo *lazy* con `ms-config` (tasa + gracia) al consultar/cobrar ahora, **o** diferir la
-  mora por completo a M08/post-MVP (solo el estado `en_mora` sin cálculo)?
-- **C)** **Inspecciones:** ¿incluir entrada/salida/rutina ahora (con `realizado_por` vía ms-auth), **o** diferirlas?
+**Decisiones resueltas en GATE 1 (2026-06-17):**
+1. ✅ **Cobro de cuotas en M07 ahora:** `PATCH /cuotas/{id}/pagar` marca la cuota `pagada`; el *ledger* de
+   pagos y recibos lo registra M08.
+2. ✅ **Mora *lazy* con `ms-config`:** al consultar/cobrar se calcula `dias_mora`/`monto_mora`
+   (`tasa_mora_diaria`, `dias_gracia_mora`) y la cuota pasa a `en_mora`; la mora programada es post-MVP.
+3. ✅ **Inspecciones incluidas** (entrada/salida/rutina) con `realizado_por` vía ms-auth; `fotos_url` a texto.
+
+**Preguntas abiertas pendientes:** ninguna.
