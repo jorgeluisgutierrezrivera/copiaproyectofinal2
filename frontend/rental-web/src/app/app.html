@@ -12,6 +12,9 @@
     @if (puedeNotif) {
       <a mat-button routerLink="/notificaciones" routerLinkActive="active-link">Notificaciones</a>
     }
+    @if (puedeAuditoria) {
+      <a mat-button routerLink="/auditoria" routerLinkActive="active-link">Auditoría</a>
+    }
     <a mat-button routerLink="/configuracion" routerLinkActive="active-link">Configuración</a>
     @if (esAdmin) {
       <a mat-button routerLink="/usuarios" routerLinkActive="active-link">Usuarios</a>

@@ -430,6 +430,34 @@ services:
       - rental-net
     # Enrutamiento /api/v1/notificaciones en infrastructure/traefik/dynamic.yml -> http://ms-notificaciones:8088.
 
+  # ── Microservicio: Auditoría (Módulo 10) ─────────────────────
+  ms-auditoria:
+    build: ./backend/ms-auditoria
+    container_name: rental-ms-auditoria
+    restart: unless-stopped
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: db_audit
+      DB_USER: postgres
+      DB_PASSWORD: 1234
+      KEYCLOAK_URL: http://keycloak:8080
+      KEYCLOAK_REALM: alquileres
+      KEYCLOAK_CLIENT_ID: ms-auditoria
+      KEYCLOAK_CLIENT_SECRET: secret
+      MS_AUTH_URL: http://ms-auth:8081
+      CORS_ORIGINS: http://localhost:4200
+    depends_on:
+      postgres:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+      ms-auth:
+        condition: service_started
+    networks:
+      - rental-net
+    # Enrutamiento /api/v1/auditoria en infrastructure/traefik/dynamic.yml -> http://ms-auditoria:8089.
+
 volumes:
   pg_data:
   rmq_data:

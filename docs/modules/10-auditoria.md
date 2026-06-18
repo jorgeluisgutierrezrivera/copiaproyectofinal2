@@ -1,7 +1,8 @@
 # Módulo 10 — Auditoría
 
-> Spec de desarrollo. Se aprueba en **GATE 1** antes de codear.
-> Estado actual: 🟠 SPEC EN REVISIÓN · Backend: `ms-auditoria` (puerto 8089, BD `db_audit`) ·
+> Spec de desarrollo. **Aprobada en GATE 1 (2026-06-18):** API-driven, gateo por roles, y línea de tiempo
+> por registro incluida. Construido y verificado; pendiente **GATE 2**.
+> Estado actual: 🔍 EN REVISIÓN (MR) · Backend: `ms-auditoria` (puerto 8089, BD `db_audit`) ·
 > Frontend: `features/auditoria`
 >
 > Registro central de auditoría (quién hizo qué, cuándo, sobre qué registro), con `datos_ant`/`datos_nuevo`
@@ -110,21 +111,29 @@ listar con filtro por tabla → ver línea de tiempo del registro → detalle mu
 ## 9. Definition of Done del módulo
 
 ### Backend
-- [ ] Estructura `com.rental.auditoria`; entidad con JSONB (`@JdbcTypeCode(SqlTypes.JSON)`); Flyway `V1` (1 tabla, índices).
-- [ ] Repositorio; `AuditoriaService` (reglas §5); `MsAuthClient` (token propagado).
-- [ ] `AuditoriaResource` `/api/v1/auditoria...` con `@RolesAllowed`, OpenAPI, paginación + filtros + línea de tiempo.
-- [ ] DTOs validados + responses; `AuditoriaMapper`; errores + `PageResponse`.
-- [ ] `application.properties` (8089, `db_audit`, OIDC, REST client ms-auth), `Dockerfile`, compose + Traefik.
-- [ ] Cliente Keycloak `ms-auditoria` creado vía API admin; `mvn test` verde; levanta en Docker.
+- [x] Estructura `com.rental.auditoria`; entidad con JSONB (`@JdbcTypeCode(SqlTypes.JSON)`); Flyway `V1` (1 tabla, índices).
+- [x] Repositorio; `AuditoriaService` (reglas §5); `MsAuthClient` (token propagado).
+- [x] `AuditoriaResource` `/api/v1/auditoria...` con `@RolesAllowed`, OpenAPI, paginación + filtros + línea de tiempo.
+- [x] DTOs validados + responses; `AuditoriaMapper`; errores + `PageResponse`.
+- [x] `application.properties` (8089, `db_audit`, OIDC, REST client ms-auth), `Dockerfile`, compose + Traefik.
+- [x] Cliente Keycloak `ms-auditoria` creado vía API admin; `mvn test` verde (10/10); levanta en Docker.
 
 ### Frontend
-- [ ] `features/auditoria` (lista con filtros + detalle con diff), rutas lazy + rolGuard, enlace en shell.
-- [ ] `AuditoriaService` + slice NgRx; gateo por rol.
-- [ ] `ng build` + `ng lint` limpios; tests vitest en verde.
+- [x] `features/auditoria` (lista con filtros + detalle con diff), rutas lazy + rolGuard, enlace en shell.
+- [x] `AuditoriaService` + slice NgRx; gateo por rol.
+- [x] `ng build` + `ng lint` limpios; tests vitest en verde (63/63 suite completa).
 
 ### Integración
-- [ ] Smoke E2E (registrar → listar/filtrar → línea de tiempo → detalle) vía Traefik.
-- [ ] Spec refleja lo construido; `tasks.md` (A+B), `PROGRESS.md`, issue #11 y `lessons.md` actualizados.
+- [x] Smoke E2E (registrar → listar/filtrar → línea de tiempo → detalle) vía Traefik.
+- [x] Spec refleja lo construido; `tasks.md` (A+B), `PROGRESS.md`, issue #11 y `lessons.md` actualizados.
+
+### Verificación (2026-06-18)
+- **Backend** `ms-auditoria`: `mvn test` → **10/10** (registrar 201/400/403/401, gateo por rol, listar + filtro,
+  línea de tiempo por registro, detalle 200/404, **round-trip JSONB** `datos_ant`/`datos_nuevo`).
+- **Frontend**: `ng lint` limpio · vitest **63/63** (incl. servicio 3 + lista 2 del módulo).
+- **E2E** `infrastructure/smoke-auditoria.ps1` (Traefik :80, token real): **6/6** — registrar 2 entradas con
+  datos JSON → listar filtro por tabla → línea de tiempo del registro (2) → detalle con diff `ant/nuevo`.
+- **Infra:** cliente Keycloak `ms-auditoria` creado vía API admin; añadido a `realm-export.json`.
 
 ## 10. Decisiones y preguntas abiertas
 
@@ -133,10 +142,9 @@ listar con filtro por tabla → ver línea de tiempo del registro → detalle mu
 - **JSONB** para `datos_ant`/`datos_nuevo` (`@JdbcTypeCode(SqlTypes.JSON)` sobre `Map`); **`ip_address` VARCHAR(45)**.
 - **Cliente Keycloak `ms-auditoria` por API admin** (mismo patrón que M09; `create-keycloak-client.ps1`).
 
-**Preguntas abiertas (para GATE 1):**
-- **A)** **Transporte:** ¿**API-driven** (registrar/consultar por API) ahora; **o** intentar **auto-auditoría**
-  (eventos RabbitMQ / interceptor común) que requeriría re-tocar los módulos ya cerrados?
-- **B)** **Autorización:** ¿gatear **por roles** (ver: admin/super_admin/supervisor; registrar: admin/super_admin;
-  sin permiso nuevo); **o** añadir un permiso `auditoria:*` a `ms-auth` (migración V2)?
-- **C)** **Línea de tiempo por registro:** ¿incluir el endpoint `/registro/{tabla}/{id}` ahora; **o** dejar
-  solo la lista con filtros?
+**Decisiones resueltas en GATE 1 (2026-06-18):**
+1. ✅ **API-driven** (registrar + consultar); auto-auditoría por eventos/interceptor → post-MVP.
+2. ✅ **Gateo por roles** (ver: admin/super_admin/supervisor; registrar: admin/super_admin); sin permiso nuevo.
+3. ✅ **Línea de tiempo por registro** (`/registro/{tabla}/{id}`) incluida.
+
+**Preguntas abiertas pendientes:** ninguna.

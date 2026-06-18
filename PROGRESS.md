@@ -1,7 +1,7 @@
 # PROGRESS — Estado del proyecto
 
 Última actualización: 2026-06-18 · Módulo activo: 10-auditoria
-Esperando: GATE 1: aprobación de spec (docs/modules/10-auditoria.md)
+Esperando: GATE 2: "CONCLUIDO" para mergear (MR en Draft)
 
 ## Leyenda
 ⚪ Pendiente · 📝 Spec redacción · 🟠 Spec revisión (GATE 1) · 🟡 Iniciado ·
@@ -20,10 +20,12 @@ Esperando: GATE 1: aprobación de spec (docs/modules/10-auditoria.md)
 | 07 | arrendamientos | ✅ | docs/modules/07-arrendamientos.md | #8 | feat/modulo-07-arrendamientos | !9 | v0.07-modulo-arrendamientos | 12 back · 46 front · E2E 10/10 |
 | 08 | pagos | ✅ | docs/modules/08-pagos.md | #9 | feat/modulo-08-pagos | !10 | v0.08-modulo-pagos | 11 back · 52 front · E2E 7/7 |
 | 09 | notificaciones | ✅ | docs/modules/09-notificaciones.md | #10 | feat/modulo-09-notificaciones | !11 | v0.09-modulo-notificaciones | 10 back · 58 front · E2E 7/7 |
-| 10 | auditoria | 🟠 | docs/modules/10-auditoria.md | #11 | — | — | — | — |
+| 10 | auditoria | 🔍 | docs/modules/10-auditoria.md | #11 | feat/modulo-10-auditoria | !12 | — | 10 back · 63 front · E2E 6/6 |
 | 11 | dashboard | ⚪ | docs/modules/11-dashboard.md | #12 | — | — | — | — |
 
 ## Bitácora (cronológico inverso)
+- 2026-06-18 — Módulo 10 → 🔍 EN REVISIÓN. Backend 10/10, front 63/63, lint OK, **E2E 6/6** (registrar x2 JSONB → listar filtro → línea de tiempo → detalle diff). Cliente Keycloak vía API admin. MR !12 (Draft). **Esperando GATE 2.**
+- 2026-06-18 — Módulo 10 → 🟡 GATE 1 APROBADO. API-driven, gateo por roles, línea de tiempo por registro.
 - 2026-06-18 — Módulo 10 → 🟠 SPEC EN REVISIÓN. Escrita `docs/modules/10-auditoria.md` (ms-auditoria, 8089; bitácora central con JSONB datos_ant/datos_nuevo, API-driven). **Esperando GATE 1.**
 - 2026-06-18 — Módulo 09 → ✅ CONCLUIDO. MR !11 mergeado a `main` (commit `be44490`), tag `v0.09-modulo-notificaciones`, issue #10 cerrado. Siguiente: Módulo 10 (Auditoría).
 - 2026-06-18 — Módulo 09 → 🔍 EN REVISIÓN. Backend 10/10, front 58/58, lint OK, **E2E 7/7** (registrar→enviar→reenviar 409→recordatorios de cuotas→listar). Cliente Keycloak creado vía API admin. MR !11 (Draft). **Esperando GATE 2.**
