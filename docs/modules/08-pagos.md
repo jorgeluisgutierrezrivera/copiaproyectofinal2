@@ -2,9 +2,9 @@
 
 > Spec de desarrollo. **Aprobada en GATE 1 (2026-06-17):** un pago de cuota marca la cuota pagada en M07
 > (*best-effort*), estado `procesado` inmediato (caja), y recibos numerados incluidos.
-> Construido y verificado; pendiente **GATE 2**.
-> Estado actual: 🔍 EN REVISIÓN (MR) · Backend: `ms-pagos` (puerto 8087, BD `db_pagos`) ·
-> Frontend: `features/pagos`
+> Cerrada en **GATE 2** (2026-06-17).
+> Estado actual: ✅ CONCLUIDO (MR !10 → `main` commit `da628b5`, tag `v0.08-modulo-pagos`) ·
+> Backend: `ms-pagos` (puerto 8087, BD `db_pagos`) · Frontend: `features/pagos`
 >
 > Módulo de pagos **genérico y transversal** a ambos dominios: registra pagos y emite recibos para
 > alquileres de vehículo (M05) y arrendamientos de inmueble (M07). Reutiliza el patrón de M05/M07

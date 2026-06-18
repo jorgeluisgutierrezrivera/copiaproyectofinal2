@@ -1,7 +1,7 @@
 # PROGRESS — Estado del proyecto
 
-Última actualización: 2026-06-17 · Módulo activo: 08-pagos
-Esperando: GATE 2: "CONCLUIDO" para mergear (MR en Draft)
+Última actualización: 2026-06-17 · Módulo activo: 09-notificaciones (por iniciar)
+Esperando: GATE 1: aprobación de spec del Módulo 09 (Notificaciones)
 
 ## Leyenda
 ⚪ Pendiente · 📝 Spec redacción · 🟠 Spec revisión (GATE 1) · 🟡 Iniciado ·
@@ -18,12 +18,13 @@ Esperando: GATE 2: "CONCLUIDO" para mergear (MR en Draft)
 | 05 | alquileres-v | ✅ | docs/modules/05-alquileres-v.md | #6 | feat/modulo-05-alquileres-v | !7 | v0.05-modulo-alquileres-v | 11 back · 33 front · E2E 9/9 |
 | 06 | inmuebles | ✅ | docs/modules/06-inmuebles.md | #7 | feat/modulo-06-inmuebles | !8 | v0.06-modulo-inmuebles | 12 back · 39 front · E2E 10/10 |
 | 07 | arrendamientos | ✅ | docs/modules/07-arrendamientos.md | #8 | feat/modulo-07-arrendamientos | !9 | v0.07-modulo-arrendamientos | 12 back · 46 front · E2E 10/10 |
-| 08 | pagos | 🔍 | docs/modules/08-pagos.md | #9 | feat/modulo-08-pagos | !10 | — | 11 back · 52 front · E2E 7/7 |
+| 08 | pagos | ✅ | docs/modules/08-pagos.md | #9 | feat/modulo-08-pagos | !10 | v0.08-modulo-pagos | 11 back · 52 front · E2E 7/7 |
 | 09 | notificaciones | ⚪ | docs/modules/09-notificaciones.md | #10 | — | — | — | — |
 | 10 | auditoria | ⚪ | docs/modules/10-auditoria.md | #11 | — | — | — | — |
 | 11 | dashboard | ⚪ | docs/modules/11-dashboard.md | #12 | — | — | — | — |
 
 ## Bitácora (cronológico inverso)
+- 2026-06-17 — Módulo 08 → ✅ CONCLUIDO. MR !10 mergeado a `main` (commit `da628b5`), tag `v0.08-modulo-pagos`, issue #9 cerrado. Siguiente: Módulo 09 (Notificaciones).
 - 2026-06-17 — Módulo 08 → 🔍 EN REVISIÓN. Backend 11/11, front 52/52, lint OK, **E2E 7/7** (pago de cuota → cuota pagada en M07, recibo REC-00001 + 409, anular). MR !10 (Draft). **Esperando GATE 2.**
 - 2026-06-17 — Módulo 08 → 🟡 GATE 1 APROBADO. Marca cuota en M07 (best-effort), procesado inmediato, recibos incluidos.
 - 2026-06-17 — Módulo 08 → 🟠 SPEC EN REVISIÓN. Escrita `docs/modules/08-pagos.md` (ms-pagos, 8087; pagos genéricos + recibos, transversal a alquileres/arrendamientos; marca cuota pagada en M07). **Esperando GATE 1.**

@@ -16,7 +16,7 @@
 - [x] Módulo 05 — Alquileres  ✅
 - [x] Módulo 06 — Inmuebles  ✅
 - [x] Módulo 07 — Arrendamientos  ✅
-- [ ] Módulo 08 — Pagos  🔍 (construido y verificado — en revisión, GATE 2)
+- [x] Módulo 08 — Pagos  ✅
 - [ ] Módulo 09 — Notificaciones
 - [ ] Módulo 10 — Auditoría
 - [ ] Módulo 11 — Dashboard
@@ -199,7 +199,7 @@
 - **Decisiones (GATE 1):** cobro de cuota en M07; mora *lazy* con ms-config; inspecciones incluidas.
 - **Pendiente / Siguiente:** ledger de pagos/recibos + mora programada (M08). → Módulo 08 (Pagos, `ms-pagos`).
 
-### Módulo 08 — Pagos 🔍 (construido y verificado — GATE 2 pendiente)
+### Módulo 08 — Pagos ✅ (cerrado, MR !10 → commit da628b5, tag v0.08-modulo-pagos)
 - **Qué:** registro centralizado de pagos (anticipo/saldo/depósito/**cuota**/cargo_extra/devolución) con
   método de pago, estado y **recibos** numerados; transversal a alquileres (M05) y arrendamientos (M07).
 - **Cómo:** `ms-pagos` (8087, db_pagos): entidades `Pago`/`Recibo` + enums (VARCHAR); Flyway `V1` (2 tablas,
@@ -215,7 +215,7 @@
   (`infrastructure/smoke-pagos.ps1`): pago de cuota (procesado) → cuota `pagada` en M07 → recibo `REC-00001`
   + dup 409 → anular 2º pago (`reembolsado`) → listar.
 - **Decisiones (GATE 1):** marca cuota en M07 (best-effort); `procesado` inmediato; recibos incluidos.
-- **Pendiente / Siguiente:** PDF de recibo a MinIO + pasarela real (post-MVP). → Módulo 09 (Notificaciones).
+- **Pendiente / Siguiente:** PDF de recibo a MinIO + pasarela real (post-MVP). → Módulo 09 (Notificaciones, `ms-notificaciones`).
 
 ---
 
