@@ -9,6 +9,9 @@
     <a mat-button routerLink="/inmuebles" routerLinkActive="active-link">Inmuebles</a>
     <a mat-button routerLink="/arrendamientos" routerLinkActive="active-link">Arrendamientos</a>
     <a mat-button routerLink="/pagos" routerLinkActive="active-link">Pagos</a>
+    @if (puedeNotif) {
+      <a mat-button routerLink="/notificaciones" routerLinkActive="active-link">Notificaciones</a>
+    }
     <a mat-button routerLink="/configuracion" routerLinkActive="active-link">Configuración</a>
     @if (esAdmin) {
       <a mat-button routerLink="/usuarios" routerLinkActive="active-link">Usuarios</a>
